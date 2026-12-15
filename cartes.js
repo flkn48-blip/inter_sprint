@@ -9,7 +9,8 @@ const COULEURS = {
   beige: "#cfc5bb", bordeaux: "#6e1f2b", rouge: "#c62a2f"
 };
 
-// ---------- 21 cartes de la première session ----------
+// ---------- Pièces et tenues du paquet Femme ----------
+// L'ordre et le partage entre les deux sessions se règlent dans PAQUETS, en bas du fichier.
 const CARTES = [
   { image: "tenue_automne.jpg",   tenue: true,  nom: "Pull vert, jupe marron",      detail: "Veste crème, écharpe, ballerines", styles: ["boheme"],                  couleurs: ["vert", "marron", "creme"] },
   { image: "pantalon_marine.jpg", tenue: false, nom: "Pantalon droit marine",       detail: "Coupe nette, taille haute",        styles: ["minimal", "classique"],    couleurs: ["marine"] },
@@ -34,7 +35,7 @@ const CARTES = [
   { image: "tenue_douce.jpg",     tenue: true,  nom: "Haut noué, jean large",       detail: "Sandales fines",                   styles: ["romantique", "boheme"],    couleurs: ["creme", "denim"] }
 ];
 
-// ---------- 17 cartes de plus (écrans A1 et 06) ----------
+// ---------- Pièces et tenues du paquet Femme, suite ----------
 const CARTES_PLUS = [
   { image: "jean_clair.jpg",         tenue: false, nom: "Jean droit clair",       detail: "Taille haute",            styles: ["minimal", "streetwear"], couleurs: ["denim"] },
   { image: "ensemble_bordeaux.jpg",  tenue: true,  nom: "Ensemble bordeaux",      detail: "Veste et pantalon ballon, clous dorés", styles: ["streetwear", "rock"], couleurs: ["bordeaux"] },
@@ -145,24 +146,30 @@ function articles(...noms) {
 // cartes : première session. plus : cartes suivantes. tenues : propositions. tendances : accueil sans compte
 const PAQUETS = {
   femme: {
-    cartes: CARTES, plus: CARTES_PLUS, tenues: TENUES,
+    cartes: articles("tenue_automne", "hoodie_rose", "tenue_cardigan", "tenue_cuir", "maillot_foot", "robe_dentelle", "tenue_bureau",
+      "pull_gris", "tenue_brodee", "pyjama_rose", "jupe_satin", "blouson_cuir", "chemise_bleue", "tenue_douce", "pantalon_marine"),
+    plus: articles("jean_clair", "tenue_rue", "ensemble_bordeaux", "kimono_blanc", "haut_creme", "bomber_noir", "chemise_lavande",
+      "robe_arcenciel", "botte_noire", "cargo_noir", "jupe_orange", "pull_beige", "doudoune_noire", "tenue_asymetrique",
+      "escarpin_noir", "tenue_fete", "jean_large", "chemise_carreaux", "hoodie_arcenciel", "sweat_zip_noir", "sandale",
+      "short_denim", "pantalon_arcenciel"),
+    tenues: TENUES,
     tendances: articles("reco_robe", "reco_cuir_jean", "reco_satin")
   },
   homme: {
-    cartes: articles("h_veste_brut", "pantalon_marine", "hoodie_rose", "bomber_noir", "h_cuir_brut", "chemise_bleue", "cargo_noir", "h_rue",
-      "pull_beige", "jean_brut", "hoodie_arcenciel", "h_bureau", "sweat_zip_noir", "blouson_cuir", "veste_creme", "h_fete",
-      "chemise_lavande", "jean_large", "pantalon_arcenciel"),
-    plus: articles("h_chemise_large", "doudoune_noire", "jean_clair", "maillot_foot", "h_cuir_cargo", "chemise_carreaux", "h_veste_cargo", "pyjama_rose"),
+    cartes: articles("h_veste_brut", "pantalon_marine", "hoodie_rose", "bomber_noir", "h_cuir_brut", "maillot_foot", "cargo_noir",
+      "h_rue", "pull_beige", "hoodie_arcenciel", "h_bureau", "pyjama_rose", "blouson_cuir", "veste_creme", "h_fete"),
+    plus: articles("h_chemise_large", "chemise_bleue", "doudoune_noire", "jean_brut", "jean_clair", "sweat_zip_noir", "h_cuir_cargo",
+      "chemise_lavande", "chemise_carreaux", "jean_large", "h_veste_cargo", "pantalon_arcenciel"),
     tenues: [...TENUES_HOMME, ...articles("reco_rose_jean", "reco_arcenciel")],
     tendances: articles("h_veste_marine", "h_cuir_clair", "reco_rose_jean")
   },
   tout: {
-    cartes: articles("tenue_automne", "h_cuir_brut", "hoodie_rose", "tenue_cardigan", "robe_dentelle", "h_bureau", "kimono_blanc",
-      "pull_gris", "cargo_noir", "tenue_brodee", "tenue_douce", "bomber_noir", "blouson_cuir", "robe_arcenciel", "h_rue",
-      "pull_beige", "chemise_bleue", "jupe_satin", "tenue_asymetrique", "veste_creme", "h_fete"),
-    plus: articles("jean_brut", "ensemble_bordeaux", "haut_creme", "chemise_lavande", "h_chemise_large", "maillot_foot", "jupe_orange",
-      "doudoune_noire", "h_cuir_cargo", "pyjama_rose", "botte_noire", "chemise_carreaux", "h_veste_cargo", "sweat_zip_noir",
-      "short_denim", "tenue_cuir", "pantalon_marine"),
+    cartes: articles("tenue_automne", "h_cuir_brut", "hoodie_rose", "tenue_cardigan", "robe_dentelle", "h_bureau", "maillot_foot",
+      "pull_gris", "tenue_brodee", "blouson_cuir", "h_rue", "pyjama_rose", "jupe_satin", "veste_creme", "h_fete"),
+    plus: articles("jean_brut", "kimono_blanc", "ensemble_bordeaux", "haut_creme", "cargo_noir", "chemise_lavande", "h_chemise_large",
+      "tenue_douce", "jupe_orange", "bomber_noir", "doudoune_noire", "robe_arcenciel", "h_cuir_cargo", "pull_beige", "botte_noire",
+      "chemise_bleue", "chemise_carreaux", "tenue_asymetrique", "h_veste_cargo", "sweat_zip_noir", "short_denim", "tenue_cuir",
+      "pantalon_marine"),
     tenues: [...TENUES, ...TENUES_HOMME],
     tendances: articles("reco_robe", "h_veste_marine", "reco_satin")
   }
