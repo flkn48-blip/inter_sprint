@@ -157,7 +157,7 @@ Bande `gris-fond` pleine largeur. Photos de 122 × 94, arrondi 5, titres en Spac
 - Ouvert : le + devient une croix, l'écran s'assombrit, menu noir de 230 de large avec Télécharger, Planifier, Créer.
 
 ### Recherche [app] et [proto]
-Ouverte par la loupe. Elle demande d'abord « Que veux-tu chercher ? », avec deux grandes cartes : Utilisateurs et Styles. Rien n'est présélectionné. Ensuite, on passe de l'un à l'autre dans une pilule `gris-fond` : l'actif est `noir`, texte blanc. [proto]
+Ouverte par la loupe. Elle arrive directement sur Utilisateurs. En haut, on passe à Styles dans une pilule `gris-fond` : l'actif est `noir`, texte blanc. [proto]
 - **Utilisateurs** [app] : « Ma communauté ». Sous-onglets Suggestions, Suivis, Abonnés, champ de 45 à contour fin, cartes de 244 à faire défiler, contacts.
 - **Styles** [proto] : recherche par style, pièce ou couleur. Avant de chercher : le style de la personne avec son pourcentage, tous les styles, puis les couleurs.
 

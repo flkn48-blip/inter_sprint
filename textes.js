@@ -145,10 +145,6 @@ const TEXTES = {
     "thoughts.titre": "Thoughts",
     "thoughts.tout": "Voir tout",
 
-    "recherche.titre": "Recherche",
-    "recherche.question": "Que veux-tu chercher ?",
-    "recherche.choixUtilisateurs": "Des amis et des personnes à suivre",
-    "recherche.choixStyles": "Des looks par style, pièce ou couleur",
     "recherche.titre.utilisateurs": "Ma communauté",
     "recherche.titre.styles": "Recherche de style",
     "recherche.utilisateurs": "Utilisateurs",

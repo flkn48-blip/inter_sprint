@@ -3,7 +3,6 @@
 
 // ---------- 1. OUVERTURE ET CHOIX ----------
 let avantRecherche = "accueil-perso";
-let modeRecherche = null;           // "utilisateurs" ou "styles", null tant que rien n'est choisi
 let sousOnglet = "suggestion";      // "suggestion", "suivis" ou "abonnes"
 let filtreStyles = "tout";          // "tout", "tenues" ou "pieces"
 const ecartes = new Set();          // suggestions fermées avec la croix
@@ -17,21 +16,18 @@ function ouvrirRecherche() {
   champStyle.value = "";
   sousOnglet = "suggestion";
   afficherIdees();
-  choisirMode(null); // on redemande à chaque ouverture
+  choisirMode("utilisateurs"); // comme dans l'app ; "Styles" est juste à côté
   allerA("recherche");
 }
 
 function choisirMode(mode) {
-  modeRecherche = mode;
-  $("recherche-titre").textContent = t(mode ? "recherche.titre." + mode : "recherche.titre");
-  $("recherche-depart").hidden = !!mode;
-  $("choix-recherche").hidden = !mode;
+  $("recherche-titre").textContent = t("recherche.titre." + mode);
   document.querySelectorAll("#choix-recherche button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
   $("panneau-utilisateurs").hidden = mode !== "utilisateurs";
   $("panneau-styles").hidden = mode !== "styles";
   $("btn-ajouter-ami").style.visibility = mode === "utilisateurs" ? "" : "hidden";
   if (mode === "utilisateurs") afficherUtilisateurs();
-  if (mode === "styles") afficherResultats();
+  else afficherResultats();
 }
 
 document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => choisirMode(b.dataset.mode)));
