@@ -149,16 +149,20 @@ const PAQUETS = {
     tendances: articles("reco_robe", "reco_cuir_jean", "reco_satin")
   },
   homme: {
-    cartes: articles("h_veste_brut", "pantalon_marine", "hoodie_rose", "h_cuir_brut", "chemise_bleue", "cargo_noir", "h_rue",
-      "jean_brut", "hoodie_arcenciel", "h_bureau", "blouson_cuir", "veste_creme", "h_fete", "jean_large", "pantalon_arcenciel"),
-    plus: articles("h_chemise_large", "jean_clair", "h_cuir_cargo", "h_veste_cargo"),
+    cartes: articles("h_veste_brut", "pantalon_marine", "hoodie_rose", "bomber_noir", "h_cuir_brut", "chemise_bleue", "cargo_noir", "h_rue",
+      "pull_beige", "jean_brut", "hoodie_arcenciel", "h_bureau", "sweat_zip_noir", "blouson_cuir", "veste_creme", "h_fete",
+      "chemise_lavande", "jean_large", "pantalon_arcenciel"),
+    plus: articles("h_chemise_large", "doudoune_noire", "jean_clair", "maillot_foot", "h_cuir_cargo", "chemise_carreaux", "h_veste_cargo", "pyjama_rose"),
     tenues: [...TENUES_HOMME, ...articles("reco_rose_jean", "reco_arcenciel")],
     tendances: articles("h_veste_marine", "h_cuir_clair", "reco_rose_jean")
   },
   tout: {
-    cartes: articles("tenue_automne", "h_cuir_brut", "hoodie_rose", "robe_dentelle", "h_bureau", "pull_gris", "cargo_noir",
-      "tenue_douce", "blouson_cuir", "robe_arcenciel", "h_rue", "chemise_bleue", "jupe_satin", "veste_creme", "h_fete"),
-    plus: articles("jean_brut", "haut_creme", "h_chemise_large", "jupe_orange", "h_cuir_cargo", "botte_noire", "h_veste_cargo", "short_denim", "tenue_cuir", "pantalon_marine"),
+    cartes: articles("tenue_automne", "h_cuir_brut", "hoodie_rose", "tenue_cardigan", "robe_dentelle", "h_bureau", "kimono_blanc",
+      "pull_gris", "cargo_noir", "tenue_brodee", "tenue_douce", "bomber_noir", "blouson_cuir", "robe_arcenciel", "h_rue",
+      "pull_beige", "chemise_bleue", "jupe_satin", "tenue_asymetrique", "veste_creme", "h_fete"),
+    plus: articles("jean_brut", "ensemble_bordeaux", "haut_creme", "chemise_lavande", "h_chemise_large", "maillot_foot", "jupe_orange",
+      "doudoune_noire", "h_cuir_cargo", "pyjama_rose", "botte_noire", "chemise_carreaux", "h_veste_cargo", "sweat_zip_noir",
+      "short_denim", "tenue_cuir", "pantalon_marine"),
     tenues: [...TENUES, ...TENUES_HOMME],
     tendances: articles("reco_robe", "h_veste_marine", "reco_satin")
   }
