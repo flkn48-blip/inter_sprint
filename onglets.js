@@ -27,6 +27,7 @@ let voirCachees = false;
 let compteurActif = "articles";
 
 const estInvite = () => telephone.classList.contains("invite");
+const mesPieces = () => (estInvite() ? [] : GARDE_ROBE); // vide tant que le swipe n'est pas fait
 const image = (nom) => GARDE_ROBE.find((piece) => piece.image === nom);
 
 // ---------- 2. ACCÈS AUX ONGLETS ----------
@@ -284,7 +285,7 @@ function simplifier(texte) {
 function ouvrirGardeRobe() {
   const invite = estInvite();
   if (invite) compteurActif = "articles";
-  $("profil-nom").textContent = invite ? t("exemple.nom") : PRENOM;
+  $("profil-nom").textContent = invite ? t("vide.nom") : PRENOM;
   $("profil-pseudo").textContent = invite ? "" : PSEUDO;
   afficherCompteurs();
   afficherContenu();
@@ -292,7 +293,7 @@ function ouvrirGardeRobe() {
 }
 
 function afficherCompteurs() {
-  const nombres = estInvite() ? { articles: GARDE_ROBE.length, looks: 0, selfies: 0, lookbooks: 0 }
+  const nombres = estInvite() ? { articles: 0, looks: 0, selfies: 0, lookbooks: 0 }
     : { articles: GARDE_ROBE.length, looks: looks.length, selfies: 0, lookbooks: 1 };
   $("compteurs").replaceChildren(...Object.entries(nombres).map(([nom, n]) => {
     const bouton = creer("button", nom === compteurActif ? "choisi" : "");
@@ -322,9 +323,10 @@ function afficherContenu() {
     return zone.replaceChildren(liste.length ? grille : creer("p", "fil-vide", t("fil.vide")));
   }
 
+  if (estInvite()) return zone.replaceChildren(creerGardeRobeVide());
+
   const blocs = [];
-  if (estInvite()) blocs.push(creerBanniereExemple());
-  else if (profilACompleter) blocs.push(creerBanniereProfil());
+  if (profilACompleter) blocs.push(creerBanniereProfil());
 
   const categories = creer("div", "categories");
   categories.append(...TYPES.map((type) => {
@@ -409,13 +411,16 @@ function creerBanniereProfil() {
   return el;
 }
 
-function creerBanniereExemple() {
-  const el = creer("div", "banniere");
-  const textes = creer("div");
-  textes.append(creer("strong", "", t("exemple.titre")), creer("small", "", t("exemple.detail")));
-  const importer = creer("button", "bouton bouton-noir", t("exemple.importer"));
-  importer.addEventListener("click", () => allerA("inscription"));
-  el.append(textes, importer);
+// Tant que le swipe n'est pas fait : on propose de trouver son style avant d'ajouter des vêtements
+function creerGardeRobeVide() {
+  const el = creer("div", "garderobe-vide");
+  const rond = creer("span", "garderobe-vide-icone");
+  rond.append(creerIcone("style"));
+  const swiper = creer("button", "bouton bouton-vert", t("vide.swiper"));
+  swiper.addEventListener("click", () => demarrerSwipe());
+  const ajouter = creer("button", "lien", t("vide.ajouter"));
+  ajouter.addEventListener("click", () => allerA("inscription"));
+  el.append(rond, creer("h2", "titre", t("vide.titre")), creer("p", "corps", t("vide.detail")), swiper, ajouter);
   return el;
 }
 
@@ -423,7 +428,7 @@ $("profil-lettre").textContent = PRENOM[0];
 $("profil-part").textContent = PROFIL_COMPLET + "%";
 $("profil-progres").style.strokeDasharray = PROFIL_COMPLET + " 100";
 $("garderobe-defile").addEventListener("scroll", (e) => {
-  $("compteurs").classList.toggle("colle", e.target.scrollTop > 145);
+  $("compteurs").classList.toggle("colle", e.target.scrollTop > (estInvite() ? 167 : 145));
 });
 
 // Menu ⋮ : feuille qui monte du bas
@@ -522,8 +527,9 @@ $("btn-appliquer").addEventListener("click", () => { filtre = brouillon; compteu
 
 // ---------- 9. STATISTIQUES ----------
 function afficherStats() {
-  const portees = GARDE_ROBE.filter((p) => p.porte > 0);
-  const utilisation = Math.round((portees.length / GARDE_ROBE.length) * 100);
+  const pieces = mesPieces();
+  const portees = pieces.filter((p) => p.porte > 0);
+  const utilisation = pieces.length ? Math.round((portees.length / pieces.length) * 100) : 0;
   const mesLooks = estInvite() ? [] : looks;
   const looksPortes = mesLooks.filter((look) => look.image).length; // le look d'exemple a été porté
   const part = mesLooks.length ? Math.round((looksPortes / mesLooks.length) * 100) : 0;
@@ -541,7 +547,7 @@ function afficherStats() {
   const tenues = carte("large", anneau, creer("p", "stats-mono", t("stats.portees", { a: looksPortes, b: mesLooks.length })));
 
   const articles = creer("div", "rangee-vignettes categories");
-  articles.append(...GARDE_ROBE.slice(0, 8).map((p) => { const v = creer("div"); v.append(creerImage(p.image, p.nom)); return v; }));
+  articles.append(...pieces.slice(0, 8).map((p) => { const v = creer("div"); v.append(creerImage(p.image, p.nom)); return v; }));
   const nouvelles = creer("div", "rangee-vignettes categories");
   nouvelles.append(...mesLooks.map((look) => { const v = creer("div"); v.append(creerLook(look)); return v; }));
 
@@ -556,21 +562,21 @@ function afficherStats() {
     return el;
   };
   const lignes = TYPES.slice(1).map((type) => {
-    const n = GARDE_ROBE.filter((p) => p.type === type).length;
+    const n = pieces.filter((p) => p.type === type).length;
     const ligne = creer("p", "stats-ligne", t("type." + type));
     ligne.append(creer("b", "", n));
     return ligne;
   });
-  const favori = [...GARDE_ROBE].sort((a, b) => b.porte - a.porte)[0];
+  const favori = [...pieces].sort((a, b) => b.porte - a.porte)[0];
   const jamais = creer("p", "stats-ligne", t("stats.jamais"));
-  jamais.append(creer("b", "", GARDE_ROBE.length - portees.length + "/" + GARDE_ROBE.length));
+  jamais.append(creer("b", "", pieces.length - portees.length + "/" + pieces.length));
 
   $("stats-corps").replaceChildren(
     valeur, usage, tenues,
-    carte("large", titreCompte(t("stats.articles"), GARDE_ROBE.length), articles),
+    carte("large", titreCompte(t("stats.articles"), pieces.length), articles),
     carte("large", titreCompte(t("stats.tenues"), mesLooks.length), nouvelles),
     volet("bleu", t("stats.contenu"), ...lignes),
-    volet("orange", t("stats.usage"), creer("p", "stats-ligne", t("stats.favori", { a: favori.nom })), jamais),
+    volet("orange", t("stats.usage"), creer("p", "stats-ligne", t("stats.favori", { a: favori ? favori.nom : "–" })), jamais),
     volet("lilas", t("stats.longevite"), creer("p", "stats-ligne", t("stats.bientot")))
   );
 }

@@ -1,6 +1,6 @@
 # Recherche de style (mise de côté)
 
-Retirée du prototype le 15 décembre 2026, pour être placée ailleurs. Le code ci-dessous fonctionnait derrière la loupe des deux accueils. Rien ici n'est chargé par le prototype.
+**Remise dans le prototype le 15 décembre 2026 : voir `recherche.js` et `recherche.css`. Ce fichier est une ancienne version, il ne sert plus.**
 
 ## 1. `index.html`
 

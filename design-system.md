@@ -156,6 +156,11 @@ Bande `gris-fond` pleine largeur. Photos de 122 × 94, arrondi 5, titres en Spac
 - Bouton + de 56, `noir`, dans une bosse blanche qui dépasse de 23.
 - Ouvert : le + devient une croix, l'écran s'assombrit, menu noir de 230 de large avec Télécharger, Planifier, Créer.
 
+### Recherche [app] et [proto]
+Ouverte par la loupe. Elle demande d'abord « Que veux-tu chercher ? », avec deux grandes cartes : Utilisateurs et Styles. Rien n'est présélectionné. Ensuite, on passe de l'un à l'autre dans une pilule `gris-fond` : l'actif est `noir`, texte blanc. [proto]
+- **Utilisateurs** [app] : « Ma communauté ». Sous-onglets Suggestions, Suivis, Abonnés, champ de 45 à contour fin, cartes de 244 à faire défiler, contacts.
+- **Styles** [proto] : recherche par style, pièce ou couleur. Avant de chercher : le style de la personne avec son pourcentage, tous les styles, puis les couleurs.
+
 ### Agenda [app]
 Haut `gris-fond` : emplacement, calendrier, série. Semaine sur 7 colonnes, jour choisi en carré `vert` de 40, point `violet` si un look est prévu, gris sinon. Dessous, feuille blanche arrondie à 22, bandeau bleu clair `#B3E6FF`, puis le look du jour.
 
@@ -164,6 +169,8 @@ Haut `gris-fond` : emplacement, calendrier, série. Semaine sur 7 colonnes, jour
 
 ### Garde-robe [app]
 Haut `lilas` de 168, carte blanche de 358, avatar de 87. Compteurs en Space Mono, trait noir sous l'actif, collés en haut au défilement. Catégories en ronds de 54, cerclées de `vert` si choisies.
+
+Avant le swipe [proto] : vide, avec « Trouver mon style » en bouton `vert` et « Ajouter mes vêtements » en lien.
 
 ### Autres [app]
 - Interrupteur : 50 × 24, vert quand il est actif.
@@ -180,6 +187,7 @@ Haut `lilas` de 168, carte blanche de 358, avatar de 87. Compteurs en Space Mono
 
 | Élément | Règle |
 |---|---|
+| Choix avant le swipe | Femme, Homme ou Les deux : pilules de 44, `gris-fond`, `noir` si choisie. Change les cartes, les tenues proposées et le fil |
 | Geste | Droite : j'aime. Gauche : pas pour moi |
 | Validation | Au-delà de 90 px, ou geste court et rapide |
 | Retour visuel | Étiquette « J'aime » verte ou « Pas pour moi » noire |
