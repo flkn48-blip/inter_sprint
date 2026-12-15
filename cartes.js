@@ -55,14 +55,25 @@ const TENUES = [
   { image: "reco_robe.jpg",          tenue: true, nom: "Robe à bandes", detail: "Robe évasée, sandales",        styles: ["colore", "boheme"], couleurs: ["orange", "marine", "jaune", "creme"] }
 ];
 
-// ---------- Recherche de style ----------
-// Image de chaque style, et mots qui mènent à lui dans la recherche
-const STYLES = {
-  minimal:    { image: "pull_gris.jpg",      mots: "minimaliste simple epure basique" },
-  streetwear: { image: "tenue_rue.jpg",      mots: "street urbain sport large" },
-  classique:  { image: "tenue_bureau.jpg",   mots: "bureau chic elegant travail" },
-  rock:       { image: "tenue_cuir.jpg",     mots: "grunge edgy sombre" },
-  romantique: { image: "robe_dentelle.jpg",  mots: "doux feminin soiree" },
-  boheme:     { image: "tenue_automne.jpg",  mots: "boho hippie naturel" },
-  colore:     { image: "robe_arcenciel.jpg", mots: "maximaliste vif arc-en-ciel fun couleurs" }
-};
+// ---------- Garde-robe d'exemple (onglets Garde-robe et Style) ----------
+// type : "hauts", "bas", "chaussures", "sacs" ou "accessoires". porte : nombre de fois portée.
+// Ordre : du plus récent au plus ancien.
+const GARDE_ROBE = [
+  { image: "short_denim.jpg",      nom: "Short en jean brodé",    type: "bas",         couleurs: ["denim"],          porte: 4 },
+  { image: "sandale.jpg",          nom: "Sandale à brides",       type: "chaussures",  couleurs: ["creme"],          porte: 2 },
+  { image: "haut_creme.jpg",       nom: "Haut noué crème",        type: "hauts",       couleurs: ["creme"],          porte: 0 },
+  { image: "botte_noire.jpg",      nom: "Botte haute noire",      type: "chaussures",  couleurs: ["noir"],           porte: 5 },
+  { image: "echarpe_creme.jpg",    nom: "Écharpe à franges",      type: "accessoires", couleurs: ["creme"],          porte: 4 },
+  { image: "jean_brut.jpg",        nom: "Jean large brut",        type: "bas",         couleurs: ["marine", "denim"], porte: 0 },
+  { image: "pull_gris.jpg",        nom: "Pull gris torsadé",      type: "hauts",       couleurs: ["gris"],           porte: 4 },
+  { image: "sac_papillons.jpg",    nom: "Sac papillons",          type: "sacs",        couleurs: ["creme", "noir"],  porte: 4 },
+  { image: "debardeur_brun.jpg",   nom: "Débardeur brun",         type: "hauts",       couleurs: ["marron"],         porte: 0 },
+  { image: "jean_clair.jpg",       nom: "Jean droit clair",       type: "bas",         couleurs: ["denim"],          porte: 0 },
+  { image: "escarpin_noir.jpg",    nom: "Escarpin noir",          type: "chaussures",  couleurs: ["noir", "gris"],   porte: 0 },
+  { image: "chemise_bleue.jpg",    nom: "Chemise bleu clair",     type: "hauts",       couleurs: ["ciel"],           porte: 0 },
+  { image: "jupe_satin.jpg",       nom: "Jupe en satin blanc",    type: "bas",         couleurs: ["blanc"],          porte: 0 },
+  { image: "blouson_cuir.jpg",     nom: "Blouson en cuir noir",   type: "hauts",       couleurs: ["noir"],           porte: 0 },
+  { image: "cargo_noir.jpg",       nom: "Pantalon cargo noir",    type: "bas",         couleurs: ["noir"],           porte: 0 },
+  { image: "hoodie_rose.jpg",      nom: "Sweat à capuche rose",   type: "hauts",       couleurs: ["rose"],           porte: 0 },
+  { image: "robe_dentelle.jpg",    nom: "Robe en dentelle noire", type: "hauts",       couleurs: ["noir"],           porte: 0 }
+];

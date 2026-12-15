@@ -1,7 +1,7 @@
 /* ---------- 1. POLICES ---------- */
 @font-face { font-family: "Manrope"; src: url("polices/manrope.woff2") format("woff2"); font-weight: 200 800; }
-@font-face { font-family: "Instrument Serif"; src: url("polices/instrument-serif.woff2") format("woff2"); }
 @font-face { font-family: "Alike"; src: url("polices/alike.woff2") format("woff2"); }
+@font-face { font-family: "Titan One"; src: url("polices/titan-one.woff2") format("woff2"); } /* lettre de l'avatar */
 @font-face { font-family: "Space Mono"; src: url("polices/space-mono.woff2") format("woff2"); font-weight: 400; }
 @font-face { font-family: "Space Mono"; src: url("polices/space-mono-gras.woff2") format("woff2"); font-weight: 700; }
 
@@ -22,8 +22,11 @@
   --arrondi-carte: 12px;
   --arrondi-grande-carte: 18px;
 
-  /* Police des titres de vos maquettes. "Alike" est plus large, plus proche de l'app actuelle. */
-  --police-titre: "Instrument Serif", serif;
+  --gris-inactif: #a8a8a8;
+  --bleu: #00c3ff;
+
+  /* La police libre la plus proche des titres de l'app */
+  --police-titre: "Alike", serif;
 }
 
 /* ---------- 3. BASE ---------- */
@@ -37,16 +40,49 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 ul { list-style: none; padding: 0; }
 .invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* ---------- 4. TÉLÉPHONE ET ÉCRANS ---------- */
-.telephone { position: relative; width: 390px; height: min(844px, 100dvh - 32px); overflow: hidden; border-radius: 40px; background: var(--gris); }
-@media (max-width: 500px) { .telephone { width: 100%; height: 100dvh; border-radius: 0; } }
+/* ---------- 4. IPHONE ET ÉCRANS ---------- */
+/* 1 mm = 6,04 px : boîtier 71,6 × 147,6 mm = 432 × 891, écran 393 × 852 */
+body { height: 100dvh; grid-template-rows: 100dvh; overflow: hidden; }
+body.taille-reelle { height: auto; grid-template-rows: auto; min-height: 100dvh; padding: 24px 0; overflow: auto; }
 
-.ecran { display: none; position: absolute; inset: 0; overflow: hidden; flex-direction: column; gap: 14px; padding: 24px 20px max(22px, env(safe-area-inset-bottom)); }
+.iphone {
+  --haut: 44px; /* heure et Dynamic Island */
+  --bas: 34px;  /* barre d'accueil */
+  position: relative; flex: none; width: 432px; height: 891px; padding: 19.5px;
+  border-radius: 72px; background: #0b0b0c;
+  box-shadow: inset 0 0 0 2px #3a3a3d, inset 0 0 0 5px #8d8c8a, inset 0 0 0 6.5px #4b4a49, 0 30px 70px rgb(36 36 36 / 0.35), 0 8px 20px rgb(36 36 36 / 0.2);
+}
+.telephone { position: relative; width: 393px; height: 852px; overflow: hidden; border-radius: 55px; background: var(--gris); user-select: none; -webkit-user-select: none; }
+.telephone input { user-select: text; -webkit-user-select: text; }
+.en-defilement, .en-defilement * { cursor: grabbing !important; }
+
+.touche { position: absolute; z-index: -1; width: 4px; border-radius: 2px; background: linear-gradient(#6d6c6a, #8d8c8a 12%, #8d8c8a 88%, #6d6c6a); }
+.touche-action { left: -3px; top: 158px; height: 33px; }
+.touche-plus { left: -3px; top: 222px; height: 62px; }
+.touche-moins { left: -3px; top: 299px; height: 62px; }
+.touche-veille { right: -3px; top: 248px; height: 102px; }
+
+.ilot { position: absolute; z-index: 6; top: 11px; left: 50%; width: 126px; height: 37px; margin-left: -63px; border-radius: 19px; background: #000; pointer-events: none; }
+.barre-accueil { position: absolute; z-index: 6; bottom: 8px; left: 50%; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 3px; background: #000; pointer-events: none; }
+.barre-etat { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; height: 59px; padding: 0 32px 0 50px; font-size: 17px; font-weight: 700; pointer-events: none; }
+.barre-etat svg { width: 78px; height: 14px; }
+.ecran-revelation.actif ~ .barre-etat { display: none; }
+
+.taille { position: fixed; right: 20px; bottom: 20px; min-height: 40px; padding: 0 16px; border-radius: 20px; background: var(--blanc); font-size: 13px; font-weight: 600; }
+
+/* Sur un vrai téléphone : l'app prend tout l'écran, sans boîtier */
+@media (max-width: 500px) {
+  .iphone { --haut: env(safe-area-inset-top, 0px); --bas: env(safe-area-inset-bottom, 0px); width: 100%; height: 100dvh; padding: 0; border-radius: 0; box-shadow: none; }
+  .telephone { width: 100%; height: 100%; border-radius: 0; }
+  .touche, .ilot, .barre-accueil, .barre-etat { display: none; }
+}
+
+.ecran { display: none; position: absolute; inset: 0; overflow: hidden; flex-direction: column; gap: 14px; padding: max(24px, calc(var(--haut) + 14px)) 20px max(22px, var(--bas)); }
 .ecran.actif { display: flex; }
 .ecran-violet { background: linear-gradient(var(--violet), #ece6fc); }
 .ecran-lilas { background: linear-gradient(#ece6fc, var(--violet)); }
 .ecran-gris { background: var(--gris); }
-.ecran-profil { padding-top: 60px; background: linear-gradient(var(--lilas) 230px, var(--gris) 230px); }
+.ecran-profil { padding-top: calc(var(--haut) + 34px); background: linear-gradient(var(--lilas) 230px, var(--gris) 230px); }
 
 .barre { display: flex; align-items: center; gap: 14px; min-height: 44px; flex: none; }
 .a-droite { margin-left: auto; }
@@ -56,9 +92,9 @@ ul { list-style: none; padding: 0; }
 .centre-texte { text-align: center; }
 
 /* ---------- 5. TEXTES ---------- */
-.titre { font-family: var(--police-titre); font-weight: 400; font-size: 36px; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
-.titre-grand { font-size: 44px; line-height: 1.02; }
-.titre-entete { font-size: 28px; }
+.titre { font-family: var(--police-titre); font-weight: 400; font-size: 30px; line-height: 1.14; letter-spacing: -0.025em; text-wrap: balance; }
+.titre-grand { font-size: 37px; line-height: 1.1; }
+.titre-entete { font-size: 21px; }
 .sous-titre { font-size: 18px; font-weight: 600; line-height: 1.3; }
 .mini-titre { font-size: 14px; font-weight: 600; }
 .corps { font-size: 16px; line-height: 1.45; text-wrap: balance; }
@@ -76,7 +112,8 @@ ul { list-style: none; padding: 0; }
 .deux-boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .deux-boutons .bouton { padding: 0 8px; }
 .lien { flex: none; min-height: 44px; padding: 0 8px; font-size: 14px; font-weight: 500; }
-.bouton-mini { min-height: 36px; padding: 0 14px; border-radius: var(--arrondi-bouton); background: var(--noir); color: var(--blanc); font-size: 13px; font-weight: 600; }
+.bouton:disabled { background: #d7d7d7; color: var(--blanc); cursor: default; }
+.bouton-mini { min-height: 32px; padding: 0 12px; border-radius: var(--arrondi-bouton); background: var(--noir); color: var(--blanc); font-size: 12px; font-weight: 600; }
 .bouton-retour { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--blanc); }
 .bouton-retour svg { width: 18px; }
 .bouton-rond { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--blanc); box-shadow: 0 0 0 1px var(--gris-trait); transition: transform 0.15s; }
@@ -164,13 +201,31 @@ ul { list-style: none; padding: 0; }
 @keyframes arrivee { from { transform: translateY(40cqh) rotate(18deg); } }
 @keyframes flotte { to { transform: translateY(-9px) rotate(2.5deg); } }
 
-.revelation-titre { position: relative; font-family: var(--police-titre); font-weight: 400; font-size: min(22cqw, 11cqh); line-height: 0.92; letter-spacing: -0.02em; text-align: center; }
+.revelation-titre { position: relative; font-family: var(--police-titre); font-weight: 400; font-size: min(18.5cqw, 9.5cqh); line-height: 1; letter-spacing: -0.035em; text-align: center; }
 .ligne { display: block; overflow: hidden; padding: 0 0.08em 0.14em; margin-bottom: -0.1em; }
 .ligne span { display: block; animation: monte 0.8s var(--elan) calc(var(--depart) + 0.55s + var(--i) * 0.16s) backwards; }
 @keyframes monte { from { transform: translateY(115%) rotate(5deg); } }
 
-#btn-decouvrir { position: absolute; bottom: max(28px, env(safe-area-inset-bottom)); left: 20px; right: 20px; animation: bouton 0.6s var(--elan) calc(var(--depart) + 1.5s) backwards; }
+#btn-decouvrir { position: absolute; bottom: max(28px, var(--bas)); left: 20px; right: 20px; animation: bouton 0.6s var(--elan) calc(var(--depart) + 1.5s) backwards; }
 @keyframes bouton { from { opacity: 0; visibility: hidden; transform: translateY(40px); } }
+
+/* ---------- 10 ter. ÉCRAN 03c : TON STYLE, AU CENTRE ---------- */
+.ecran-mon-style { --elan: cubic-bezier(0.2, 0.9, 0.25, 1); align-items: center; gap: 0; background: linear-gradient(var(--lilas-clair), #f7f4fe); text-align: center; }
+.mon-style-intro { margin-top: 10px; font-size: 20px; font-weight: 500; animation: entre 0.5s var(--elan) backwards; }
+
+.mon-style-look { position: relative; flex: 1; align-self: stretch; min-height: 0; margin: 22px 0 18px; }
+.mon-style-look::before, .mon-style-look::after, .mon-style-look div { content: ""; position: absolute; inset: 0; margin: auto; height: min(100%, 390px); aspect-ratio: 3 / 4; border-radius: 26px; }
+.mon-style-look::before { background: var(--violet); transform: translateX(-9%) rotate(-8deg) scale(0.94); animation: eventail 0.7s var(--elan) 0.5s backwards; }
+.mon-style-look::after { background: var(--vert); transform: translateX(9%) rotate(8deg) scale(0.94); animation: eventail 0.7s var(--elan) 0.6s backwards; }
+.mon-style-look div { z-index: 1; padding: 22px; background: var(--blanc); box-shadow: 0 14px 40px rgb(36 36 36 / 0.16); animation: pose 0.7s var(--elan) 0.15s backwards; }
+.mon-style-look img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@keyframes pose { from { opacity: 0; transform: translateY(80px) scale(0.8); } }
+@keyframes eventail { from { opacity: 0; transform: scale(0.85); } }
+
+.mon-style-nom { font-family: var(--police-titre); font-weight: 400; font-size: min(16.5cqw, 9cqh); line-height: 1.1; letter-spacing: -0.035em; animation: entre 0.6s var(--elan) 0.7s backwards; }
+.mon-style-nom::first-letter { text-transform: uppercase; }
+.ecran-mon-style .corps { margin: 8px 0 24px; font-size: 17px; animation: entre 0.6s var(--elan) 0.85s backwards; }
+.ecran-mon-style .bouton { align-self: stretch; }
 
 /* Les statistiques prennent le relais en douceur */
 #ecran-style .carte-blanche { animation: entre 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
@@ -196,7 +251,7 @@ ul { list-style: none; padding: 0; }
 .astuce { padding: 14px 18px; border-radius: var(--arrondi-carte); background: var(--blanc); font-size: 14px; line-height: 1.45; text-wrap: balance; }
 
 /* ---------- 13. ÉCRAN 05 : TENUES ---------- */
-#ecran-tenues { padding-top: 48px; }
+#ecran-tenues { padding-top: calc(var(--haut) + 26px); }
 #ecran-tenues .petit { margin-top: 4px; }
 #ecran-tenues .lien { width: 100%; margin-top: 6px; text-decoration: underline; text-underline-offset: 3px; }
 .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
@@ -209,82 +264,152 @@ ul { list-style: none; padding: 0; }
 
 /* ---------- 14. INSCRIPTION ---------- */
 .formulaire { display: grid; gap: 12px; margin: 0 -4px; padding: 0 4px 4px; }
-.champ { width: 100%; height: 60px; padding: 0 17px; border: 0; border-radius: var(--arrondi-champ); background: var(--blanc); font-size: 16px; }
+.etapes-inscription { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.etapes-inscription span { height: 3px; border-radius: 2px; background: rgb(36 36 36 / 0.15); }
+.etapes-inscription span:first-child { background: var(--noir); }
+.champ-secret { position: relative; }
+.champ-secret .champ { padding-right: 56px; }
+.champ-secret button { position: absolute; right: 8px; top: 7px; display: grid; place-items: center; width: 44px; height: 44px; }
+.champ-secret button[aria-pressed="true"] { opacity: 0.45; }
+.champ { width: 100%; height: 58px; padding: 0 17px; border: 0; border-radius: var(--arrondi-champ); background: var(--blanc); font-size: 16px; }
 .champ::placeholder { color: var(--noir); opacity: 1; }
-.ou { text-align: center; font-size: 14px; }
-.option { display: flex; align-items: center; gap: 16px; min-height: 44px; font-size: 13px; line-height: 1.4; }
+.ou { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+.ou::before, .ou::after { content: ""; flex: 1; height: 1px; background: rgb(36 36 36 / 0.35); }
+.bouton-pilule img { display: block; width: 25px; height: 25px; margin: auto; }
+.option { display: flex; align-items: center; gap: 16px; min-height: 44px; font-size: 12px; line-height: 1.4; }
 .option span { flex: 1; }
+.option strong { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .option input { appearance: none; flex: none; width: 24px; height: 24px; border: 1.5px solid var(--noir); border-radius: 50%; cursor: pointer; }
 .option input:checked { background: radial-gradient(var(--noir) 48%, transparent 52%); }
+#ecran-inscription.actif ~ .message { bottom: calc(var(--bas) + 130px); } /* au-dessus du bouton */
 #ecran-inscription .lien { margin: -8px 0 -8px; }
 
-/* ---------- 15. ACCUEILS ---------- */
+/* ---------- 15. ACCUEILS (mesures relevées sur l'onglet Communauté de l'app) ---------- */
 .ecran-accueil { gap: 0; padding: 0; background: var(--blanc); }
-.entete { display: flex; align-items: center; justify-content: space-between; flex: none; padding: 44px 20px 16px; background: var(--gris); }
-.ecran-accueil .defile { flex: 1; padding: 16px 20px 40px; }
-.banniere { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -6px 16px; padding: 14px 14px 14px 18px; border-radius: 10px; background: var(--vert); }
-.banniere strong { font-size: 15px; }
-.banniere small { font-size: 13px; }
-.filtres { display: flex; gap: 8px; margin-right: -20px; overflow-x: auto; scrollbar-width: none; }
-.filtre { flex: none; min-height: 36px; padding: 0 13px; border-radius: 18px; background: var(--gris); font-size: 14px; }
-.filtre::first-letter { text-transform: uppercase; }
+.ecran-accueil .defile { position: relative; flex: 1; padding-bottom: 50px; }
+
+/* En-tête : avatar, prénom, flamme, cloche, loupe */
+.entete { position: relative; z-index: 1; flex: none; display: flex; align-items: center; padding: calc(var(--haut) + 12px) 16px 8px 14px; background: var(--gris); }
+.entete .titre { margin-left: 21px; white-space: nowrap; }
+.entete-icones { display: flex; margin-left: auto; }
+.entete-icones button { display: grid; place-items: center; width: 40px; height: 44px; }
+.entete-icones svg { width: 22px; height: 22px; stroke-width: 1.8; }
+.entete-invite { min-height: calc(var(--haut) + 72px); padding-left: 20px; }
+.entete-invite .titre { margin-left: 0; }
+.entete-invite .bouton-mini { margin-left: auto; }
+
+.avatar { position: relative; flex: none; width: 52px; height: 52px; border-radius: 50%; }
+.avatar-anneau { position: absolute; inset: 0; width: 52px; height: 52px; transform: rotate(-90deg); }
+.avatar-anneau circle { fill: #f0e8ff; stroke: var(--blanc); stroke-width: 4; }
+.avatar-anneau .avatar-progres { fill: none; stroke: var(--bleu); }
+.avatar-lettre { position: relative; display: grid; place-items: center; height: 46px; font-family: "Titan One", sans-serif; font-size: 23px; }
+.avatar-part { position: absolute; left: 50%; bottom: -7px; padding: 0 8px; border-radius: 8px; background: var(--blanc); box-shadow: 0 2px 6px rgb(36 36 36 / 0.12); font-size: 11px; font-weight: 600; line-height: 16px; transform: translateX(-50%); }
+
+/* Raccourcis */
+.raccourcis { display: grid; grid-template-columns: repeat(5, 1fr); padding: 23px 15px 0; }
+.raccourcis button { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; font-size: 11.6px; letter-spacing: -0.01em; white-space: nowrap; }
+.raccourci-rond { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--gris); }
+.raccourci-rond svg { width: 18px; height: 18px; overflow: visible; }
+
+/* Filtres */
+.filtres { display: flex; gap: 8px; padding: 20px 20px 0; overflow-x: auto; scrollbar-width: none; }
+.filtre { flex: none; display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 11px; border-radius: 16px; background: var(--gris); font-size: 12.2px; font-weight: 500; white-space: nowrap; }
+.filtre svg { width: 14px; height: 14px; }
 .filtre-actif { background: var(--noir); color: var(--blanc); }
-.fil { display: grid; gap: 14px; margin-top: 16px; }
-.fil .tenue { background: var(--gris); border-radius: 10px; }
-.fil .tenue img { aspect-ratio: 1; mix-blend-mode: multiply; }
+.menu-filtre { position: absolute; z-index: 2; min-width: 102px; background: var(--blanc); box-shadow: 0 4px 14px rgb(36 36 36 / 0.16); }
+.menu-filtre button { display: block; width: 100%; height: 46px; border-bottom: 2px solid #f1f1f1; font-size: 13px; }
+.menu-filtre .choisi { font-weight: 700; }
 
-.navigation { position: relative; flex: none; display: grid; grid-template-columns: repeat(5, 1fr); height: 84px; background: var(--blanc); box-shadow: 0 -1px 0 var(--gris-trait); }
-.navigation button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 14px; color: #8a8a8a; font-size: 11px; font-weight: 600; }
+/* Publications */
+.publication { padding: 16px 20px 0; }
+.publication + .publication { padding-top: 14px; }
+.publication-carte { position: relative; display: flex; flex-direction: column; height: 434px; padding: 12px 9px 12px 12px; border-radius: 10px; background: var(--gris); }
+.publication-carte > img { flex: 1; min-height: 0; width: 72%; margin: 4px auto 30px; object-fit: contain; mix-blend-mode: multiply; }
+.auteur { display: flex; align-items: center; gap: 12px; }
+.auteur-texte { flex: 1; min-width: 0; }
+.auteur p { font-size: 12.2px; line-height: 1.3; }
+.auteur strong { font-weight: 700; }
+.auteur small { display: block; margin-top: 2px; font-size: 10.6px; }
+.avatars { position: relative; flex: none; width: 47px; height: 47px; }
+.avatar-membre { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--lilas); font-family: "Titan One", sans-serif; font-size: 20px; }
+.avatars-duo .avatar-membre { position: absolute; width: 30px; height: 30px; border: 2px solid var(--blanc); font-size: 13px; }
+.avatars-duo .avatar-membre:last-child { right: 0; bottom: 0; background: var(--vert); }
+.suivre { position: relative; flex: none; width: 55px; height: 20px; border-radius: 4px; background: var(--vert); font-size: 12px; font-weight: 500; }
+.suivre::after { content: ""; position: absolute; inset: -12px -6px; } /* zone tactile plus grande que le bouton */
+.suivi { background: var(--blanc); }
+.reagir { position: absolute; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 10px; border-radius: 4px; background: var(--blanc); font-size: 13px; }
+.reagir span { font-size: 16px; }
+.ajout-garderobe { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--bleu); }
+.publication-actions { display: flex; align-items: center; height: 52px; padding: 0 3px; }
+.publication-actions button { display: grid; place-items: center; width: 40px; height: 44px; }
+.publication-actions svg { width: 21px; height: 21px; }
+.coeur-fil[aria-pressed="true"] svg { fill: var(--noir); }
+.espace { flex: 1; }
+.fil-vide { padding: 60px 40px; text-align: center; font-family: "Space Mono", monospace; font-size: 13px; }
+
+/* Thoughts */
+.thoughts { margin-top: 18px; padding: 14px 0 18px; background: var(--gris); }
+.thoughts header { display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 20px; }
+.thoughts h2 { font-size: 14px; font-weight: 700; }
+.thoughts header button { display: flex; align-items: center; gap: 5px; min-height: 36px; font-size: 12px; }
+.thoughts header svg { width: 16px; height: 16px; padding: 2px; border-radius: 50%; box-shadow: 0 0 0 1px var(--noir); }
+.thoughts-liste { display: flex; gap: 15px; padding: 2px 20px 0; overflow-x: auto; scrollbar-width: none; }
+.thoughts-liste button { flex: none; width: 122px; text-align: left; }
+.thoughts-liste img { display: block; width: 122px; height: 94px; border-radius: 5px; object-fit: cover; }
+.thoughts-liste span { display: -webkit-box; margin-top: 6px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-family: "Space Mono", monospace; font-size: 11.5px; line-height: 18px; text-transform: uppercase; }
+
+/* Bannière verte, posée au-dessus de la barre du bas comme dans l'onglet Style */
+.banniere { flex: none; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 12px 34px; padding: 12px 12px 12px 19px; border-radius: 10px; background: var(--vert); }
+.banniere strong { font-size: 14px; font-weight: 600; line-height: 1.25; }
+.banniere small { margin-top: 2px; font-size: 12px; }
+.banniere .bouton { min-height: 40px; padding: 0 16px; font-size: 14px; font-weight: 500; }
+
+/* Barre du bas : fond blanc, bosse autour du bouton + */
+.pied { position: relative; z-index: 2; flex: none; }
+.navigation { position: relative; height: 94px; background: var(--blanc); }
+.navigation::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 60px; background: linear-gradient(transparent, rgb(36 36 36 / 0.09)); pointer-events: none; }
+.navigation::after { content: ""; position: absolute; left: 50%; bottom: calc(100% - 1px); width: 100px; height: 24px; margin-left: -50px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24'%3E%3Cpath fill='%23fff' d='M0 24C10 24 17 21 22 13.5a35 35 0 0 1 56 0C83 21 90 24 100 24Z'/%3E%3C/svg%3E") no-repeat; pointer-events: none; }
+.navigation button { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; width: 76px; height: 62px; margin-left: -38px; padding-top: 11px; color: var(--gris-inactif); font-size: 10.4px; font-weight: 600; }
+.navigation button:last-child { width: 80px; margin-left: -40px; }
+.navigation button:nth-child(1) { left: 10.2%; }
+.navigation button:nth-child(2) { left: 30.6%; }
+.navigation button:nth-child(4) { left: 69.4%; }
+.navigation button:nth-child(5) { left: 89.8%; }
+.navigation svg { width: 20px; height: 20px; }
+.navigation span { margin-top: 7px; }
 .navigation [aria-current] { color: var(--noir); }
-.navigation .nav-plus { justify-content: center; justify-self: center; width: 60px; height: 60px; margin-top: -20px; padding: 0; border-radius: 50%; background: var(--noir); color: var(--blanc); box-shadow: 0 0 0 7px var(--blanc); }
+.navigation .nav-plus { left: 50%; top: -16px; z-index: 1; justify-content: center; width: 56px; height: 56px; margin-left: -28px; padding: 0; border-radius: 50%; background: var(--noir); color: var(--blanc); }
+.nav-plus svg { width: 26px; height: 26px; stroke-width: 1.6; transition: transform 0.2s; }
+.ouvert .nav-plus svg { transform: rotate(45deg); }
 
-/* ---------- 16. RECHERCHE DE STYLE ---------- */
-[hidden] { display: none !important; }
-.bouton-loupe { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -8px -6px auto; }
-.bouton-loupe + .bouton-mini { margin-left: 18px; }
-#ecran-recherche .defile { flex: 1; margin: 0 -20px; padding: 2px 20px 24px; }
-#ecran-recherche .mini-titre { margin: 18px 0 10px; }
-#recherche-profil .mini-titre { margin-top: 4px; }
-#recherche-profil .banniere { margin: 0; }
-.zone-recherche { position: relative; flex: none; }
-.zone-recherche .champ { height: 52px; padding: 0 48px; }
-.zone-recherche .champ::placeholder { color: var(--gris-texte); }
-.zone-recherche > svg { position: absolute; left: 15px; top: 15px; width: 22px; height: 22px; pointer-events: none; }
-#btn-effacer { position: absolute; right: 4px; top: 4px; display: grid; place-items: center; width: 44px; height: 44px; }
-#btn-effacer svg { width: 18px; }
-.tuiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.tuile { display: flex; align-items: center; gap: 10px; min-height: 76px; padding: 8px 12px 8px 8px; border-radius: var(--arrondi-carte); background: var(--blanc); text-align: left; }
-.tuile img { flex: none; width: 46px; height: 60px; object-fit: contain; }
-.tuile strong, .tuile span { display: block; }
-.tuile strong { font-size: 14px; font-weight: 600; }
-.tuile strong::first-letter, .grille .tenue p::first-letter { text-transform: uppercase; }
-#recherche-couleurs { display: grid; grid-template-columns: repeat(6, 44px); justify-content: space-between; gap: 10px 0; }
-#recherche-couleurs button { width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(36 36 36 / 0.14); }
-.lien-souligne { width: 100%; margin-top: 12px; text-decoration: underline; text-underline-offset: 3px; }
-#ecran-recherche .filtre { background: var(--blanc); }
-#ecran-recherche .filtre-actif { background: var(--noir); }
-#recherche-nombre { margin-top: 12px; }
-.filtres-ligne { flex-wrap: wrap; margin: 14px 0 0; }
+/* Menu du bouton + */
+.voile { position: absolute; left: 0; right: 0; bottom: 100%; height: 100cqh; background: rgb(0 0 0 / 0.5); opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; }
+.ouvert .voile { opacity: 1; visibility: visible; }
+.menu-plus { position: absolute; left: 50%; bottom: 38px; width: 230px; margin-left: -115px; overflow: hidden; border-radius: 10px; background: var(--noir); color: var(--blanc); }
+.menu-plus button { display: block; width: 100%; height: 54px; font-size: 15px; }
+.menu-plus button + button { border-top: 1.5px solid #3d3d3d; }
 
-/* ---------- 17. ACCESSIBILITÉ ---------- */
+/* ---------- 16. ACCESSIBILITÉ ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
   .envol-carte > div { animation: none !important; }
   .revelation-compte { animation: none !important; }
 }
 
-/* ---------- 18. PETITS ÉCRANS ---------- */
-@media (max-height: 740px) {
+/* ---------- 17. PETITS ÉCRANS ---------- */
+@media (max-width: 500px) and (max-height: 740px) {
   .ecran { gap: 10px; }
-  .titre { font-size: 32px; }
-  .titre-grand { font-size: 38px; }
-  .titre-entete { font-size: 26px; }
+  .titre { font-size: 27px; }
+  .titre-grand { font-size: 32px; }
+  .titre-entete { font-size: 21px; }
   .carte-blanche { padding: 16px 18px; }
   .etapes { gap: 10px; margin-top: 12px; }
   .icone-noire { width: 44px; height: 44px; }
   #ecran-invitation .titre { margin: 8px 0 6px; }
   #ecran-invitation .corps { font-size: 14px; }
   .logo { margin-top: 10px; }
+  .publication-carte { height: 380px; }
+  .navigation { height: 72px; }
   .bouton-rond { width: 60px; height: 60px; }
   .ecran-accueil { gap: 0; }
 }

@@ -7,7 +7,7 @@ Reconstitué à partir de 23 captures de l'app (15 décembre 2026), pour le prot
 - tailles et espacements : à 1 px près environ ;
 - arrondis : à 1 ou 2 px près.
 
-Unité : px, pour un écran de 390 de large. Chaque valeur est marquée **[app]** (observée) ou **[proto]** (ajoutée pour notre fonctionnalité).
+Unité : px, pour un écran de 393 de large (iPhone 15 / 16). Chaque valeur est marquée **[app]** (observée) ou **[proto]** (ajoutée pour notre fonctionnalité).
 
 ---
 
@@ -60,15 +60,16 @@ Minimum visé : 4,5 pour le texte courant, 3 pour les grands titres (règle WCAG
 
 | Rôle | Police | Fidélité |
 |---|---|---|
-| Titres | **Instrument Serif** | Choix de nos maquettes. Plus étroite que celle de l'app, qui n'est pas identifiée. **Alike** est plus proche en largeur |
+| Titres | **Alike** | La police libre la plus proche de celle de l'app, qui n'est pas identifiée. À demander à Whering |
+| Lettre de l'avatar | **Titan One** | Substitut de la lettre épaisse de l'app |
 | Interface | **Manrope** | Formes et largeurs identiques aux captures |
 | Chiffres et données | **Space Mono** | Formes et largeurs très proches des captures |
 
 | Style | Police | Taille / interligne | Graisse | Exemple dans l'app |
 |---|---|---|---|---|
-| Titre Accueil | Instrument Serif | 44 / 45 | 400 | « Aime ta garde-robe » |
-| Titre Écran | Instrument Serif | 36 / 39 | 400 | « Inscrivons-nous » |
-| Titre En-tête | Instrument Serif | 28 / 30 | 400 | « Hé Flora! », « Style » |
+| Titre Accueil | Alike | 37 / 41 | 400 | « Aime ta garde-robe » |
+| Titre Écran | Alike | 30 / 34 | 400 | « Inscrivons-nous » |
+| Titre En-tête | Alike | 21 / 24 | 400 | « Hé Flora! », « Style » |
 | Interface Titre | Manrope | 18 à 20 / 24 | 700 | « Mes statistiques » |
 | Interface Section | Manrope | 14 / 20 | 700 | « Thoughts » |
 | Interface Bouton | Manrope | 15 / 20 | 600 | « Commencer » |
@@ -78,7 +79,7 @@ Minimum visé : 4,5 pour le texte courant, 3 pour les grands titres (règle WCAG
 | Données Normal | Space Mono | 13 à 14 / 18 | 400 | « 1/1 Tenues portées » |
 | Données Gras | Space Mono | 11 à 12 / 16 | 700 | « 17 Articles » |
 
-Les tailles des titres sont celles du prototype. Instrument Serif est étroite : elle demande environ 6 px de plus qu'Alike pour la même présence. Pour essayer Alike, changer `--police-titre` dans `style.css` et réduire les titres d'autant.
+Resserrer Alike de 2,5 % (`letter-spacing: -0.025em`) pour se rapprocher de la largeur d'origine.
 
 ---
 
@@ -113,6 +114,7 @@ Les tailles des titres sont celles du prototype. Instrument Serif est étroite :
 | Blanc | `blanc` | `noir` | 48 à 50 | Alternative sur fond violet |
 | Désactivé | `gris-desactive` | `blanc` | 48 | Formulaire incomplet |
 | Petit vert | `vert` | `noir` | 20 à 32 | « Suivre », « Sauvegarder » |
+| Inscription | `vert` | `noir` | 50 | Toujours actif. Un clic trop tôt indique ce qui manque [proto] |
 | Discret | aucun | `noir` | 50 | « Passer », « Plus tard » [proto] |
 
 ### Champ de saisie [app]
@@ -130,8 +132,38 @@ Texte centré. Actif : Manrope 700 et trait noir de 2 en dessous. Inactif : `gri
 - **Swipe** [proto] : 350 de large, fond blanc sur écran `gris-fond`, arrondi 22. Image, étiquettes (type et style), nom, détail. Deux cartes visibles derrière.
 - **Tenue proposée** [proto] : deux par ligne, fond blanc, arrondi 18. Cœur en haut à droite, nom, raison du choix.
 
-### Barre de navigation [app]
-Communauté, Calendrier, **+**, Style, Garde-robe. Hauteur 94, avec la zone système. Bouton + : 56, noir, halo blanc. Libellé affiché seulement sur l'onglet actif.
+### En-tête de l'accueil [app]
+Fond `gris-fond`, 72 de haut sous la barre d'état. De gauche à droite :
+- avatar de 52 : fond `lilas-avatar`, anneau blanc de 4, progression `bleu`, pastille blanche avec le pourcentage ;
+- « Hé Flora! » en Titre En-tête, à 87 du bord ;
+- flamme, cloche et loupe de 22, en contour.
+
+### Raccourcis [app]
+Cinq ronds de 52 sur `gris-fond`, icône de 18 en couleur avec contour noir : Télécharger `bleu`, Créer `lilas`, Planifier `vert`, Réviser `orange`, Lire gris.
+
+### Publication du fil [app]
+- Carte 350 × 434, fond `gris-fond`, arrondi 10.
+- Auteur : avatar de 47 (deux avatars de 30 pour « Stylisé par… »), nom en gras, détail dessous, bouton « Suivre » de 55 × 20.
+- « Réagir » sur les tenues stylisées, rond `bleu` de 42 sur les pièces.
+- Sous la carte : moodboard et cœur à gauche, drapeau et envoi à droite.
+
+### Thoughts [app]
+Bande `gris-fond` pleine largeur. Photos de 122 × 94, arrondi 5, titres en Space Mono capitales sur deux lignes.
+
+### Barre du bas [app]
+- Fond blanc, 94 de haut, ombre légère au-dessus.
+- Icônes pleines de 20 : `noir` si active, `#A8A8A8` sinon. Nom affiché seulement sous l'active.
+- Bouton + de 56, `noir`, dans une bosse blanche qui dépasse de 23.
+- Ouvert : le + devient une croix, l'écran s'assombrit, menu noir de 230 de large avec Télécharger, Planifier, Créer.
+
+### Agenda [app]
+Haut `gris-fond` : emplacement, calendrier, série. Semaine sur 7 colonnes, jour choisi en carré `vert` de 40, point `violet` si un look est prévu, gris sinon. Dessous, feuille blanche arrondie à 22, bandeau bleu clair `#B3E6FF`, puis le look du jour.
+
+### Habille-moi [app]
+2, 3 ou 4 rangées à faire défiler sur le côté. La pièce au centre est choisie, l'épingle la garde quand on lance les dés. Plateau `gris-fond` en trapèze au-dessus de la barre du bas.
+
+### Garde-robe [app]
+Haut `lilas` de 168, carte blanche de 358, avatar de 87. Compteurs en Space Mono, trait noir sous l'actif, collés en haut au défilement. Catégories en ronds de 54, cerclées de `vert` si choisies.
 
 ### Autres [app]
 - Interrupteur : 50 × 24, vert quand il est actif.
@@ -170,16 +202,19 @@ Le swipe n'est jamais le seul moyen de répondre : les boutons font la même cho
 
 Toucher l'écran passe à la fin. Si la personne a réduit les animations, l'écran final s'affiche directement.
 
-### Recherche de style [proto]
-Remplace l'écran « Ma communauté » derrière la loupe de l'accueil. La recherche de personnes reste accessible par un lien en bas.
+### Ton style [proto]
+Entre la révélation et les pourcentages. **Un seul style, au centre.** Pas d'autre catégorie ni de chiffre sur cet écran.
 
 | Élément | Règle |
 |---|---|
-| Champ | Style, pièce ou couleur. Accents et majuscules ignorés |
-| Avant de chercher | « Ton style » si le swipe est fait, sinon bannière verte vers le swipe. Puis tous les styles et les couleurs |
-| Tuile de style | Deux par ligne, 76 de haut, fond blanc, arrondi 12, image et nom |
-| Résultats | Deux par ligne, filtres Tout, Tenues, Pièces, et nombre de résultats |
-| Aucun résultat | Proposer les styles existants, jamais un écran vide |
+| Fond | Dégradé de `lilas-clair` vers presque blanc |
+| Introduction | « Ton style, c'est », Manrope 20 |
+| Image | Un seul look au centre sur carte blanche, arrondi 26. Deux cartes `violet` et `vert` dépassent derrière |
+| Nom du style | Alike, environ 65 |
+| Suite | « Voir mes stats » ouvre les pourcentages |
+
+### Cadre iPhone
+iPhone 15 / 16 : boîtier 71,6 × 147,6 mm, soit 432 × 891 px, et écran 393 × 852. Dynamic Island 126 × 37, barre d'accueil 139 × 5. Sur un vrai téléphone, le cadre disparaît.
 
 ---
 
@@ -225,7 +260,7 @@ Défauts visibles sur les captures : « Télécharger » coupé sur deux lignes,
   --arrondi-grande-carte: 18px;
 
   /* Polices */
-  --police-titre: "Instrument Serif", serif;
+  --police-titre: "Alike", serif;
   --police-interface: "Manrope", sans-serif;
   --police-donnees: "Space Mono", monospace;
 }

@@ -5,6 +5,10 @@ const DISTANCE_SWIPE = 90;    // pixels à parcourir pour valider un swipe
 const VITESSE_SWIPE = 0.5;    // un geste court mais rapide compte aussi (px/ms)
 const DUREE_SORTIE = 280;     // durée de sortie d'une carte (ms)
 
+// Personne fictive affichée sur l'accueil après l'inscription
+const PRENOM = "Flora";
+const PROFIL_COMPLET = 35;    // anneau bleu autour de l'avatar, en %
+
 // ---------- 2. ÉTAT ----------
 let cartes = CARTES;          // paquet en cours
 let indexCarte = 0;
@@ -12,15 +16,16 @@ let likes = [];
 let gardees = new Set();      // images des tenues gardées avec le cœur
 let ecranActuel = "bienvenue";
 let avantInscription = "tenues";
-let avantRecherche = "accueil-neutre";
-let filtreRecherche = "tout";  // "tout", "tenues" ou "pieces"
 let carteEnSortie = false;
 let minuterie = null;
 let minuterieMessage = null;
+let echelle = 1;              // taille de l'iPhone à l'écran (1 = taille réelle)
+let tailleReelle = false;
 
 // ---------- 3. RACCOURCIS ----------
 const $ = (id) => document.getElementById(id);
 const pile = $("pile");
+const telephone = $("telephone"); // la classe "invite" y est ajoutée quand la personne n'a pas de compte
 
 // Crée un élément : creer("p", "petit", "Bonjour")
 function creer(balise, classe = "", texte = "") {
@@ -44,6 +49,17 @@ function creerIcone(nom) {
   return modele.content.firstChild;
 }
 
+// Comme creer(), mais *un mot entre étoiles* devient <strong>
+function creerTexteFort(balise, classe, texte) {
+  const el = creer(balise, classe);
+  texte.split("*").forEach((morceau, i) => el.append(i % 2 ? creer("strong", "", morceau) : morceau));
+  return el;
+}
+
+function horsPrototype() {
+  afficherMessage(t("commun.horsPrototype"));
+}
+
 // ---------- 4. TEXTES ----------
 document.documentElement.lang = LANGUE;
 document.querySelectorAll("[data-texte]").forEach((el) => { el.textContent = t(el.dataset.texte); });
@@ -56,8 +72,9 @@ document.querySelectorAll("[data-placeholder]").forEach((el) => {
 // ---------- 5. NAVIGATION ----------
 function allerA(nom) {
   if (nom === "inscription") preparerInscription();
-  if (nom === "accueil-perso") afficherAccueilPerso();
-  if (nom === "recherche") ouvrirRecherche();
+  if (nom === "accueil-perso") afficherFil("perso");
+  if (nom.startsWith("accueil-")) telephone.classList.toggle("invite", nom === "accueil-neutre");
+  fermerMenus();
   $("ecran-" + ecranActuel).classList.remove("actif");
   ecranActuel = nom;
   const ecran = $("ecran-" + nom);
@@ -140,7 +157,7 @@ function activerGeste(el) {
 
   el.addEventListener("pointermove", (e) => {
     if (!enCours) return;
-    dx = e.clientX - departX;
+    dx = (e.clientX - departX) / echelle;
     el.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
     el.style.setProperty("--oui", Math.max(0, Math.min(1, dx / DISTANCE_SWIPE)));
     el.style.setProperty("--non", Math.max(0, Math.min(1, -dx / DISTANCE_SWIPE)));
@@ -191,6 +208,7 @@ function terminerSwipe() {
   afficherStyle();
   afficherTenues();
   afficherRevelation();
+  afficherMonStyle();
   allerA("revelation");
 }
 
@@ -233,6 +251,19 @@ $("ecran-revelation").addEventListener("click", (e) => {
     if (a.effect.getTiming().iterations !== Infinity) a.finish();
   });
 });
+
+// ---------- 8 ter. TON STYLE, UN SEUL, AU CENTRE ----------
+// Montre seulement le style le plus fort. Les autres n'apparaissent qu'avec les pourcentages.
+function afficherMonStyle() {
+  const style = calculerProfil()[0].style;
+  // Une tenue dont c'est le style principal, sinon la plus proche
+  const rang = (a) => (a.styles.includes(style) ? a.styles.indexOf(style) : 9);
+  const look = [...TENUES].sort((a, b) => rang(a) - rang(b))[0];
+
+  $("mon-style-look").replaceChildren(creerImage(look.image, look.nom));
+  $("mon-style-nom").textContent = t("nom." + style);
+  $("mon-style-phrase").textContent = t("monStyle." + style);
+}
 
 // ---------- 9. CALCUL DU STYLE ----------
 // Premier style d'une carte likée : 2 points. Style secondaire : 1 point.
@@ -288,7 +319,7 @@ function afficherStyle() {
     const rond = creer("span");
     rond.style.background = COULEURS[nom];
     rond.setAttribute("role", "img");
-    rond.setAttribute("aria-label", nom);
+    rond.setAttribute("aria-label", t("couleur." + nom));
     return rond;
   }));
 }
@@ -334,159 +365,287 @@ function quitterInscription() {
   allerA(likes.length >= LIKES_MINIMUM ? "accueil-perso" : "accueil-neutre");
 }
 
-// ---------- 13. ACCUEILS ----------
-function afficherFiltres(id, noms) {
-  $(id).replaceChildren(...noms.map((nom, i) => {
-    const bouton = creer("button", "filtre" + (i === 0 ? " filtre-actif" : ""), nom);
-    if (i > 0) bouton.addEventListener("click", () => afficherMessage(t("commun.horsPrototype")));
+// Renvoie le premier champ à corriger et le message à afficher, ou undefined si tout est bon
+function champManquant() {
+  const mdp = $("champ-mdp").value;
+  if (!$("champ-email").value.includes("@")) return ["champ-email", "inscription.manqueEmail"];
+  if (mdp.length < 6) return ["champ-mdp", "inscription.manqueMdp"];
+  if (mdp !== $("champ-mdp2").value) return ["champ-mdp2", "inscription.manqueConfirmer"];
+  if (!$("case-conditions").checked) return ["case-conditions", "inscription.manqueConditions"];
+}
+
+$("texte-conditions").replaceWith(creerTexteFort("span", "", t("inscription.conditions")));
+document.querySelectorAll(".champ-secret button").forEach((oeil) => oeil.addEventListener("click", () => {
+  const champ = oeil.previousElementSibling;
+  champ.type = champ.type === "password" ? "text" : "password";
+  oeil.setAttribute("aria-pressed", champ.type === "text");
+}));
+
+// ---------- 13. ACCUEILS (onglet Communauté de l'app) ----------
+// Membres fictifs : remplacer par de vrais comptes de démonstration si besoin
+const MEMBRES = ["lena.mtl", "noe_archive", "ines.wears", "samvintage", "maya.looks"];
+const ARTICLES = [
+  { image: "thoughts_1.jpg", titre: "What are you Whering at Lond…" },
+  { image: "thoughts_2.jpg", titre: "Welcome to Kemi Alemoru's guest…" },
+  { image: "thoughts_3.jpg", titre: "Zooey Gleaves best indie de…" }
+];
+const FILTRES = [
+  { nom: "pourToi" },
+  { nom: "selfies" },
+  { nom: "styles", choix: ["tout", "parToi", "pourToi", "amis"] },
+  { nom: "tenues" },
+  { nom: "moodboards" },
+  { nom: "pieces", choix: ["tout", "garderobe", "envies", "amis"] }
+];
+const filtreActif = { perso: "pourToi", neutre: "pourToi" };
+const choixActif = { styles: "tout", pieces: "tout" };
+
+function creerAvatar(nom) {
+  return creer("span", "avatar-membre", nom[0].toUpperCase());
+}
+
+// Petit bouton avec une icône et un nom pour les lecteurs d'écran
+function creerAction(icone, label, action = horsPrototype) {
+  const bouton = creer("button");
+  bouton.append(creerIcone(icone));
+  bouton.setAttribute("aria-label", label);
+  bouton.addEventListener("click", () => action(bouton));
+  return bouton;
+}
+
+// Une publication du fil. genre : "style" (stylisé par…), "tenue" ou "piece"
+function creerPublication(article, genre, membre, detail) {
+  const el = creer("article", "publication");
+  const carte = creer("div", "publication-carte");
+
+  const auteur = creer("header", "auteur");
+  const avatars = creer("div", genre === "style" ? "avatars avatars-duo" : "avatars");
+  avatars.append(creerAvatar(membre));
+  if (genre === "style") avatars.append(creerAvatar(PRENOM));
+  const textes = creer("div", "auteur-texte");
+  const titre = genre === "style" ? t("fil.stylise", { a: membre, b: t("fil.toi") })
+    : genre === "piece" ? t("fil.ajoute", { a: membre }) : "*" + membre + "*";
+  textes.append(creerTexteFort("p", "", titre), creer("small", "", detail));
+  const suivre = creer("button", "suivre", t("fil.suivre"));
+  suivre.addEventListener("click", () => {
+    const suivi = suivre.classList.toggle("suivi");
+    suivre.textContent = t(suivi ? "fil.suivi" : "fil.suivre");
+  });
+  auteur.append(avatars, textes, suivre);
+
+  carte.append(auteur, creerImage(article.image, article.nom));
+  if (genre === "style") {
+    const reagir = creer("button", "reagir");
+    const emoji = creer("span", "", "🙌");
+    emoji.setAttribute("aria-hidden", "true");
+    reagir.append(emoji, t("fil.reagir"));
+    reagir.addEventListener("click", horsPrototype);
+    carte.append(reagir);
+  }
+  if (genre === "piece") {
+    const ajouter = creerAction("ajout-garderobe", t("fil.garderobe"), () => afficherMessage(t("fil.ajoutee")));
+    ajouter.className = "ajout-garderobe";
+    carte.append(ajouter);
+  }
+
+  const actions = creer("div", "publication-actions");
+  const coeur = creerAction("coeur", t("commun.enregistrer") + " : " + article.nom, (bouton) => {
+    if (!gardees.delete(article.image)) gardees.add(article.image);
+    bouton.setAttribute("aria-pressed", gardees.has(article.image));
+  });
+  coeur.className = "coeur-fil";
+  coeur.setAttribute("aria-pressed", gardees.has(article.image));
+  actions.append(
+    creerAction("moodboard", t("fil.moodboard")), coeur, creer("span", "espace"),
+    creerAction("drapeau", t("fil.signaler")), creerAction("envoyer", t("fil.partager"))
+  );
+  el.append(carte, actions);
+  return el;
+}
+
+function creerThoughts() {
+  const section = creer("section", "thoughts");
+  const haut = creer("header");
+  const tout = creer("button", "", t("thoughts.tout"));
+  tout.append(creerIcone("suite"));
+  tout.addEventListener("click", horsPrototype);
+  haut.append(creer("h2", "", t("thoughts.titre")), tout);
+  const liste = creer("div", "thoughts-liste");
+  liste.append(...ARTICLES.map((article) => {
+    const bouton = creer("button");
+    const img = creerImage(article.image);
+    img.src = "Images/accueil/" + article.image;
+    bouton.append(img, creer("span", "", article.titre));
+    bouton.addEventListener("click", horsPrototype);
     return bouton;
   }));
+  section.append(haut, liste);
+  return section;
 }
 
-function afficherAccueilPerso() {
-  const styles = calculerProfil().slice(0, 2).map((s) => t("nom." + s.style));
-  afficherFiltres("filtres-perso", [t("accueil.pourToi"), ...styles, t("accueil.tenues")]);
-  $("fil-perso").replaceChildren(...choisirTenues().map(creerTenue));
+// Les publications selon le filtre choisi. Après le swipe, elles suivent le style de la personne.
+function publicationsPour(type) {
+  const perso = type === "perso";
+  const filtre = filtreActif[type];
+  const part = perso ? Object.fromEntries(calculerProfil().map((s) => [s.style, s.exact])) : {};
+  const note = (a) => (part[a.styles[0]] || 0) * 2 + (part[a.styles[1]] || 0);
+  const detail = (a) => {
+    if (!perso) return t("fil.tendance");
+    const style = [...a.styles].sort((x, y) => (part[y] || 0) - (part[x] || 0))[0];
+    return part[style] ? t("fil.raison", { a: t("nom." + style) }) : t("fil.suggere");
+  };
+  const membre = (i) => MEMBRES[i % MEMBRES.length];
+
+  if (filtre === "pieces") {
+    const pieces = [...CARTES_PLUS, ...CARTES].filter((a) => !a.tenue);
+    return pieces.sort((a, b) => note(b) - note(a)).slice(0, 6).map((a, i) => creerPublication(a, "piece", membre(i + 1), detail(a)));
+  }
+  const tenues = perso ? choisirTenues() : ["reco_robe.jpg", "reco_cuir_jean.jpg", "reco_satin.jpg"].map((image) => TENUES.find((x) => x.image === image));
+  if (filtre === "styles") return perso ? tenues.slice(0, 2).map((a, i) => creerPublication(a, "style", membre(i), detail(a))) : [];
+  return tenues.map((a, i) => creerPublication(a, perso && filtre === "pourToi" && i === 0 ? "style" : "tenue", membre(i), detail(a)));
 }
 
-afficherFiltres("filtres-neutre", [t("accueil.tendances"), t("accueil.selfies"), t("accueil.tenues")]);
-$("fil-neutre").replaceChildren(...["reco_robe.jpg", "reco_cuir_jean.jpg", "reco_satin.jpg"].map((image) =>
-  creerTenue({ ...TENUES.find((x) => x.image === image), raison: t("accueil.tendance") })
-));
+function creerFiltres(type) {
+  const barre = creer("div", "filtres");
+  FILTRES.forEach(({ nom, choix }) => {
+    const actif = filtreActif[type] === nom;
+    const libelle = t("filtre." + nom) + (choix ? ": " + t("choix." + choixActif[nom]) : "");
+    const bouton = creer("button", "filtre" + (actif ? " filtre-actif" : ""), libelle);
+    bouton.setAttribute("aria-pressed", actif);
+    if (choix) {
+      bouton.append(creerIcone("bas"));
+      bouton.setAttribute("aria-haspopup", "true");
+    }
+    bouton.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const dejaOuvert = !!document.querySelector(".menu-filtre");
+      fermerMenus();
+      if (nom === "selfies" || nom === "moodboards") return horsPrototype();
+      const position = barre.scrollLeft;
+      if (!actif) {
+        filtreActif[type] = nom;
+        afficherFil(type);
+      }
+      const nouvelle = document.querySelector(`[data-accueil="${type}"] .filtres`);
+      nouvelle.scrollLeft = position;
+      if (choix && !(actif && dejaOuvert)) ouvrirMenuFiltre(type, nom, choix, nouvelle);
+    });
+    barre.append(bouton);
+  });
+  return barre;
+}
 
-document.querySelectorAll(".navigation").forEach((nav) => {
-  ["communaute", "calendrier", "ajouter", "style", "garderobe"].forEach((nom, i) => {
+function ouvrirMenuFiltre(type, nom, choix, barre) {
+  const pilule = barre.children[FILTRES.findIndex((f) => f.nom === nom)];
+  pilule.scrollIntoView({ block: "nearest", inline: "center" });
+  const menu = creer("div", "menu-filtre");
+  menu.append(...choix.map((c) => {
+    const bouton = creer("button", choixActif[nom] === c ? "choisi" : "", t("choix." + c));
+    bouton.addEventListener("click", () => {
+      const position = barre.scrollLeft;
+      choixActif[nom] = c;
+      fermerMenus();
+      afficherFil(type);
+      const nouvelle = document.querySelector(`[data-accueil="${type}"] .filtres`);
+      nouvelle.scrollLeft = position;
+      nouvelle.querySelector(".filtre-actif").scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    return bouton;
+  }));
+  const cadre = barre.parentElement.getBoundingClientRect();
+  const place = pilule.getBoundingClientRect();
+  menu.style.left = (place.left - cadre.left) / echelle + "px";
+  menu.style.top = (place.bottom - cadre.top) / echelle + barre.parentElement.scrollTop + "px";
+  menu.style.width = place.width / echelle + "px";
+  barre.parentElement.append(menu);
+}
+
+function afficherFil(type) {
+  const zone = document.querySelector(`[data-accueil="${type}"]`);
+  const raccourcis = creer("div", "raccourcis");
+  raccourcis.append(...["telecharger", "creer", "planifier", "reviser", "lire"].map((nom) => {
+    const bouton = creer("button");
+    const rond = creer("span", "raccourci-rond");
+    rond.append(creerIcone("raccourci-" + nom));
+    bouton.append(rond, t("raccourci." + nom));
+    bouton.addEventListener("click", () => ouvrirRaccourci(nom));
+    return bouton;
+  }));
+
+  const publications = publicationsPour(type);
+  // "Par toi" ou "amis" : un nouveau compte n'a encore rien ici
+  const nom = filtreActif[type];
+  if (["parToi", "amis", "garderobe", "envies"].includes(choixActif[nom])) publications.length = 0;
+  if (!publications.length) publications.push(creer("p", "fil-vide", t("fil.vide")));
+  if (nom === "pourToi") publications.splice(1, 0, creerThoughts());
+  zone.replaceChildren(raccourcis, creerFiltres(type), ...publications);
+}
+
+$("accueil-bonjour").textContent = t("accueil.bonjour", { nom: PRENOM });
+$("avatar-lettre").textContent = PRENOM[0];
+$("avatar-part").textContent = PROFIL_COMPLET + "%";
+$("avatar-progres").style.strokeDasharray = PROFIL_COMPLET + " 100";
+afficherFil("neutre");
+
+// Barre du bas et menu du bouton +
+document.querySelectorAll(".pied").forEach((pied) => {
+  const voile = creer("div", "voile");
+  const menu = creer("div", "menu-plus");
+  menu.append(...["telecharger", "planifier", "creer"].map((nom) => {
+    const bouton = creer("button", "", t("raccourci." + nom));
+    bouton.addEventListener("click", () => { fermerMenus(); ouvrirRaccourci(nom); });
+    return bouton;
+  }));
+  voile.append(menu);
+  voile.addEventListener("click", fermerMenus);
+
+  const nav = creer("nav", "navigation");
+  ["communaute", "calendrier", "ajouter", "style", "garderobe"].forEach((nom) => {
     const bouton = creer("button", nom === "ajouter" ? "nav-plus" : "");
-    bouton.append(creerIcone(nom === "ajouter" ? "plus" : nom));
-    if (i === 0) {
-      bouton.setAttribute("aria-current", "page");
-      bouton.append(creer("span", "", t("nav." + nom)));
+    if (nom === "ajouter") {
+      bouton.append(creerIcone("plus"));
+      bouton.setAttribute("aria-label", t("nav.ajouter"));
+      bouton.setAttribute("aria-expanded", "false");
+      bouton.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const ouvrir = !pied.classList.contains("ouvert");
+        fermerMenus();
+        pied.classList.toggle("ouvert", ouvrir);
+        bouton.setAttribute("aria-expanded", ouvrir);
+        bouton.setAttribute("aria-label", t(ouvrir ? "nav.fermer" : "nav.ajouter"));
+      });
     } else {
-      bouton.setAttribute("aria-label", t("nav." + nom));
-      bouton.addEventListener("click", () => afficherMessage(t("commun.horsPrototype")));
+      bouton.append(creerIcone("nav-" + nom));
+      if (nom === pied.dataset.onglet) {
+        bouton.setAttribute("aria-current", "page");
+        bouton.append(creer("span", "", t("nav." + nom)));
+      } else {
+        bouton.setAttribute("aria-label", t("nav." + nom));
+        bouton.addEventListener("click", () => ouvrirOnglet(nom)); // onglets.js
+      }
     }
     nav.append(bouton);
   });
+  pied.append(voile, nav);
 });
 
-// ---------- 14. RECHERCHE DE STYLE ----------
-const champ = $("champ-recherche");
-const toutesLesPieces = [...TENUES, ...CARTES, ...CARTES_PLUS];
-
-// "Bohème" et "boheme" doivent donner le même résultat
-function simplifier(texte) {
-  return texte.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function fermerMenus() {
+  document.querySelectorAll(".menu-filtre").forEach((menu) => menu.remove());
+  document.querySelectorAll(".pied.ouvert").forEach((pied) => {
+    pied.classList.remove("ouvert");
+    const plus = pied.querySelector(".nav-plus");
+    plus.setAttribute("aria-expanded", "false");
+    plus.setAttribute("aria-label", t("nav.ajouter"));
+  });
 }
+document.addEventListener("click", (e) => { if (!e.target.closest(".menu-filtre, .nav-plus")) fermerMenus(); });
 
-// Tous les mots qui permettent de trouver un article
-function motsDe(article) {
-  return simplifier([
-    article.nom, article.detail,
-    ...article.styles.map((s) => t("nom." + s) + " " + STYLES[s].mots),
-    ...article.couleurs.map((c) => t("couleur." + c))
-  ].join(" ")).split(/[^a-z0-9]+/);
-}
-
-// Chaque mot cherché doit être le début d'un mot de l'article.
-// Les articles dont c'est le style principal passent devant.
-function chercher(demande) {
-  const mots = simplifier(demande).split(/[^a-z0-9]+/).filter(Boolean);
-  const principal = (a) => mots.some((m) => simplifier(t("nom." + a.styles[0])).startsWith(m));
-  return toutesLesPieces
-    .filter((a) => { const index = motsDe(a); return mots.every((m) => index.some((mot) => mot.startsWith(m))); })
-    .sort((a, b) => principal(b) - principal(a));
-}
-
-function lancerRecherche(texte) {
-  champ.value = texte;
-  filtreRecherche = "tout";
-  afficherRecherche();
-  $("recherche-resultats").scrollTop = 0;
-}
-
-function creerTuile(style, detail = "") {
-  const tuile = creer("button", "tuile");
-  const texte = creer("div");
-  texte.append(creer("strong", "", t("nom." + style)));
-  if (detail) texte.append(creer("span", "compteur", detail));
-  tuile.append(creerImage(STYLES[style].image), texte);
-  tuile.addEventListener("click", () => lancerRecherche(t("nom." + style)));
-  return tuile;
-}
-
-// Remet la recherche à zéro et adapte les idées au profil
-function ouvrirRecherche() {
-  avantRecherche = ecranActuel;
-  champ.value = "";
-  const zone = $("recherche-profil");
-
-  if (likes.length >= LIKES_MINIMUM) {
-    const profil = calculerProfil().slice(0, 2);
-    const tuiles = creer("div", "tuiles");
-    tuiles.append(...profil.map(({ style, part }) => creerTuile(style, part + "%")));
-    zone.replaceChildren(creer("h2", "mini-titre", t("recherche.tonStyle")), tuiles);
-  } else {
-    // Pas encore de style : on propose le swipe
-    const banniere = document.querySelector(".banniere").cloneNode(true);
-    const bouton = banniere.querySelector("button");
-    bouton.removeAttribute("id");
-    bouton.addEventListener("click", () => demarrerSwipe(CARTES));
-    zone.replaceChildren(banniere);
-  }
-  afficherRecherche();
-}
-
-function afficherRecherche() {
-  const demande = champ.value.trim();
-  $("btn-effacer").hidden = !champ.value;
-  $("recherche-idees").hidden = !!demande;
-  $("recherche-resultats").hidden = !demande;
-  if (!demande) return;
-
-  const trouves = chercher(demande);
-  const visibles = trouves.filter((a) => filtreRecherche === "tout" || a.tenue === (filtreRecherche === "tenues"));
-
-  $("recherche-filtres").replaceChildren(...[["tout", "recherche.tout"], ["tenues", "accueil.tenues"], ["pieces", "recherche.pieces"]].map(([nom, cle]) => {
-    const bouton = creer("button", "filtre" + (nom === filtreRecherche ? " filtre-actif" : ""), t(cle));
-    bouton.setAttribute("aria-pressed", nom === filtreRecherche);
-    bouton.addEventListener("click", () => { filtreRecherche = nom; afficherRecherche(); });
-    return bouton;
-  }));
-  $("recherche-filtres").hidden = !trouves.length;
-
-  $("recherche-nombre").textContent = !trouves.length ? t("recherche.vide", { q: demande })
-    : visibles.length === 1 ? t("recherche.nombreUn") : t("recherche.nombre", { n: visibles.length });
-
-  $("recherche-grille").replaceChildren(...visibles.map((a) =>
-    creerTenue({ ...a, raison: a.styles.map((s) => t("nom." + s)).join(", ") })
-  ));
-
-  // Aucun résultat : on propose les styles existants
-  $("recherche-secours").replaceChildren(...(trouves.length ? [] : Object.keys(STYLES)).map((style) => {
-    const bouton = creer("button", "filtre", t("nom." + style));
-    bouton.addEventListener("click", () => lancerRecherche(t("nom." + style)));
-    return bouton;
-  }));
-}
-
-$("recherche-styles").replaceChildren(...Object.keys(STYLES).map((style) => creerTuile(style)));
-$("recherche-couleurs").replaceChildren(...Object.keys(COULEURS).map((nom) => {
-  const rond = creer("button");
-  rond.style.background = COULEURS[nom];
-  rond.setAttribute("aria-label", t("couleur." + nom));
-  rond.addEventListener("click", () => lancerRecherche(t("couleur." + nom)));
-  return rond;
-}));
-
-champ.addEventListener("input", () => { filtreRecherche = "tout"; afficherRecherche(); });
-champ.addEventListener("keydown", (e) => { if (e.key === "Enter") champ.blur(); });
-$("btn-effacer").addEventListener("click", () => { champ.value = ""; afficherRecherche(); champ.focus(); });
-$("btn-retour-recherche").addEventListener("click", () => allerA(avantRecherche));
-
-// ---------- 15. BOUTONS ET CLAVIER ----------
+// ---------- 14. BOUTONS ET CLAVIER ----------
 document.querySelectorAll("[data-vers]").forEach((b) => b.addEventListener("click", () => allerA(b.dataset.vers)));
 document.querySelectorAll("[data-encore]").forEach((b) => b.addEventListener("click", () => demarrerSwipe(CARTES_PLUS)));
 document.querySelectorAll("[data-hors]").forEach((b) => b.addEventListener("click", () => afficherMessage(t("commun.horsPrototype"))));
+
+document.querySelectorAll("[data-connexion]").forEach((b) => b.addEventListener("click", quitterInscription));
 
 $("btn-swiper").addEventListener("click", () => demarrerSwipe(CARTES));
 $("btn-banniere").addEventListener("click", () => demarrerSwipe(CARTES));
@@ -496,11 +655,109 @@ $("btn-retour-inscription").addEventListener("click", () => allerA(avantInscript
 $("btn-plus-tard").addEventListener("click", quitterInscription);
 $("formulaire").addEventListener("submit", (e) => {
   e.preventDefault(); // prototype : rien n'est envoyé
+  const manque = champManquant();
+  if (manque) {
+    $(manque[0]).focus();
+    return afficherMessage(t(manque[1]));
+  }
   quitterInscription();
 });
 
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") fermerMenus();
   if (e.repeat || ecranActuel !== "swipe") return;
   if (e.key === "ArrowRight") repondre(true);
   if (e.key === "ArrowLeft") repondre(false);
+});
+
+// ---------- 15. IPHONE : TAILLE À L'ÉCRAN ----------
+// Le téléphone garde ses vraies proportions. Il est seulement réduit s'il dépasse de la fenêtre.
+function ajusterIphone() {
+  const surTelephone = window.matchMedia("(max-width: 500px)").matches;
+  const place = Math.min((window.innerHeight - 32) / 891, (window.innerWidth - 40) / 440);
+  echelle = surTelephone || tailleReelle ? 1 : Math.min(1, place);
+  $("iphone").style.transform = echelle === 1 ? "" : `scale(${echelle})`;
+  document.body.classList.toggle("taille-reelle", tailleReelle);
+  $("btn-taille").textContent = t(tailleReelle ? "cadre.ajuster" : "cadre.reel");
+  $("btn-taille").hidden = surTelephone || place >= 1; // inutile si tout tient déjà
+}
+$("btn-taille").addEventListener("click", () => { tailleReelle = !tailleReelle; ajusterIphone(); });
+window.addEventListener("resize", ajusterIphone);
+ajusterIphone();
+
+// ---------- 16. DÉFILEMENT COMME AU DOIGT ----------
+// Au doigt et au trackpad, le défilement est natif. Ici on ajoute deux choses pour la souris :
+// glisser le contenu, et faire défiler à la molette même au-dessus de l'en-tête ou du footer.
+
+telephone.addEventListener("wheel", (e) => {
+  const rangee = e.target.closest(".rangee");
+  if (rangee) return tournerRangee(rangee, e); // onglets.js
+  if (e.target.closest(".defile") || ecranActuel === "swipe") return;
+  const zone = document.querySelector(".ecran.actif .defile");
+  if (zone) zone.scrollTop += e.deltaY;
+}, { passive: true });
+
+telephone.addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("input")) return;
+  const verticale = e.target.closest(".defile");
+  const horizontale = e.target.closest(".filtres, .thoughts-liste, .rangee, .categories");
+  if (!verticale && !horizontale) return;
+
+  const depart = { x: e.clientX, y: e.clientY };
+  let zone = null; // choisie au premier mouvement, selon sa direction
+  let dernier = 0;
+  let vitesse = 0;
+  let temps = 0;
+
+  function bouger(ev) {
+    const dx = ev.clientX - depart.x;
+    const dy = ev.clientY - depart.y;
+    if (!zone) {
+      if (Math.hypot(dx, dy) < 6) return;
+      zone = horizontale && Math.abs(dx) > Math.abs(dy) ? horizontale : verticale;
+      if (!zone) return finir();
+      fermerMenus();
+      telephone.classList.add("en-defilement");
+      dernier = zone === horizontale ? ev.clientX : ev.clientY;
+      temps = ev.timeStamp;
+      return;
+    }
+    const position = zone === horizontale ? ev.clientX : ev.clientY;
+    const pas = (dernier - position) / echelle;
+    zone[zone === horizontale ? "scrollLeft" : "scrollTop"] += pas;
+    vitesse = pas / Math.max(1, ev.timeStamp - temps);
+    dernier = position;
+    temps = ev.timeStamp;
+  }
+
+  function finir(ev) {
+    window.removeEventListener("pointermove", bouger);
+    window.removeEventListener("pointerup", finir);
+    window.removeEventListener("pointercancel", finir);
+    if (!zone) return;
+    // Le clic qui suit un glissement ne doit pas activer le bouton sous la souris
+    const bloquer = (clic) => { clic.stopPropagation(); clic.preventDefault(); };
+    window.addEventListener("click", bloquer, { capture: true, once: true });
+    setTimeout(() => {
+      window.removeEventListener("click", bloquer, { capture: true });
+      telephone.classList.remove("en-defilement");
+    }, 0);
+    if (zone.classList.contains("rangee")) {
+      setTimeout(() => centrer(zone, Math.round((zone.scrollLeft + vitesse * 120) / zone.firstChild.offsetWidth)), 0); // onglets.js
+      return;
+    }
+    // Petit élan, sauf si la souris s'est arrêtée avant de lâcher
+    if (!ev || ev.timeStamp - temps > 60) return;
+    const axe = zone === horizontale ? "scrollLeft" : "scrollTop";
+    const cible = zone;
+    (function elan() {
+      vitesse *= 0.94;
+      cible[axe] += vitesse * 16;
+      if (Math.abs(vitesse) > 0.03) requestAnimationFrame(elan);
+    })();
+  }
+
+  window.addEventListener("pointermove", bouger);
+  window.addEventListener("pointerup", finir);
+  window.addEventListener("pointercancel", finir);
 });

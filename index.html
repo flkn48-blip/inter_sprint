@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Whering : prototype onboarding</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="onglets.css">
 </head>
 <body>
 
@@ -16,16 +17,65 @@
     <symbol id="i-coeur" viewBox="0 0 24 24"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.5 1.8c0 3.6-2.5 7.1-9.5 12.1Z"/></symbol>
     <symbol id="i-style" viewBox="0 0 24 24"><path d="M12 2.5c1 5.5 4 8.5 9.5 9.5-5.5 1-8.5 4-9.5 9.5-1-5.5-4-8.5-9.5-9.5 5.5-1 8.5-4 9.5-9.5Z"/></symbol>
     <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6"/></symbol>
-    <symbol id="i-recherche" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="i-communaute" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></symbol>
-    <symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
-    <symbol id="i-garderobe" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="1"/><path d="M12 3v14M4.5 17h15M9.5 9v3M14.5 9v3"/></symbol>
+    <symbol id="i-flamme" viewBox="0 0 24 24"><path d="M12.6 2.8c.5 3.2-2.3 4.6-3.3 6.9-.7-.6-1.2-1.4-1.4-2.5C5.5 9 3.8 11.4 3.8 14a8.2 8.2 0 0 0 16.4 0c0-4.6-3.4-8.6-7.6-11.2Z"/><path d="M16.3 14.5a4.3 4.3 0 0 1-3.6 3.7"/></symbol>
+    <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M12 2.2v1.6M12 3.8a5.8 5.8 0 0 0-5.8 5.8c0 4.6-1.4 6.3-2.7 8.2h17c-1.3-1.9-2.7-3.6-2.7-8.2A5.8 5.8 0 0 0 12 3.8ZM9.3 18.2a2.7 2.7 0 0 0 5.4 0"/></symbol>
+    <symbol id="i-loupe-app" viewBox="0 0 24 24"><circle cx="10.2" cy="10.2" r="7.7"/><path d="m15.8 15.8 6 6"/></symbol>
+    <symbol id="i-bas" viewBox="0 0 24 24"><path d="m4 8 8 8 8-8"/></symbol>
+    <symbol id="i-suite" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-oeil" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-moodboard" viewBox="0 0 24 24"><path d="M14 21H5.5A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5V15M12 3v18M3 9h9M12 14.5h4"/><rect x="15" y="15.5" width="7" height="6.5" rx="1.5" fill="currentColor"/><path d="M18.5 17.3v3M17 18.8h3" stroke="#fff" stroke-width="1.2"/></symbol>
+    <symbol id="i-drapeau" viewBox="0 0 24 24"><path d="M4.5 22V3.5h8l1.3 2.2h6.2v9.6h-6.6l-1.4-2H4.5"/></symbol>
+    <symbol id="i-envoyer" viewBox="0 0 24 24"><path d="M21.5 2.5 2 12l7.2 2.6 4.3 7zM21.5 2.5 9.2 14.6"/></symbol>
+
+    <symbol id="i-ajout-garderobe" viewBox="0 0 24 24"><path d="M19.5 11V3h-15v18h11M12 3v14.5M4.5 17.5H15M9 9v3M15 9v3"/><circle cx="19.5" cy="17.5" r="3.5" fill="#00c3ff"/><path d="M19.5 15.8v3.4M17.8 17.5h3.4"/></symbol>
+
+    <!-- Raccourcis de l'accueil, en couleur -->
+    <symbol id="i-raccourci-telecharger" viewBox="0 0 24 24"><g stroke="#242424" stroke-width="1.5"><rect x="3.5" y="2" width="17" height="20" rx="1" fill="#00c3ff"/><path d="M12 2v16M3.5 18h17M9 8v3.5M15 8v3.5"/></g></symbol>
+    <symbol id="i-raccourci-creer" viewBox="0 0 24 24"><g stroke="#242424" stroke-width="1.5"><path d="M7.5 2.5 1.5 4l.8 5 3-.3-.8 12h12.5V9l3 .2.7-5.2-6-1.5c-1.5 2-5.7 2-7.2 0Z" fill="#ceb4fd"/><path d="M18 12.5c.6 3 1.7 4.2 4.8 4.8-3.1.6-4.2 1.8-4.8 4.9-.6-3.1-1.7-4.3-4.8-4.9 3.1-.6 4.2-1.8 4.8-4.8Z" fill="#ceb4fd"/></g></symbol>
+    <symbol id="i-raccourci-planifier" viewBox="0 0 24 24"><g stroke="#242424" stroke-width="1.5"><path d="M2 4.5h19v16.5H2z" fill="#c8ff00"/><path d="M2 8.5h19M6.5 2.5v4M16.5 2.5v4"/><circle cx="19.5" cy="15.5" r="3.6" fill="#c8ff00"/><path d="M19.5 13.7v3.6M17.7 15.5h3.6"/></g></symbol>
+    <symbol id="i-raccourci-reviser" viewBox="0 0 24 24"><g stroke="#242424" stroke-width="1.5" fill="#ff7415"><rect x="3" y="8" width="6" height="13.5" rx="1"/><rect x="15" y="2.5" width="6" height="19" rx="1"/><rect x="9" y="13" width="6" height="8.5"/></g></symbol>
+    <symbol id="i-raccourci-lire" viewBox="0 0 24 24"><g stroke="#242424" stroke-width="1.5"><path d="M4 2h12l4 4v16H4z" fill="#dcdcdc"/><path d="M7.5 8h9M7.5 11.5h9M7.5 15h9M7.5 18.5h5" /></g></symbol>
+
+    <!-- Barre du bas : icônes pleines -->
+    <symbol id="i-nav-communaute" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="12" r="12"/></g><g stroke="#fff" stroke-width="1.1"><path d="M0 12h24M12 0v24M2.6 5.2c5.4 3 13.4 3 18.8 0M2.6 18.8c5.4-3 13.4-3 18.8 0"/><ellipse cx="12" cy="12" rx="6" ry="12"/></g></symbol>
+    <symbol id="i-nav-calendrier" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M1 5a2.5 2.5 0 0 1 2.5-2.5h17A2.5 2.5 0 0 1 23 5v4H1zM1 11h22v10.5a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 1 21.5z"/></g><path d="M6.8 1.5V4M17.2 1.5V4" stroke="#fff" stroke-width="4.6"/><path d="M6.8 1.2V4M17.2 1.2V4" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-nav-style" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10.6 1.2c.5-1.5 2.3-1.5 2.8 0l2.3 5.9a2.2 2.2 0 0 0 1.2 1.2l5.9 2.3c1.5.5 1.5 2.3 0 2.8l-5.9 2.3a2.2 2.2 0 0 0-1.2 1.2l-2.3 5.9c-.5 1.5-2.3 1.5-2.8 0l-2.3-5.9a2.2 2.2 0 0 0-1.2-1.2l-5.9-2.3c-1.5-.5-1.5-2.3 0-2.8l5.9-2.3a2.2 2.2 0 0 0 1.2-1.2z"/></symbol>
+    <symbol id="i-nav-garderobe" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M2.5 0h8.8v18.5H2.5zM12.7 0h8.8v18.5h-8.8zM2.5 20.2h19V24h-19z"/></g><path d="M8.6 7.5v4M15.4 7.5v4" stroke="#fff" stroke-width="1.7"/></symbol>
+
+    <!-- Onglets Agenda, Style et Garde-robe -->
+    <symbol id="i-calendrier-contour" viewBox="0 0 24 24"><path d="M1.5 4.500h21v17.500h-21zM1.5 9h21M6.5 2v4M17.5 2v4"/><circle cx="17.5" cy="14" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-eclair" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.5 1.5 4.5 11.500l5.5 1.800L8.5 22.500l11-11.3-6-1.700z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor" stroke="none"/><path d="M12 11v6M12 7v.3" stroke="#b3e6ff" stroke-width="2.6"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><path d="M1.5 6.500h5l2-3h7l2 3h5V21h-21z"/><circle cx="12" cy="13.3" r="4"/></symbol>
+    <symbol id="i-valise" viewBox="0 0 24 24"><path d="M1.5 6h21v15h-21zM7.5 21V3h9v18"/></symbol>
+    <symbol id="i-epingle" viewBox="0 0 24 24"><path d="M15 2 22 9l-1.8 1-1-.4-4 4.6.4 4L14 20.5 3.7 10.200l2.3-1.6 4 .4 4.6-4-.4-1zM8.5 15.5 2 22"/></symbol>
+    <symbol id="i-reglages" viewBox="0 0 24 24"><path d="M1 5.500h5M10 5.500h13M1 12h14M19 12h4M1 18.500h5M10 18.500h13"/><circle cx="8" cy="5.5" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18.5" r="2"/></symbol>
+    <symbol id="i-reglages-2" viewBox="0 0 24 24"><path d="M1 7.500h5M11 7.500h12M1 16.500h12M18 16.500h5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="15.5" cy="16.5" r="2.5"/></symbol>
+    <symbol id="i-rangs-2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-rangs-3" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M2 8.700h20M2 15.300h20"/></symbol>
+    <symbol id="i-rangs-4" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M2 7h20M2 12h20M2 17h20"/></symbol>
+    <symbol id="i-des" viewBox="0 0 24 24"><g fill="#fff" stroke="none"><rect x="1.5" y="2" width="12" height="12" rx="2.5"/><rect x="9" y="9" width="13" height="13" rx="2.5" transform="rotate(42 15.5 15.5)" stroke="#242424" stroke-width="1.2"/></g><g fill="#242424" stroke="none"><circle cx="4.8" cy="5.3" r="1.2"/><circle cx="10.2" cy="5.3" r="1.2"/><circle cx="4.8" cy="10.7" r="1.2"/><circle cx="15.3" cy="11" r="1.2"/><circle cx="15.5" cy="15.5" r="1.2"/><circle cx="15.7" cy="20" r="1.2"/></g></symbol>
+    <symbol id="i-points" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="3" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="12" cy="21" r="2.3"/></g></symbol>
+    <symbol id="i-envies" viewBox="0 0 24 24"><path d="M3.5 1.500h17v21L12 16.500l-8.5 6z"/><path d="M12 12.500c-3-2-4-3.4-4-4.800a2 2 0 0 1 4-.8 2 2 0 0 1 4 .8c0 1.4-1 2.8-4 4.800Z"/></symbol>
+    <symbol id="i-tableau" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1.5"/><path d="M12 2v20M2 9.500h10M12 15h10"/></symbol>
+    <symbol id="i-barres" viewBox="0 0 24 24"><rect x="2" y="9" width="6.5" height="13" rx="1.5"/><rect x="15.5" y="2" width="6.5" height="20" rx="1.5"/><path d="M8.5 13.500h7V22h-7z"/></symbol>
+    <symbol id="i-personne" viewBox="0 0 24 24"><g fill="#ff7415" stroke="#242424"><circle cx="12" cy="7.5" r="5.5"/><path d="M1.5 22.500c0-5.5 4-8 10.5-8s10.5 2.5 10.5 8z"/></g></symbol>
+    <symbol id="i-oeil-barre" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path d="M4 21 20.5 3"/></symbol>
+    <symbol id="i-loupe-pleine" viewBox="0 0 24 24"><circle cx="9.5" cy="9.5" r="6.5" stroke-width="3"/><path d="m14.5 14.5 7 7" stroke-width="3.4"/></symbol>
+    <symbol id="i-ami" viewBox="0 0 24 24"><circle cx="11" cy="7" r="5"/><path d="M15 21.500H2c0-5.5 3-8 9-8 2 0 3.5.3 4.7.8"/><circle cx="19" cy="18" r="4.5" fill="currentColor"/><path d="M19 16v4M17 18h4" stroke="#fff" stroke-width="1.4"/></symbol>
+    <symbol id="i-roue" viewBox="0 0 24 24"><path d="M12 1.500l2.8 3.2 4.2-.5.9 4.100L23 12l-3.1 3.7-.9 4.1-4.2-.5L12 22.500l-2.8-3.2-4.2.5-.9-4.100L1 12l3.1-3.7.9-4.1 4.2.5z"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-aide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M9 9.200c.3-3.7 6.2-3.2 6 .3-.1 2.2-3 2.1-3 4.800M12 17.700v.2"/></symbol>
+    <symbol id="i-etoile" viewBox="0 0 24 24"><path d="m12 1.5 3 7.5 8 .5-6.2 5.2 2 7.800L12 18.200l-6.8 4.3 2-7.800L1 9.5 9 9z"/></symbol>
+    <symbol id="i-sortie" viewBox="0 0 24 24"><path d="M19 7.500V3.500a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M8 12h14M18 8l4 4-4 4"/></symbol>
   </svg>
 
   <!-- Les textes viennent de textes.js, grâce aux attributs data-texte et data-label.
        data-vers="nom" : le bouton ouvre l'écran "ecran-nom". -->
-  <main class="telephone">
+  <!-- iPhone 15/16 : boîtier 71,6 × 147,6 mm, écran 393 × 852 points. Sur un vrai téléphone, le boîtier disparaît. -->
+  <div class="iphone" id="iphone">
+  <i class="touche touche-action"></i><i class="touche touche-plus"></i><i class="touche touche-moins"></i><i class="touche touche-veille"></i>
+  <main class="telephone" id="telephone">
 
     <!-- 01 : BIENVENUE -->
     <section class="ecran ecran-violet actif" id="ecran-bienvenue">
@@ -93,7 +143,16 @@
       <p class="revelation-compte" id="revelation-compte"></p>
       <div class="envol" id="envol" aria-hidden="true"></div>
       <h1 class="revelation-titre" tabindex="-1" id="revelation-titre"></h1>
-      <button class="bouton bouton-noir" id="btn-decouvrir" data-vers="style" data-texte="revelation.bouton"></button>
+      <button class="bouton bouton-noir" id="btn-decouvrir" data-vers="mon-style" data-texte="revelation.bouton"></button>
+    </section>
+
+    <!-- 03c : TON STYLE, UN SEUL, AU CENTRE (avant les pourcentages) -->
+    <section class="ecran ecran-mon-style" id="ecran-mon-style">
+      <p class="mon-style-intro" data-texte="monStyle.intro"></p>
+      <div class="mon-style-look"><div id="mon-style-look"></div></div>
+      <h1 class="mon-style-nom" tabindex="-1" id="mon-style-nom"></h1>
+      <p class="corps" id="mon-style-phrase"></p>
+      <button class="bouton bouton-noir" data-vers="style" data-texte="monStyle.suite"></button>
     </section>
 
     <!-- 04 : TON STYLE -->
@@ -145,93 +204,201 @@
     </section>
 
     <!-- 05b : INSCRIPTION (rien n'est envoyé ni enregistré) -->
-    <section class="ecran ecran-violet" id="ecran-inscription">
+    <section class="ecran ecran-lilas" id="ecran-inscription">
       <header class="barre">
         <button class="bouton-retour" id="btn-retour-inscription" data-label="commun.retour"><svg><use href="#i-retour"/></svg></button>
       </header>
       <form class="formulaire defile" id="formulaire" novalidate autocomplete="off">
+        <div class="etapes-inscription" aria-hidden="true"><span></span><span></span></div>
         <h1 class="titre" tabindex="-1" id="inscription-titre"></h1>
         <p class="corps" data-texte="inscription.sousTitre"></p>
-        <input class="champ" type="email" data-placeholder="inscription.email">
-        <input class="champ" type="password" autocomplete="new-password" data-placeholder="inscription.motDePasse">
-        <p class="ou" data-texte="inscription.ou"></p>
-        <div class="deux-boutons">
-          <button type="button" class="bouton bouton-blanc bouton-pilule" data-hors>Google</button>
-          <button type="button" class="bouton bouton-blanc bouton-pilule" data-hors>Facebook</button>
+        <input class="champ" id="champ-email" type="email" data-placeholder="inscription.email">
+        <div class="champ-secret">
+          <input class="champ" id="champ-mdp" type="password" autocomplete="new-password" data-placeholder="inscription.motDePasse">
+          <button type="button" data-label="inscription.voir"><svg><use href="#i-oeil"/></svg></button>
         </div>
-        <label class="option"><span data-texte="inscription.conditions"></span><input type="checkbox"></label>
+        <div class="champ-secret">
+          <input class="champ" id="champ-mdp2" type="password" autocomplete="new-password" data-placeholder="inscription.confirmer">
+          <button type="button" data-label="inscription.voir"><svg><use href="#i-oeil"/></svg></button>
+        </div>
+        <p class="ou"><span data-texte="inscription.ou"></span></p>
+        <div class="deux-boutons">
+          <button type="button" class="bouton bouton-blanc bouton-pilule" data-connexion aria-label="Google"><img src="Images/accueil/google.png" alt=""></button>
+          <button type="button" class="bouton bouton-blanc bouton-pilule" data-connexion aria-label="Facebook"><img src="Images/accueil/facebook.png" alt=""></button>
+        </div>
+        <label class="option"><span id="texte-conditions"></span><input type="checkbox" id="case-conditions"></label>
         <label class="option"><span data-texte="inscription.idees"></span><input type="checkbox"></label>
       </form>
-      <button class="bouton bouton-vert en-bas" form="formulaire" data-texte="inscription.creer"></button>
+      <button class="bouton bouton-vert en-bas" id="btn-creer" form="formulaire" data-texte="inscription.creer"></button>
       <button class="lien" id="btn-plus-tard" data-texte="inscription.plusTard"></button>
     </section>
 
-    <!-- FIN : ACCUEIL PERSONNALISÉ -->
+    <!-- FIN : ACCUEILS. Même structure que l'onglet Communauté de l'app, remplie par script.js -->
     <section class="ecran ecran-accueil" id="ecran-accueil-perso">
-      <header class="entete"><h1 class="titre titre-entete" tabindex="-1" data-texte="accueil.perso"></h1>
-        <button class="bouton-loupe" data-vers="recherche" data-label="recherche.ouvrir"><svg><use href="#i-recherche"/></svg></button>
+      <header class="entete">
+        <button class="avatar" data-onglet-vers="garderobe" data-label="accueil.profil">
+          <svg class="avatar-anneau" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><circle class="avatar-progres" id="avatar-progres" cx="26" cy="26" r="24" pathLength="100"/></svg>
+          <span class="avatar-lettre" id="avatar-lettre"></span>
+          <span class="avatar-part" id="avatar-part"></span>
+        </button>
+        <h1 class="titre titre-entete" tabindex="-1" id="accueil-bonjour"></h1>
+        <div class="entete-icones">
+          <button data-hors data-label="accueil.serie"><svg><use href="#i-flamme"/></svg></button>
+          <button data-hors data-label="accueil.notifications"><svg><use href="#i-cloche"/></svg></button>
+          <button data-hors data-label="accueil.rechercher"><svg><use href="#i-loupe-app"/></svg></button>
+        </div>
       </header>
-      <div class="defile">
-        <div class="filtres" id="filtres-perso"></div>
-        <div class="fil" id="fil-perso"></div>
-      </div>
-      <nav class="navigation"></nav>
+      <div class="defile" data-accueil="perso"></div>
+      <div class="pied" data-onglet="communaute"></div>
     </section>
 
-    <!-- FIN : ACCUEIL NON PERSONNALISÉ -->
     <section class="ecran ecran-accueil" id="ecran-accueil-neutre">
-      <header class="entete">
+      <header class="entete entete-invite">
         <h1 class="titre titre-entete" tabindex="-1" data-texte="accueil.neutre"></h1>
-        <button class="bouton-loupe" data-vers="recherche" data-label="recherche.ouvrir"><svg><use href="#i-recherche"/></svg></button>
         <button class="bouton-mini" data-vers="inscription" data-texte="accueil.connexion"></button>
       </header>
-      <div class="defile">
-        <div class="banniere">
-          <div><strong data-texte="accueil.banniere"></strong><small data-texte="accueil.banniereDetail"></small></div>
-          <button class="bouton bouton-noir" id="btn-banniere" data-texte="accueil.swiper"></button>
-        </div>
-        <div class="filtres" id="filtres-neutre"></div>
-        <div class="fil" id="fil-neutre"></div>
+      <div class="defile" data-accueil="neutre"></div>
+      <div class="banniere">
+        <div><strong data-texte="accueil.banniere"></strong><small data-texte="accueil.banniereDetail"></small></div>
+        <button class="bouton bouton-noir" id="btn-banniere" data-texte="accueil.swiper"></button>
       </div>
-      <nav class="navigation"></nav>
+      <div class="pied" data-onglet="communaute"></div>
     </section>
 
-    <!-- 07 : RECHERCHE DE STYLE (ouverte par la loupe des accueils) -->
-    <section class="ecran ecran-gris" id="ecran-recherche">
-      <header class="barre">
-        <button class="bouton-retour" id="btn-retour-recherche" data-label="commun.retour"><svg><use href="#i-retour"/></svg></button>
-        <h1 class="titre titre-entete" tabindex="-1" data-texte="recherche.titre"></h1>
+    <!-- ONGLET AGENDA (rempli par onglets.js) -->
+    <section class="ecran ecran-onglet" id="ecran-agenda">
+      <h1 class="invisible" tabindex="-1" data-texte="nav.calendrier"></h1>
+      <header class="agenda-haut">
+        <button class="pastille" data-hors data-texte="agenda.emplacement"></button>
+        <button class="icone-simple" id="btn-mois" data-label="agenda.mois"><svg><use href="#i-calendrier-contour"/></svg></button>
+        <button class="agenda-serie membre-seul" data-hors data-label="accueil.serie"><svg><use href="#i-eclair"/></svg>1</button>
       </header>
-      <div class="zone-recherche">
-        <svg aria-hidden="true"><use href="#i-recherche"/></svg>
-        <input class="champ" id="champ-recherche" type="text" enterkeyhint="search" autocomplete="off" data-placeholder="recherche.champ">
-        <button id="btn-effacer" data-label="recherche.effacer" hidden><svg><use href="#i-croix"/></svg></button>
+      <div class="semaine" id="semaine"></div>
+      <div class="defile agenda-feuille">
+        <button class="agenda-info" data-hors><svg><use href="#i-info"/></svg><span data-texte="agenda.meteo"></span></button>
+        <div class="agenda-look" id="agenda-look"></div>
       </div>
-
-      <!-- Avant de chercher -->
-      <div class="defile" id="recherche-idees">
-        <div id="recherche-profil"></div>
-        <h2 class="mini-titre" data-texte="recherche.styles"></h2>
-        <div class="tuiles" id="recherche-styles"></div>
-        <h2 class="mini-titre" data-texte="recherche.couleurs"></h2>
-        <div class="couleurs" id="recherche-couleurs"></div>
-        <button class="lien lien-souligne" data-hors data-texte="recherche.personne"></button>
-      </div>
-
-      <!-- Résultats -->
-      <div class="defile" id="recherche-resultats" hidden>
-        <div class="filtres" id="recherche-filtres"></div>
-        <p class="petit" id="recherche-nombre" role="status"></p>
-        <div class="grille" id="recherche-grille"></div>
-        <div class="filtres filtres-ligne" id="recherche-secours"></div>
-      </div>
+      <div class="pied" data-onglet="calendrier"></div>
     </section>
+
+    <!-- CALENDRIER DU MOIS -->
+    <section class="ecran ecran-onglet" id="ecran-mois">
+      <header class="mois-haut">
+        <div>
+          <h1 tabindex="-1" data-texte="mois.titre"></h1>
+          <label><span data-texte="mois.selfies"></span><input class="interrupteur" type="checkbox" checked></label>
+        </div>
+        <button class="icone-simple" data-hors data-label="mois.voyage"><svg><use href="#i-valise"/></svg></button>
+        <button class="icone-simple" id="btn-fermer-mois" data-label="commun.fermer"><svg><use href="#i-croix"/></svg></button>
+      </header>
+      <div class="onglets-ligne"><button data-hors data-texte="mois.apercu"></button><button class="choisi" data-texte="mois.mois"></button></div>
+      <div class="defile mois-corps">
+        <div class="mois-banniere" id="mois-banniere">
+          <button class="icone-simple" id="btn-fermer-banniere" data-label="commun.fermer"><svg><use href="#i-croix"/></svg></button>
+          <h2 data-texte="mois.banniere"></h2>
+          <p data-texte="mois.banniereDetail"></p>
+          <button class="bouton bouton-vert" data-hors data-texte="mois.widget"></button>
+          <div class="mois-widget" aria-hidden="true"><span data-texte="mois.lundi"></span><b>22</b><i></i><small>H:31°<br>L:17°</small><img src="Images/cartes/tenue_rue.jpg" alt=""></div>
+        </div>
+        <div class="mois-nav">
+          <button class="icone-simple" id="btn-mois-avant" data-label="mois.avant"><svg><use href="#i-retour"/></svg></button>
+          <h2 id="mois-nom" aria-live="polite"></h2>
+          <button class="icone-simple" id="btn-mois-apres" data-label="mois.apres"><svg><use href="#i-suite"/></svg></button>
+        </div>
+        <div class="mois-grille" id="mois-grille"></div>
+      </div>
+      <button class="bouton bouton-noir mois-partager" data-hors><svg><use href="#i-envoyer"/></svg><span data-texte="fil.partager"></span></button>
+    </section>
+
+    <!-- ONGLET STYLE -->
+    <section class="ecran ecran-onglet ecran-habiller" id="ecran-habiller">
+      <header class="habiller-haut">
+        <h1 class="titre titre-entete" tabindex="-1" data-texte="nav.style"></h1>
+        <button class="bouton-mini invite-seul" data-vers="inscription" data-texte="accueil.connexion"></button>
+        <div class="onglets-ligne"><button class="choisi" data-texte="habiller.titre"></button><button data-hors data-texte="habiller.toile"></button><button data-hors data-texte="habiller.moodboard"></button></div>
+      </header>
+      <div class="rangees" id="rangees"></div>
+      <div class="habiller-outils membre-seul">
+        <button class="carre-noir" id="btn-filtre-style" data-label="garderobe.filtrer"><svg><use href="#i-reglages-2"/></svg></button>
+        <button class="sauvegarder" id="btn-sauvegarder" data-texte="habiller.sauvegarder"></button>
+      </div>
+      <div class="banniere exemple invite-seul">
+        <div><strong data-texte="exemple.titre"></strong><small data-texte="exemple.detail"></small></div>
+        <button class="bouton bouton-noir" data-vers="inscription" data-texte="exemple.importer"></button>
+      </div>
+      <div class="plateau">
+        <svg class="plateau-fond" viewBox="0 0 390 56" preserveAspectRatio="none"><path d="M0 56 34 19C46 6 58 0 76 0h238c18 0 30 6 42 19l34 37z"/></svg>
+        <button data-rangs="2" data-label="habiller.rangs2"><svg><use href="#i-rangs-2"/></svg></button>
+        <button data-rangs="3" data-label="habiller.rangs3"><svg><use href="#i-rangs-3"/></svg></button>
+        <button data-rangs="4" data-label="habiller.rangs4"><svg><use href="#i-rangs-4"/></svg></button>
+        <button class="carre-noir" id="btn-des" data-label="habiller.hasard"><svg><use href="#i-des"/></svg></button>
+      </div>
+      <div class="pied" data-onglet="style"></div>
+    </section>
+
+    <!-- ONGLET GARDE-ROBE -->
+    <section class="ecran ecran-onglet ecran-garderobe" id="ecran-garderobe">
+      <div class="defile" id="garderobe-defile">
+        <div class="profil">
+          <button class="icone-simple profil-menu membre-seul" id="btn-profil-menu" data-label="garderobe.menu"><svg><use href="#i-points"/></svg></button>
+          <div class="profil-carte">
+            <div class="avatar avatar-grand">
+              <svg class="avatar-anneau" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24.5"/><circle class="avatar-progres" id="profil-progres" cx="26" cy="26" r="24.5" pathLength="100"/></svg>
+              <svg class="invite-seul"><use href="#i-nav-garderobe"/></svg><span class="avatar-lettre membre-seul" id="profil-lettre"></span><span class="avatar-part" id="profil-part"></span>
+            </div>
+            <div class="profil-ronds">
+              <button data-hors data-label="garderobe.envies"><svg><use href="#i-envies"/></svg></button>
+              <button data-hors data-label="garderobe.moodboards"><svg><use href="#i-tableau"/></svg></button>
+              <button id="btn-stats" data-label="stats.titre"><svg><use href="#i-barres"/></svg></button>
+            </div>
+            <h1 class="titre titre-entete" tabindex="-1" id="profil-nom"></h1>
+            <p id="profil-pseudo"></p>
+          </div>
+        </div>
+        <div class="compteurs" id="compteurs"></div>
+        <div id="garderobe-contenu"></div>
+      </div>
+      <div class="pied" data-onglet="garderobe"></div>
+      <div class="feuille-fond" id="feuille-menu" hidden><div class="feuille" id="feuille"></div></div>
+    </section>
+
+    <!-- FILTRE DE LA GARDE-ROBE -->
+    <section class="ecran ecran-onglet" id="ecran-filtre">
+      <header class="filtre-haut">
+        <button class="icone-simple" id="btn-fermer-filtre" data-label="commun.fermer"><svg><use href="#i-croix"/></svg></button>
+        <h1 tabindex="-1" data-texte="filtrer.titre"></h1>
+        <button id="btn-reinitialiser" data-texte="filtrer.reinitialiser"></button>
+      </header>
+      <div class="defile filtre-corps" id="filtre-corps"></div>
+      <button class="bouton bouton-noir filtre-appliquer" id="btn-appliquer" data-texte="filtrer.appliquer"></button>
+    </section>
+
+    <!-- STATISTIQUES -->
+    <section class="ecran ecran-onglet ecran-stats" id="ecran-stats">
+      <header class="stats-haut">
+        <button class="icone-simple" id="btn-fermer-stats" data-label="commun.retour"><svg><use href="#i-retour"/></svg></button>
+        <h1 tabindex="-1" data-texte="stats.titre"></h1>
+        <div class="onglets-ligne"><button class="choisi" data-texte="mois.apercu"></button><button data-hors data-texte="stats.deballe"></button></div>
+      </header>
+      <div class="defile stats-corps" id="stats-corps"></div>
+    </section>
+
+    <!-- Barre d'état, visible seulement dans le cadre sur ordinateur -->
+    <div class="barre-etat" aria-hidden="true">
+      <span>9:41</span>
+      <svg viewBox="0 0 78 14"><g fill="currentColor" stroke="none"><rect x="0" y="9" width="3.4" height="5" rx="1"/><rect x="5" y="6.5" width="3.4" height="7.5" rx="1"/><rect x="10" y="3.5" width="3.4" height="10.5" rx="1"/><rect x="15" y="0.5" width="3.4" height="13.5" rx="1"/><path d="M34 3.2c3 0 5.7 1.2 7.7 3.1l1.3-1.4A13 13 0 0 0 34 1.2a13 13 0 0 0-9 3.7l1.3 1.4c2-1.9 4.7-3.1 7.7-3.1Zm0 4.3c1.8 0 3.4.7 4.6 1.8L40 7.9a8.8 8.8 0 0 0-12 0l1.4 1.4A6.7 6.7 0 0 1 34 7.5Zm0 3.8-2.3 1 2.3 1.7 2.3-1.7z"/><rect x="52" y="3" width="17" height="8.5" rx="2"/></g><rect x="50" y="1" width="21" height="12.5" rx="3.6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.45"/><path d="M73 5.5v3.5" stroke="currentColor" opacity="0.45"/></svg>
+    </div>
 
     <p class="message" id="message" role="status"></p>
+    <div class="ilot" aria-hidden="true"></div>
+    <div class="barre-accueil" aria-hidden="true"></div>
   </main>
+  </div>
+  <button class="taille" id="btn-taille"></button>
 
   <script src="textes.js"></script>
   <script src="cartes.js"></script>
   <script src="script.js"></script>
+  <script src="onglets.js"></script>
 </body>
 </html>
