@@ -7,17 +7,6 @@
 .choix-recherche { flex: none; display: grid; grid-template-columns: 1fr 1fr; margin: 8px 20px 0; padding: 4px; border-radius: 24px; background: var(--gris); }
 .choix-recherche button { height: 40px; border-radius: 20px; font-size: 14.5px; font-weight: 600; transition: background 0.2s, color 0.2s; }
 .choix-recherche [aria-pressed="true"] { background: var(--noir); color: var(--blanc); }
-.recherche-depart { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 34px 20px 0; }
-.recherche-depart .titre { margin-bottom: 14px; text-align: center; }
-.depart-carte { display: flex; align-items: center; gap: 16px; min-height: 112px; padding: 16px 18px; border-radius: 18px; background: var(--gris); text-align: left; }
-.depart-carte > span { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--lilas-clair); }
-.depart-carte[data-mode="styles"] > span { background: var(--vert); }
-.depart-carte > span svg { width: 27px; height: 27px; }
-.depart-carte div { flex: 1; }
-.depart-carte strong, .depart-carte small { display: block; }
-.depart-carte strong { font-size: 18px; font-weight: 600; }
-.depart-carte small { margin-top: 3px; color: var(--gris-texte); font-size: 13.5px; line-height: 1.35; }
-.depart-carte > svg { flex: none; width: 18px; height: 18px; }
 .entete-invite .btn-recherche { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; }
 .entete-invite .btn-recherche svg { width: 22px; height: 22px; }
 .entete-invite .btn-recherche + .bouton-mini { margin-left: 6px; }
