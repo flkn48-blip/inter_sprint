@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Whering : prototype onboarding</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Icônes : <svg><use href="#i-nom"/></svg> -->
+  <svg class="invisible" aria-hidden="true">
+    <symbol id="i-retour" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></symbol>
+    <symbol id="i-droite" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-croix" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-coeur" viewBox="0 0 24 24"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.5 1.8c0 3.6-2.5 7.1-9.5 12.1Z"/></symbol>
+    <symbol id="i-style" viewBox="0 0 24 24"><path d="M12 2.5c1 5.5 4 8.5 9.5 9.5-5.5 1-8.5 4-9.5 9.5-1-5.5-4-8.5-9.5-9.5 5.5-1 8.5-4 9.5-9.5Z"/></symbol>
+    <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6"/></symbol>
+    <symbol id="i-recherche" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-communaute" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></symbol>
+    <symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-garderobe" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="1"/><path d="M12 3v14M4.5 17h15M9.5 9v3M14.5 9v3"/></symbol>
+  </svg>
+
+  <!-- Les textes viennent de textes.js, grâce aux attributs data-texte et data-label.
+       data-vers="nom" : le bouton ouvre l'écran "ecran-nom". -->
+  <main class="telephone">
+
+    <!-- 01 : BIENVENUE -->
+    <section class="ecran ecran-violet actif" id="ecran-bienvenue">
+      <img class="logo" src="Images/logo.png" alt="Whering">
+      <div class="eventail" aria-hidden="true">
+        <div><img src="Images/cartes/tenue_automne.jpg" alt=""></div>
+        <div><img src="Images/cartes/tenue_bureau.jpg" alt=""></div>
+        <div><img src="Images/cartes/tenue_rue.jpg" alt=""></div>
+      </div>
+      <div class="bloc centre-texte">
+        <h1 class="titre titre-grand" tabindex="-1" data-texte="bienvenue.titre"></h1>
+        <p class="corps" data-texte="bienvenue.sousTitre"></p>
+      </div>
+      <div class="deux-boutons">
+        <button class="bouton bouton-blanc" data-vers="accueil-neutre" data-texte="bienvenue.explorer"></button>
+        <button class="bouton bouton-vert" data-vers="invitation" data-texte="bienvenue.commencer"></button>
+      </div>
+      <button class="lien" data-hors data-texte="bienvenue.connexion"></button>
+    </section>
+
+    <!-- 02 : INVITATION -->
+    <section class="ecran ecran-lilas" id="ecran-invitation">
+      <header class="barre">
+        <button class="bouton-retour" data-vers="bienvenue" data-label="commun.retour"><svg><use href="#i-retour"/></svg></button>
+        <button class="lien a-droite" data-vers="accueil-neutre" data-texte="invitation.passer"></button>
+      </header>
+      <div class="carte-blanche centre-texte">
+        <span class="etiquette-verte" data-texte="invitation.etiquette"></span>
+        <h1 class="titre" tabindex="-1" data-texte="invitation.titre"></h1>
+        <p class="corps" data-texte="invitation.sousTitre"></p>
+      </div>
+      <div class="carte-blanche">
+        <h2 class="sous-titre centre-texte" data-texte="invitation.comment"></h2>
+        <ul class="etapes">
+          <li><span class="icone-noire"><svg><use href="#i-droite"/></svg></span><div><strong data-texte="invitation.droite"></strong><small data-texte="invitation.droiteDetail"></small></div></li>
+          <li><span class="icone-noire"><svg><use href="#i-croix"/></svg></span><div><strong data-texte="invitation.gauche"></strong><small data-texte="invitation.gaucheDetail"></small></div></li>
+          <li><span class="icone-noire"><svg><use href="#i-style"/></svg></span><div><strong data-texte="invitation.style"></strong><small data-texte="invitation.styleDetail"></small></div></li>
+        </ul>
+      </div>
+      <button class="bouton bouton-vert en-bas" id="btn-swiper" data-texte="invitation.commencer"></button>
+    </section>
+
+    <!-- 03 : SWIPE -->
+    <section class="ecran ecran-gris" id="ecran-swipe">
+      <header class="barre">
+        <button class="bouton-retour" data-vers="invitation" data-label="commun.retour"><svg><use href="#i-retour"/></svg></button>
+        <div class="progression" id="progression" role="progressbar" aria-valuemin="0" data-label="swipe.progression"><div id="progression-remplie"></div></div>
+        <span class="compteur" id="compteur"></span>
+      </header>
+      <h1 class="invisible" tabindex="-1" data-texte="swipe.titre"></h1>
+      <div class="pile" id="pile"></div>
+      <div class="actions">
+        <button class="bouton-rond" id="btn-non" data-label="swipe.non"><svg><use href="#i-croix"/></svg></button>
+        <button class="bouton-rond bouton-rond-vert" id="btn-oui" data-label="swipe.oui"><svg><use href="#i-coeur"/></svg></button>
+      </div>
+      <p class="petit centre-texte" data-texte="swipe.aide"></p>
+      <p class="invisible" id="annonce" aria-live="polite"></p>
+    </section>
+
+    <!-- 03b : RÉVÉLATION (animation avant les statistiques) -->
+    <section class="ecran ecran-revelation" id="ecran-revelation">
+      <div class="vague vague-violette"></div>
+      <div class="vague vague-lilas"></div>
+      <div class="vague vague-verte"></div>
+      <p class="revelation-compte" id="revelation-compte"></p>
+      <div class="envol" id="envol" aria-hidden="true"></div>
+      <h1 class="revelation-titre" tabindex="-1" id="revelation-titre"></h1>
+      <button class="bouton bouton-noir" id="btn-decouvrir" data-vers="style" data-texte="revelation.bouton"></button>
+    </section>
+
+    <!-- 04 : TON STYLE -->
+    <section class="ecran ecran-profil" id="ecran-style">
+      <div class="carte-blanche defile">
+        <p class="etiquette-mono" data-texte="style.etiquette"></p>
+        <h1 class="titre" tabindex="-1" id="style-titre"></h1>
+        <p class="petit" id="style-detail"></p>
+        <div class="vignettes" id="style-vignettes"></div>
+        <div id="style-barres"></div>
+        <h2 class="mini-titre" data-texte="style.couleurs"></h2>
+        <div class="couleurs" id="style-couleurs"></div>
+      </div>
+      <button class="bouton bouton-noir en-bas" id="btn-tenues" data-vers="tenues" data-texte="style.suite"></button>
+    </section>
+
+    <!-- A1 : STYLE PAS ENCORE TROUVÉ -->
+    <section class="ecran ecran-gris" id="ecran-perdu">
+      <div class="milieu centre-texte">
+        <span class="rond-lilas"><svg><use href="#i-loupe"/></svg></span>
+        <h1 class="titre" tabindex="-1" data-texte="perdu.titre"></h1>
+        <p class="corps" data-texte="perdu.sousTitre"></p>
+        <p class="astuce" data-texte="perdu.astuce"></p>
+      </div>
+      <button class="bouton bouton-noir" data-encore data-texte="perdu.encore"></button>
+      <button class="bouton bouton-contour" data-vers="accueil-neutre" data-texte="perdu.explorer"></button>
+    </section>
+
+    <!-- 05 : TENUES -->
+    <section class="ecran ecran-gris" id="ecran-tenues">
+      <div class="defile">
+        <h1 class="titre" tabindex="-1" data-texte="tenues.titre"></h1>
+        <p class="petit" data-texte="tenues.sousTitre"></p>
+        <div class="grille" id="grille-tenues"></div>
+        <button class="lien" data-vers="vu" data-texte="tenues.suite"></button>
+      </div>
+      <button class="bouton bouton-noir en-bas" data-vers="inscription" data-texte="tenues.explorer"></button>
+    </section>
+
+    <!-- 06 : TOUT VU -->
+    <section class="ecran ecran-gris" id="ecran-vu">
+      <div class="milieu centre-texte">
+        <span class="rond-lilas"><svg><use href="#i-coeur"/></svg></span>
+        <h1 class="titre" tabindex="-1" data-texte="vu.titre"></h1>
+        <p class="corps" data-texte="vu.sousTitre"></p>
+      </div>
+      <button class="bouton bouton-noir" data-vers="inscription" data-texte="tenues.explorer"></button>
+      <button class="bouton bouton-contour" data-encore data-texte="vu.encore"></button>
+    </section>
+
+    <!-- 05b : INSCRIPTION (rien n'est envoyé ni enregistré) -->
+    <section class="ecran ecran-violet" id="ecran-inscription">
+      <header class="barre">
+        <button class="bouton-retour" id="btn-retour-inscription" data-label="commun.retour"><svg><use href="#i-retour"/></svg></button>
+      </header>
+      <form class="formulaire defile" id="formulaire" novalidate autocomplete="off">
+        <h1 class="titre" tabindex="-1" id="inscription-titre"></h1>
+        <p class="corps" data-texte="inscription.sousTitre"></p>
+        <input class="champ" type="email" data-placeholder="inscription.email">
+        <input class="champ" type="password" autocomplete="new-password" data-placeholder="inscription.motDePasse">
+        <p class="ou" data-texte="inscription.ou"></p>
+        <div class="deux-boutons">
+          <button type="button" class="bouton bouton-blanc bouton-pilule" data-hors>Google</button>
+          <button type="button" class="bouton bouton-blanc bouton-pilule" data-hors>Facebook</button>
+        </div>
+        <label class="option"><span data-texte="inscription.conditions"></span><input type="checkbox"></label>
+        <label class="option"><span data-texte="inscription.idees"></span><input type="checkbox"></label>
+      </form>
+      <button class="bouton bouton-vert en-bas" form="formulaire" data-texte="inscription.creer"></button>
+      <button class="lien" id="btn-plus-tard" data-texte="inscription.plusTard"></button>
+    </section>
+
+    <!-- FIN : ACCUEIL PERSONNALISÉ -->
+    <section class="ecran ecran-accueil" id="ecran-accueil-perso">
+      <header class="entete"><h1 class="titre titre-entete" tabindex="-1" data-texte="accueil.perso"></h1>
+        <button class="bouton-loupe" data-vers="recherche" data-label="recherche.ouvrir"><svg><use href="#i-recherche"/></svg></button>
+      </header>
+      <div class="defile">
+        <div class="filtres" id="filtres-perso"></div>
+        <div class="fil" id="fil-perso"></div>
+      </div>
+      <nav class="navigation"></nav>
+    </section>
+
+    <!-- FIN : ACCUEIL NON PERSONNALISÉ -->
+    <section class="ecran ecran-accueil" id="ecran-accueil-neutre">
+      <header class="entete">
+        <h1 class="titre titre-entete" tabindex="-1" data-texte="accueil.neutre"></h1>
+        <button class="bouton-loupe" data-vers="recherche" data-label="recherche.ouvrir"><svg><use href="#i-recherche"/></svg></button>
+        <button class="bouton-mini" data-vers="inscription" data-texte="accueil.connexion"></button>
+      </header>
+      <div class="defile">
+        <div class="banniere">
+          <div><strong data-texte="accueil.banniere"></strong><small data-texte="accueil.banniereDetail"></small></div>
+          <button class="bouton bouton-noir" id="btn-banniere" data-texte="accueil.swiper"></button>
+        </div>
+        <div class="filtres" id="filtres-neutre"></div>
+        <div class="fil" id="fil-neutre"></div>
+      </div>
+      <nav class="navigation"></nav>
+    </section>
+
+    <!-- 07 : RECHERCHE DE STYLE (ouverte par la loupe des accueils) -->
+    <section class="ecran ecran-gris" id="ecran-recherche">
+      <header class="barre">
+        <button class="bouton-retour" id="btn-retour-recherche" data-label="commun.retour"><svg><use href="#i-retour"/></svg></button>
+        <h1 class="titre titre-entete" tabindex="-1" data-texte="recherche.titre"></h1>
+      </header>
+      <div class="zone-recherche">
+        <svg aria-hidden="true"><use href="#i-recherche"/></svg>
+        <input class="champ" id="champ-recherche" type="text" enterkeyhint="search" autocomplete="off" data-placeholder="recherche.champ">
+        <button id="btn-effacer" data-label="recherche.effacer" hidden><svg><use href="#i-croix"/></svg></button>
+      </div>
+
+      <!-- Avant de chercher -->
+      <div class="defile" id="recherche-idees">
+        <div id="recherche-profil"></div>
+        <h2 class="mini-titre" data-texte="recherche.styles"></h2>
+        <div class="tuiles" id="recherche-styles"></div>
+        <h2 class="mini-titre" data-texte="recherche.couleurs"></h2>
+        <div class="couleurs" id="recherche-couleurs"></div>
+        <button class="lien lien-souligne" data-hors data-texte="recherche.personne"></button>
+      </div>
+
+      <!-- Résultats -->
+      <div class="defile" id="recherche-resultats" hidden>
+        <div class="filtres" id="recherche-filtres"></div>
+        <p class="petit" id="recherche-nombre" role="status"></p>
+        <div class="grille" id="recherche-grille"></div>
+        <div class="filtres filtres-ligne" id="recherche-secours"></div>
+      </div>
+    </section>
+
+    <p class="message" id="message" role="status"></p>
+  </main>
+
+  <script src="textes.js"></script>
+  <script src="cartes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
