@@ -1,0 +1,88 @@
+/* Écran de recherche. La partie Utilisateurs suit la capture "Ma communauté" de Whering. */
+#ecran-recherche [hidden] { display: none !important; }
+
+/* ---------- 1. HAUT ET CHOIX ---------- */
+.recherche-haut { flex: none; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--haut) + 9px) 8px 0; }
+.recherche-haut h1 { font-size: 18px; font-weight: 600; }
+.choix-recherche { flex: none; display: grid; grid-template-columns: 1fr 1fr; margin: 8px 20px 0; padding: 4px; border-radius: 24px; background: var(--gris); }
+.choix-recherche button { height: 40px; border-radius: 20px; font-size: 14.5px; font-weight: 600; transition: background 0.2s, color 0.2s; }
+.choix-recherche [aria-pressed="true"] { background: var(--noir); color: var(--blanc); }
+.recherche-depart { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 34px 20px 0; }
+.recherche-depart .titre { margin-bottom: 14px; text-align: center; }
+.depart-carte { display: flex; align-items: center; gap: 16px; min-height: 112px; padding: 16px 18px; border-radius: 18px; background: var(--gris); text-align: left; }
+.depart-carte > span { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--lilas-clair); }
+.depart-carte[data-mode="styles"] > span { background: var(--vert); }
+.depart-carte > span svg { width: 27px; height: 27px; }
+.depart-carte div { flex: 1; }
+.depart-carte strong, .depart-carte small { display: block; }
+.depart-carte strong { font-size: 18px; font-weight: 600; }
+.depart-carte small { margin-top: 3px; color: var(--gris-texte); font-size: 13.5px; line-height: 1.35; }
+.depart-carte > svg { flex: none; width: 18px; height: 18px; }
+.entete-invite .btn-recherche { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; }
+.entete-invite .btn-recherche svg { width: 22px; height: 22px; }
+.entete-invite .btn-recherche + .bouton-mini { margin-left: 6px; }
+
+.zone-recherche { position: relative; margin: 16px 20px 0; }
+.zone-recherche input { width: 100%; height: 45px; padding: 0 44px 0 40px; border: 1px solid var(--gris-trait); border-radius: 6px; background: var(--blanc); font-size: 15px; }
+.zone-recherche input::placeholder { color: #757575; opacity: 1; }
+.zone-recherche input:focus { outline: none; border-color: var(--noir); box-shadow: inset 0 0 0 1px var(--noir); }
+.zone-recherche > svg { position: absolute; left: 9px; top: 12px; width: 21px; height: 21px; color: #9a9a9a; pointer-events: none; }
+.zone-recherche button { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 45px; height: 45px; }
+.zone-recherche button svg { width: 16px; height: 16px; }
+.panneau { padding-bottom: calc(var(--bas) + 24px); }
+.recherche-section { margin: 22px 20px 14px; font-size: 14.5px; font-weight: 600; }
+
+/* ---------- 2. UTILISATEURS ---------- */
+#sous-onglets { margin: 10px 20px 0; box-shadow: inset 0 -2px #d9d9d9; }
+#sous-onglets button { height: 44px; }
+.suggestions { display: flex; gap: 10px; padding: 0 calc(50% - 122px); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.suggestion { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; width: 244px; padding: 12px 17px 14px; border-radius: 10px; background: var(--gris); scroll-snap-align: center; }
+.suggestion > small { font-size: 12.5px; }
+.suggestion > button:first-child { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 40px; height: 40px; }
+.suggestion > button:first-child svg { width: 20px; height: 20px; }
+.suggestion .avatar-membre { width: 70px; height: 70px; margin: 16px 0 10px; border: 3px solid var(--blanc); font-size: 28px; }
+.suggestion > strong { font-size: 15px; font-weight: 600; }
+.suggestion > span:not(.avatar-membre) { font-size: 14px; }
+.suggestion-styles { display: flex; gap: 5px; margin-top: 10px; }
+.suggestion-styles span { padding: 0 9px; border-radius: 11px; background: var(--blanc); font-size: 10px; line-height: 22px; text-transform: uppercase; }
+.suggestion-pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 100%; margin-top: 8px; }
+.suggestion-pieces div { height: 84px; padding: 5px; border-radius: 5px; background: var(--blanc); }
+.suggestion-pieces img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.suggestion-suivre { width: 80px; height: 32px; margin-top: 10px; border-radius: 5px; background: var(--vert); font-size: 13px; font-weight: 500; }
+.points { display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; }
+.points i { width: 8px; height: 8px; border-radius: 50%; background: #e6e6e6; }
+.points .choisi { width: 11px; height: 11px; background: #a8a8a8; }
+
+.personne { display: flex; align-items: center; gap: 12px; min-height: 73px; padding: 0 20px; }
+#utilisateurs-contenu > .personne:first-child { margin-top: 12px; }
+.personne .avatar-membre { flex: none; width: 50px; height: 50px; }
+.personne-texte { flex: 1; min-width: 0; }
+.personne-texte strong, .personne-texte span, .personne-texte small { display: block; }
+.personne-texte strong { font-size: 14.5px; font-weight: 600; }
+.personne-texte span { font-size: 13px; line-height: 16px; }
+.personne-texte small { margin-top: 2px; color: var(--gris-texte); font-size: 12px; }
+.personne .suivre { width: 72px; height: 30px; }
+.personne .suivre.suivi { background: var(--gris); }
+.contact-rond { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--gris); }
+.contact-bouton { flex: none; height: 30px; padding: 0 9px; border-radius: 5px; background: var(--gris); font-size: 12.5px; }
+
+/* ---------- 3. STYLES ---------- */
+#recherche-profil .banniere { margin: 16px 20px 0; }
+.tuiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 20px; }
+.tuile { display: flex; align-items: center; gap: 10px; min-height: 76px; padding: 8px 12px 8px 8px; border-radius: 10px; background: var(--gris); text-align: left; }
+.tuile img { flex: none; width: 46px; height: 60px; object-fit: contain; mix-blend-mode: multiply; }
+.tuile strong, .tuile span { display: block; }
+.tuile strong { font-size: 14px; font-weight: 600; }
+.tuile strong::first-letter, #styles-grille p::first-letter { text-transform: uppercase; }
+#styles-couleurs { display: grid; grid-template-columns: repeat(6, 44px); justify-content: space-between; gap: 10px 0; padding: 0 20px; }
+#styles-couleurs button { width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(36 36 36 / 0.14); }
+#styles-filtres { padding-top: 14px; }
+#styles-nombre { margin: 12px 20px 0; }
+#styles-grille { margin-top: 12px; padding: 0 20px; }
+#styles-grille .tenue { background: var(--gris); }
+#styles-grille img { mix-blend-mode: multiply; }
+#styles-secours { flex-wrap: wrap; padding-top: 14px; }
+#styles-secours button::first-letter { text-transform: uppercase; }
+
+/* À la souris, recherche.js s'occupe du centrage */
+@media (hover: hover) and (pointer: fine) { .suggestions { scroll-snap-type: none; } }

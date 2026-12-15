@@ -6,6 +6,7 @@
   <title>Whering : prototype onboarding</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="onglets.css">
+  <link rel="stylesheet" href="recherche.css">
 </head>
 <body>
 
@@ -63,6 +64,8 @@
     <symbol id="i-personne" viewBox="0 0 24 24"><g fill="#ff7415" stroke="#242424"><circle cx="12" cy="7.5" r="5.5"/><path d="M1.5 22.500c0-5.5 4-8 10.5-8s10.5 2.5 10.5 8z"/></g></symbol>
     <symbol id="i-oeil-barre" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path d="M4 21 20.5 3"/></symbol>
     <symbol id="i-loupe-pleine" viewBox="0 0 24 24"><circle cx="9.5" cy="9.5" r="6.5" stroke-width="3"/><path d="m14.5 14.5 7 7" stroke-width="3.4"/></symbol>
+    <symbol id="i-personnes" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M1.5 20.5c0-4.500 2.800-7 7.500-7s7.500 2.500 7.500 7zM15.500 4.300a4 4 0 0 1 0 7.400M18.500 14.300c2.600.9 4 3 4 6.200"/></symbol>
+    <symbol id="i-contacts" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.500 1h15v17.500h-15a1.200 1.200 0 0 0 0 2.500h15v2h-15A3 3 0 0 1 2.500 20V4a3 3 0 0 1 3-3Z"/><g fill="#fff" stroke="none"><circle cx="12" cy="8" r="2.300"/><path d="M7.500 14.500c0-4.500 9-4.500 9 0z"/></g></symbol>
     <symbol id="i-ami" viewBox="0 0 24 24"><circle cx="11" cy="7" r="5"/><path d="M15 21.500H2c0-5.5 3-8 9-8 2 0 3.5.3 4.7.8"/><circle cx="19" cy="18" r="4.5" fill="currentColor"/><path d="M19 16v4M17 18h4" stroke="#fff" stroke-width="1.4"/></symbol>
     <symbol id="i-roue" viewBox="0 0 24 24"><path d="M12 1.500l2.8 3.2 4.2-.5.9 4.100L23 12l-3.1 3.7-.9 4.1-4.2-.5L12 22.500l-2.8-3.2-4.2.5-.9-4.100L1 12l3.1-3.7.9-4.1 4.2.5z"/><circle cx="12" cy="12" r="4"/></symbol>
     <symbol id="i-aide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M9 9.200c.3-3.7 6.2-3.2 6 .3-.1 2.2-3 2.1-3 4.800M12 17.700v.2"/></symbol>
@@ -102,18 +105,20 @@
         <button class="bouton-retour" data-vers="bienvenue" data-label="commun.retour"><svg><use href="#i-retour"/></svg></button>
         <button class="lien a-droite" data-vers="accueil-neutre" data-texte="invitation.passer"></button>
       </header>
+      <div class="defile invitation-corps">
       <div class="carte-blanche centre-texte">
         <span class="etiquette-verte" data-texte="invitation.etiquette"></span>
         <h1 class="titre" tabindex="-1" data-texte="invitation.titre"></h1>
         <p class="corps" data-texte="invitation.sousTitre"></p>
       </div>
-      <div class="carte-blanche">
-        <h2 class="sous-titre centre-texte" data-texte="invitation.comment"></h2>
-        <ul class="etapes">
-          <li><span class="icone-noire"><svg><use href="#i-droite"/></svg></span><div><strong data-texte="invitation.droite"></strong><small data-texte="invitation.droiteDetail"></small></div></li>
-          <li><span class="icone-noire"><svg><use href="#i-croix"/></svg></span><div><strong data-texte="invitation.gauche"></strong><small data-texte="invitation.gaucheDetail"></small></div></li>
-          <li><span class="icone-noire"><svg><use href="#i-style"/></svg></span><div><strong data-texte="invitation.style"></strong><small data-texte="invitation.styleDetail"></small></div></li>
-        </ul>
+      <div class="carte-blanche carte-genre">
+        <h2 class="mini-titre" id="genre-titre" data-texte="genre.titre"></h2>
+        <div class="choix-genre" role="group" aria-labelledby="genre-titre">
+          <button data-genre="femme" aria-pressed="false" data-texte="genre.femme"></button>
+          <button data-genre="homme" aria-pressed="false" data-texte="genre.homme"></button>
+          <button data-genre="tout" aria-pressed="false" data-texte="genre.tout"></button>
+        </div>
+      </div>
       </div>
       <button class="bouton bouton-vert en-bas" id="btn-swiper" data-texte="invitation.commencer"></button>
     </section>
@@ -245,7 +250,7 @@
         <div class="entete-icones">
           <button data-hors data-label="accueil.serie"><svg><use href="#i-flamme"/></svg></button>
           <button data-hors data-label="accueil.notifications"><svg><use href="#i-cloche"/></svg></button>
-          <button data-hors data-label="accueil.rechercher"><svg><use href="#i-loupe-app"/></svg></button>
+          <button class="btn-recherche" data-label="accueil.rechercher"><svg><use href="#i-loupe-app"/></svg></button>
         </div>
       </header>
       <div class="defile" data-accueil="perso"></div>
@@ -255,6 +260,7 @@
     <section class="ecran ecran-accueil" id="ecran-accueil-neutre">
       <header class="entete entete-invite">
         <h1 class="titre titre-entete" tabindex="-1" data-texte="accueil.neutre"></h1>
+        <button class="btn-recherche" data-label="accueil.rechercher"><svg><use href="#i-loupe-app"/></svg></button>
         <button class="bouton-mini" data-vers="inscription" data-texte="accueil.connexion"></button>
       </header>
       <div class="defile" data-accueil="neutre"></div>
@@ -265,13 +271,77 @@
       <div class="pied" data-onglet="communaute"></div>
     </section>
 
+    <!-- RECHERCHE, ouverte par la loupe (remplie par recherche.js) -->
+    <section class="ecran ecran-onglet" id="ecran-recherche">
+      <header class="recherche-haut">
+        <button class="icone-simple" id="btn-fermer-recherche" data-label="commun.fermer"><svg><use href="#i-croix"/></svg></button>
+        <h1 tabindex="-1" id="recherche-titre"></h1>
+        <button class="icone-simple" id="btn-ajouter-ami" data-label="recherche.inviter"><svg><use href="#i-ami"/></svg></button>
+      </header>
+      <!-- Premier choix, à chaque ouverture -->
+      <div class="recherche-depart" id="recherche-depart">
+        <h2 class="titre" data-texte="recherche.question"></h2>
+        <button class="depart-carte" data-mode="utilisateurs">
+          <span><svg><use href="#i-personnes"/></svg></span>
+          <div><strong data-texte="recherche.utilisateurs"></strong><small data-texte="recherche.choixUtilisateurs"></small></div>
+          <svg><use href="#i-suite"/></svg>
+        </button>
+        <button class="depart-carte" data-mode="styles">
+          <span><svg><use href="#i-style"/></svg></span>
+          <div><strong data-texte="recherche.styles"></strong><small data-texte="recherche.choixStyles"></small></div>
+          <svg><use href="#i-suite"/></svg>
+        </button>
+      </div>
+
+      <!-- Ensuite, on passe de l'un à l'autre -->
+      <div class="choix-recherche" id="choix-recherche">
+        <button data-mode="utilisateurs" data-texte="recherche.utilisateurs"></button>
+        <button data-mode="styles" data-texte="recherche.styles"></button>
+      </div>
+
+      <!-- Utilisateurs -->
+      <div class="defile panneau" id="panneau-utilisateurs">
+        <div class="onglets-ligne" id="sous-onglets"></div>
+        <div class="zone-recherche">
+          <svg><use href="#i-loupe-app"/></svg>
+          <input id="champ-personne" type="text" enterkeyhint="search" autocomplete="off" data-placeholder="recherche.champPersonne">
+          <button id="btn-effacer-personne" data-label="recherche.effacer" hidden><svg><use href="#i-croix"/></svg></button>
+        </div>
+        <div id="utilisateurs-contenu"></div>
+      </div>
+
+      <!-- Styles -->
+      <div class="defile panneau" id="panneau-styles">
+        <div class="zone-recherche">
+          <svg><use href="#i-loupe-app"/></svg>
+          <input id="champ-style" type="text" enterkeyhint="search" autocomplete="off" data-placeholder="recherche.champStyle">
+          <button id="btn-effacer-style" data-label="recherche.effacer" hidden><svg><use href="#i-croix"/></svg></button>
+        </div>
+        <div id="styles-idees">
+          <div id="recherche-profil"></div>
+          <h2 class="recherche-section" data-texte="recherche.tousStyles"></h2>
+          <div class="tuiles" id="styles-tous"></div>
+          <h2 class="recherche-section" data-texte="recherche.couleurs"></h2>
+          <div id="styles-couleurs"></div>
+        </div>
+        <div id="styles-resultats">
+          <div class="filtres" id="styles-filtres"></div>
+          <p class="petit" id="styles-nombre" role="status"></p>
+          <div class="grille" id="styles-grille"></div>
+          <div class="filtres" id="styles-secours"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ONGLET AGENDA (rempli par onglets.js) -->
     <section class="ecran ecran-onglet" id="ecran-agenda">
       <h1 class="invisible" tabindex="-1" data-texte="nav.calendrier"></h1>
       <header class="agenda-haut">
-        <button class="pastille" data-hors data-texte="agenda.emplacement"></button>
+        <span class="titre titre-entete invite-seul" aria-hidden="true" data-texte="nav.calendrier"></span>
+        <button class="pastille membre-seul" data-hors data-texte="agenda.emplacement"></button>
         <button class="icone-simple" id="btn-mois" data-label="agenda.mois"><svg><use href="#i-calendrier-contour"/></svg></button>
         <button class="agenda-serie membre-seul" data-hors data-label="accueil.serie"><svg><use href="#i-eclair"/></svg>1</button>
+        <button class="bouton-mini invite-seul" data-vers="inscription" data-texte="accueil.connexion"></button>
       </header>
       <div class="semaine" id="semaine"></div>
       <div class="defile agenda-feuille">
@@ -341,6 +411,7 @@
       <div class="defile" id="garderobe-defile">
         <div class="profil">
           <button class="icone-simple profil-menu membre-seul" id="btn-profil-menu" data-label="garderobe.menu"><svg><use href="#i-points"/></svg></button>
+          <button class="bouton-mini profil-connexion invite-seul" data-vers="inscription" data-texte="accueil.connexion"></button>
           <div class="profil-carte">
             <div class="avatar avatar-grand">
               <svg class="avatar-anneau" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24.5"/><circle class="avatar-progres" id="profil-progres" cx="26" cy="26" r="24.5" pathLength="100"/></svg>
@@ -400,5 +471,6 @@
   <script src="cartes.js"></script>
   <script src="script.js"></script>
   <script src="onglets.js"></script>
+  <script src="recherche.js"></script>
 </body>
 </html>

@@ -7,13 +7,15 @@ const DUREE_SORTIE = 280;     // durée de sortie d'une carte (ms)
 
 // Personne fictive affichée sur l'accueil après l'inscription
 const PRENOM = "Flora";
-const PROFIL_COMPLET = 35;    // anneau bleu autour de l'avatar, en %
+const PROFIL_COMPLET = 65;    // anneau bleu autour de l'avatar, en %
 
 // ---------- 2. ÉTAT ----------
+let genre = null;             // "femme", "homme" ou "tout", choisi avant le swipe
 let cartes = CARTES;          // paquet en cours
 let indexCarte = 0;
 let likes = [];
 let gardees = new Set();      // images des tenues gardées avec le cœur
+const suivis = new Set();      // pseudos suivis, dans le fil et dans la recherche
 let ecranActuel = "bienvenue";
 let avantInscription = "tenues";
 let carteEnSortie = false;
@@ -91,11 +93,18 @@ function afficherMessage(texte) {
 }
 
 // ---------- 6. SWIPE : AFFICHAGE ----------
-function demarrerSwipe(paquet) {
+// Paquets de cartes du genre choisi (les deux tant que rien n'est choisi)
+function paquetsChoisis() {
+  return PAQUETS[genre || "tout"];
+}
+
+// encore : true pour les cartes suivantes, sans perdre les likes déjà donnés
+function demarrerSwipe(encore = false) {
+  if (!genre) return allerA("invitation"); // il faut d'abord choisir
   clearTimeout(minuterie); // oublie une animation restée en cours
   carteEnSortie = false;
-  if (paquet === CARTES) likes = [];
-  cartes = paquet;
+  if (!encore) likes = [];
+  cartes = encore ? paquetsChoisis().plus : paquetsChoisis().cartes;
   indexCarte = 0;
   allerA("swipe");
   afficherPile();
@@ -259,7 +268,7 @@ function afficherMonStyle() {
   // Une tenue proposée dont c'est le style principal, sinon une tenue aimée de ce style
   // (aucune tenue proposée n'est japandi), sinon la tenue proposée la plus proche
   const rang = (a) => (a.styles.includes(style) ? a.styles.indexOf(style) : 9);
-  const proposee = [...TENUES].sort((a, b) => rang(a) - rang(b))[0];
+  const proposee = [...paquetsChoisis().tenues].sort((a, b) => rang(a) - rang(b))[0];
   const aimee = likes.find((a) => a.tenue && a.styles[0] === style);
   const look = rang(proposee) < 9 ? proposee : aimee || proposee;
 
@@ -332,7 +341,7 @@ function afficherStyle() {
 function choisirTenues() {
   const part = Object.fromEntries(calculerProfil().map((s) => [s.style, s.exact]));
   const note = (tenue) => (part[tenue.styles[0]] || 0) * 2 + (part[tenue.styles[1]] || 0);
-  return [...TENUES].sort((a, b) => note(b) - note(a)).slice(0, NOMBRE_TENUES).map((tenue) => {
+  return [...paquetsChoisis().tenues].sort((a, b) => note(b) - note(a)).slice(0, NOMBRE_TENUES).map((tenue) => {
     const raison = [...tenue.styles].sort((a, b) => (part[b] || 0) - (part[a] || 0))[0];
     return { ...tenue, raison: part[raison] ? t("tenues.raison", { a: t("nom." + raison) }) : t("tenues.autre") };
   });
@@ -429,9 +438,12 @@ function creerPublication(article, genre, membre, detail) {
   const titre = genre === "style" ? t("fil.stylise", { a: membre, b: t("fil.toi") })
     : genre === "piece" ? t("fil.ajoute", { a: membre }) : "*" + membre + "*";
   textes.append(creerTexteFort("p", "", titre), creer("small", "", detail));
-  const suivre = creer("button", "suivre", t("fil.suivre"));
+  const dejaSuivi = suivis.has(membre);
+  const suivre = creer("button", dejaSuivi ? "suivre suivi" : "suivre", t(dejaSuivi ? "fil.suivi" : "fil.suivre"));
   suivre.addEventListener("click", () => {
     const suivi = suivre.classList.toggle("suivi");
+    if (suivi) suivis.add(membre);
+    else suivis.delete(membre);
     suivre.textContent = t(suivi ? "fil.suivi" : "fil.suivre");
   });
   auteur.append(avatars, textes, suivre);
@@ -500,10 +512,10 @@ function publicationsPour(type) {
   const membre = (i) => MEMBRES[i % MEMBRES.length];
 
   if (filtre === "pieces") {
-    const pieces = [...CARTES_PLUS, ...CARTES].filter((a) => !a.tenue);
+    const pieces = [...paquetsChoisis().plus, ...paquetsChoisis().cartes].filter((a) => !a.tenue);
     return pieces.sort((a, b) => note(b) - note(a)).slice(0, 6).map((a, i) => creerPublication(a, "piece", membre(i + 1), detail(a)));
   }
-  const tenues = perso ? choisirTenues() : ["reco_robe.jpg", "reco_cuir_jean.jpg", "reco_satin.jpg"].map((image) => TENUES.find((x) => x.image === image));
+  const tenues = perso ? choisirTenues() : paquetsChoisis().tendances;
   if (filtre === "styles") return perso ? tenues.slice(0, 2).map((a, i) => creerPublication(a, "style", membre(i), detail(a))) : [];
   return tenues.map((a, i) => creerPublication(a, perso && filtre === "pourToi" && i === 0 ? "style" : "tenue", membre(i), detail(a)));
 }
@@ -645,13 +657,21 @@ document.addEventListener("click", (e) => { if (!e.target.closest(".menu-filtre,
 
 // ---------- 14. BOUTONS ET CLAVIER ----------
 document.querySelectorAll("[data-vers]").forEach((b) => b.addEventListener("click", () => allerA(b.dataset.vers)));
-document.querySelectorAll("[data-encore]").forEach((b) => b.addEventListener("click", () => demarrerSwipe(CARTES_PLUS)));
+document.querySelectorAll("[data-encore]").forEach((b) => b.addEventListener("click", () => demarrerSwipe(true)));
 document.querySelectorAll("[data-hors]").forEach((b) => b.addEventListener("click", () => afficherMessage(t("commun.horsPrototype"))));
 
 document.querySelectorAll("[data-connexion]").forEach((b) => b.addEventListener("click", quitterInscription));
 
-$("btn-swiper").addEventListener("click", () => demarrerSwipe(CARTES));
-$("btn-banniere").addEventListener("click", () => demarrerSwipe(CARTES));
+$("btn-swiper").addEventListener("click", () => {
+  if (!genre) return afficherMessage(t("genre.manque"));
+  demarrerSwipe();
+});
+document.querySelectorAll("[data-genre]").forEach((b) => b.addEventListener("click", () => {
+  genre = b.dataset.genre;
+  document.querySelectorAll("[data-genre]").forEach((autre) => autre.setAttribute("aria-pressed", autre === b));
+  afficherFil("neutre"); // l'accueil sans compte suit aussi ce choix
+}));
+$("btn-banniere").addEventListener("click", () => demarrerSwipe());
 $("btn-oui").addEventListener("click", () => repondre(true));
 $("btn-non").addEventListener("click", () => repondre(false));
 $("btn-retour-inscription").addEventListener("click", () => allerA(avantInscription));
@@ -703,7 +723,7 @@ telephone.addEventListener("wheel", (e) => {
 telephone.addEventListener("pointerdown", (e) => {
   if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("input")) return;
   const verticale = e.target.closest(".defile");
-  const horizontale = e.target.closest(".filtres, .thoughts-liste, .rangee, .categories");
+  const horizontale = e.target.closest(".filtres, .thoughts-liste, .rangee, .categories, .suggestions");
   if (!verticale && !horizontale) return;
 
   const depart = { x: e.clientX, y: e.clientY };
