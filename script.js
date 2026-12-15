@@ -256,9 +256,12 @@ $("ecran-revelation").addEventListener("click", (e) => {
 // Montre seulement le style le plus fort. Les autres n'apparaissent qu'avec les pourcentages.
 function afficherMonStyle() {
   const style = calculerProfil()[0].style;
-  // Une tenue dont c'est le style principal, sinon la plus proche
+  // Une tenue proposée dont c'est le style principal, sinon une tenue aimée de ce style
+  // (aucune tenue proposée n'est japandi), sinon la tenue proposée la plus proche
   const rang = (a) => (a.styles.includes(style) ? a.styles.indexOf(style) : 9);
-  const look = [...TENUES].sort((a, b) => rang(a) - rang(b))[0];
+  const proposee = [...TENUES].sort((a, b) => rang(a) - rang(b))[0];
+  const aimee = likes.find((a) => a.tenue && a.styles[0] === style);
+  const look = rang(proposee) < 9 ? proposee : aimee || proposee;
 
   $("mon-style-look").replaceChildren(creerImage(look.image, look.nom));
   $("mon-style-nom").textContent = t("nom." + style);

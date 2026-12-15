@@ -53,6 +53,7 @@ const TEXTES = {
     "monStyle.romantique": "De la dentelle, du satin, de la douceur.",
     "monStyle.boheme": "Des motifs et du mouvement.",
     "monStyle.colore": "Plus il y a de couleurs, mieux c'est.",
+    "monStyle.japandi": "Des lignes épurées, des tons doux, du calme.",
 
     "style.etiquette": "Ton style",
     "style.un": "Très {a}",
@@ -256,9 +257,11 @@ const TEXTES = {
 
     "nom.minimal": "minimal", "nom.classique": "classique", "nom.streetwear": "streetwear",
     "nom.rock": "rock", "nom.romantique": "romantique", "nom.boheme": "bohème", "nom.colore": "coloré",
+    "nom.japandi": "japandi",
 
     "couleur.noir": "noir", "couleur.blanc": "blanc", "couleur.gris": "gris", "couleur.marine": "bleu marine",
     "couleur.denim": "bleu jean", "couleur.ciel": "bleu ciel", "couleur.rose": "rose", "couleur.creme": "crème",
+    "couleur.beige": "beige", "couleur.bordeaux": "bordeaux", "couleur.rouge": "rouge",
     "couleur.orange": "orange", "couleur.vert": "vert", "couleur.marron": "marron", "couleur.jaune": "jaune"
   }
 };

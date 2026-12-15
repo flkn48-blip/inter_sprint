@@ -5,37 +5,51 @@
 const COULEURS = {
   noir: "#000000", blanc: "#ffffff", gris: "#b9b9b9", marine: "#1b2340",
   denim: "#8fb3d1", ciel: "#9cc4f5", rose: "#f06cab", creme: "#eee3d3",
-  orange: "#f0522a", vert: "#6b9a2f", marron: "#6b4034", jaune: "#f2d64b"
+  orange: "#f0522a", vert: "#6b9a2f", marron: "#6b4034", jaune: "#f2d64b",
+  beige: "#cfc5bb", bordeaux: "#6e1f2b", rouge: "#c62a2f"
 };
 
-// ---------- 15 cartes de la première session ----------
+// ---------- 21 cartes de la première session ----------
 const CARTES = [
   { image: "tenue_automne.jpg",   tenue: true,  nom: "Pull vert, jupe marron",      detail: "Veste crème, écharpe, ballerines", styles: ["boheme"],                  couleurs: ["vert", "marron", "creme"] },
   { image: "pantalon_marine.jpg", tenue: false, nom: "Pantalon droit marine",       detail: "Coupe nette, taille haute",        styles: ["minimal", "classique"],    couleurs: ["marine"] },
   { image: "hoodie_rose.jpg",     tenue: false, nom: "Sweat à capuche rose",        detail: "Zippé, coupe ample",               styles: ["streetwear", "colore"],    couleurs: ["rose"] },
-  { image: "tenue_cuir.jpg",      tenue: true,  nom: "Blouson cuir, jupe satinée",  detail: "Bottes hautes noires",             styles: ["rock"],                    couleurs: ["noir", "blanc"] },
+  { image: "tenue_cardigan.jpg",  tenue: true,  nom: "Cardigan noir, jupe portefeuille", detail: "Babies vichy, sac noir",      styles: ["japandi", "minimal"],      couleurs: ["noir", "gris", "blanc"] },
+  { image: "tenue_cuir.jpg",     tenue: true,  nom: "Blouson cuir, jupe satinée",  detail: "Bottes hautes noires",             styles: ["rock"],                    couleurs: ["noir", "blanc"] },
   { image: "chemise_bleue.jpg",   tenue: false, nom: "Chemise bleu clair",          detail: "Ample, manches longues",           styles: ["classique", "minimal"],    couleurs: ["ciel"] },
   { image: "robe_dentelle.jpg",   tenue: false, nom: "Robe en dentelle noire",      detail: "Courte, manches longues",          styles: ["romantique", "rock"],      couleurs: ["noir"] },
+  { image: "kimono_blanc.jpg",    tenue: false, nom: "Veste kimono blanche",        detail: "Manches larges, ceinture nouée",   styles: ["japandi", "minimal"],      couleurs: ["blanc"] },
   { image: "tenue_rue.jpg",       tenue: true,  nom: "Sweat rose, cargo noir",      detail: "Bottes hautes noires",             styles: ["streetwear"],              couleurs: ["rose", "noir"] },
   { image: "pull_gris.jpg",       tenue: false, nom: "Pull gris torsadé",           detail: "Court, col en V",                  styles: ["minimal"],                 couleurs: ["gris"] },
+  { image: "tenue_brodee.jpg",    tenue: true,  nom: "Top brodé, pantalon à revers", detail: "Mocassins, bijoux dorés",         styles: ["japandi", "classique"],    couleurs: ["noir", "gris", "creme"] },
+  { image: "bomber_noir.jpg",     tenue: false, nom: "Bomber noir",                 detail: "Nylon brillant, doublure orange",  styles: ["streetwear", "rock"],      couleurs: ["noir", "orange"] },
   { image: "robe_arcenciel.jpg",  tenue: false, nom: "Robe à bandes colorées",      detail: "Nœud bleu, jupe évasée",           styles: ["colore"],                  couleurs: ["orange", "marine", "jaune"] },
   { image: "tenue_bureau.jpg",    tenue: true,  nom: "Chemise bleue, pantalon marine", detail: "Escarpins noirs",               styles: ["classique", "minimal"],    couleurs: ["ciel", "marine"] },
   { image: "cargo_noir.jpg",      tenue: false, nom: "Pantalon cargo noir",         detail: "Large, poches plaquées",           styles: ["streetwear"],              couleurs: ["noir"] },
   { image: "jupe_satin.jpg",      tenue: false, nom: "Jupe en satin blanc",         detail: "Courte, petit nœud",               styles: ["romantique", "minimal"],   couleurs: ["blanc"] },
+  { image: "pull_beige.jpg",      tenue: false, nom: "Pull beige col rond",         detail: "Maille douce, coupe droite",       styles: ["minimal", "classique"],    couleurs: ["beige"] },
+  { image: "tenue_asymetrique.jpg", tenue: true, nom: "Chemise asymétrique, pantalon portefeuille", detail: "Collier de perles, mocassins", styles: ["japandi", "minimal"], couleurs: ["noir", "gris", "marron"] },
   { image: "tenue_fete.jpg",      tenue: true,  nom: "Sweat multicolore, jupe orange", detail: "Escarpins noirs",               styles: ["colore"],                  couleurs: ["orange", "jaune", "ciel"] },
   { image: "blouson_cuir.jpg",    tenue: false, nom: "Blouson en cuir noir",        detail: "Col chemise, coupe courte",        styles: ["rock"],                    couleurs: ["noir"] },
   { image: "tenue_douce.jpg",     tenue: true,  nom: "Haut noué, jean large",       detail: "Sandales fines",                   styles: ["romantique", "boheme"],    couleurs: ["creme", "denim"] }
 ];
 
-// ---------- 10 cartes de plus (écrans A1 et 06) ----------
+// ---------- 17 cartes de plus (écrans A1 et 06) ----------
 const CARTES_PLUS = [
   { image: "jean_clair.jpg",         tenue: false, nom: "Jean droit clair",       detail: "Taille haute",            styles: ["minimal", "streetwear"], couleurs: ["denim"] },
+  { image: "ensemble_bordeaux.jpg",  tenue: true,  nom: "Ensemble bordeaux",      detail: "Veste et pantalon ballon, clous dorés", styles: ["streetwear", "rock"], couleurs: ["bordeaux"] },
   { image: "haut_creme.jpg",         tenue: false, nom: "Haut noué crème",        detail: "Manches longues",         styles: ["romantique", "minimal"], couleurs: ["creme"] },
+  { image: "chemise_lavande.jpg",    tenue: false, nom: "Chemise bleu lavande",   detail: "Ajustée, poignets mousquetaires", styles: ["classique"],   couleurs: ["ciel"] },
   { image: "botte_noire.jpg",        tenue: false, nom: "Botte haute noire",      detail: "Cuir souple, talon plat", styles: ["rock"],                  couleurs: ["noir"] },
+  { image: "maillot_foot.jpg",       tenue: false, nom: "Maillot de foot rétro",  detail: "Blanc et turquoise, col polo", styles: ["streetwear", "colore"], couleurs: ["blanc", "ciel"] },
   { image: "jupe_orange.jpg",        tenue: false, nom: "Jupe longue orange",     detail: "Motif vagues",            styles: ["boheme", "colore"],      couleurs: ["orange"] },
+  { image: "doudoune_noire.jpg",     tenue: false, nom: "Doudoune noire à capuche", detail: "Matelassée, coupe droite", styles: ["minimal", "streetwear"], couleurs: ["noir"] },
   { image: "escarpin_noir.jpg",      tenue: false, nom: "Escarpin noir",          detail: "Talon compensé argenté",  styles: ["classique", "rock"],     couleurs: ["noir", "gris"] },
+  { image: "pyjama_rose.jpg",        tenue: true,  nom: "Pyjama à visages",       detail: "Rose, motifs de fête",    styles: ["colore"],                couleurs: ["rose"] },
   { image: "jean_large.jpg",         tenue: false, nom: "Jean large délavé",      detail: "Ceinture croisée",        styles: ["streetwear", "minimal"], couleurs: ["denim"] },
+  { image: "chemise_carreaux.jpg",   tenue: false, nom: "Chemise à carreaux",     detail: "Flanelle, rouge et bleu", styles: ["rock", "colore"],        couleurs: ["rouge", "marine", "orange"] },
   { image: "hoodie_arcenciel.jpg",   tenue: false, nom: "Sweat multicolore",      detail: "Étoile et pois",          styles: ["colore", "streetwear"],  couleurs: ["ciel", "rose", "jaune"] },
+  { image: "sweat_zip_noir.jpg",     tenue: false, nom: "Sweat zippé à capuche",  detail: "Noir, capuche doublée",   styles: ["streetwear", "minimal"], couleurs: ["noir"] },
   { image: "sandale.jpg",            tenue: false, nom: "Sandale à brides crème", detail: "Plate, détail doré",      styles: ["minimal", "boheme"],     couleurs: ["creme"] },
   { image: "short_denim.jpg",        tenue: false, nom: "Short en jean brodé",    detail: "Taille haute",            styles: ["boheme", "streetwear"],  couleurs: ["denim"] },
   { image: "pantalon_arcenciel.jpg", tenue: false, nom: "Pantalon arc-en-ciel",   detail: "Large, imprimé smileys",  styles: ["colore"],                couleurs: ["jaune", "ciel", "orange"] }
