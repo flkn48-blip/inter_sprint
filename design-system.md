@@ -72,7 +72,7 @@ Minimum visé : 4,5 pour le texte courant, 3 pour les grands titres (règle WCAG
 | Titre En-tête | Alike | 21 / 24 | 400 | « Hé Flora! », « Style » |
 | Interface Titre | Manrope | 18 à 20 / 24 | 700 | « Mes statistiques » |
 | Interface Section | Manrope | 14 / 20 | 700 | « Thoughts » |
-| Interface Bouton | Manrope | 15 / 20 | 600 | « Commencer » |
+| Interface Bouton | Manrope | 15 / 20 | 600 | « Trouver mon style » |
 | Interface Corps | Manrope | 16 / 23 | 400 | « Rejoins des millions… » |
 | Interface Petit | Manrope | 13 / 18 | 400 | Filtres, légendes |
 | Interface Légende | Manrope | 11 / 14 | 600 | « Communauté » dans la barre du bas |
@@ -110,12 +110,13 @@ Resserrer Alike de 2,5 % (`letter-spacing: -0.025em`) pour se rapprocher de la l
 | Type | Fond | Texte | Hauteur | Usage |
 |---|---|---|---|---|
 | Vert | `vert` | `noir` | 48 à 50 | Action principale, une seule par écran |
+| Vert grand | `vert` | `noir` | 58 | « Trouver mon style », écran d'accueil [proto] |
 | Noir | `noir` | `blanc` | 48 | Action forte secondaire, « Partager » |
 | Blanc | `blanc` | `noir` | 48 à 50 | Alternative sur fond violet |
 | Désactivé | `gris-desactive` | `blanc` | 48 | Formulaire incomplet |
 | Petit vert | `vert` | `noir` | 20 à 32 | « Suivre », « Sauvegarder » |
 | Inscription | `vert` | `noir` | 50 | Toujours actif. Un clic trop tôt indique ce qui manque [proto] |
-| Discret | aucun | `noir` | 50 | « Passer », « Plus tard » [proto] |
+| Discret | aucun | `noir` | 50 | « Passer », « Plus tard » [proto]. Souligné quand il ouvre une autre voie : « Passer et explorer l'app » |
 
 ### Champ de saisie [app]
 350 × 69, fond blanc, arrondi 8, texte à 17 du bord, œil à droite pour un mot de passe. Le prototype Figma utilise 60 de haut pour tout faire tenir sur un écran.

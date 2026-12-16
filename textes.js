@@ -15,13 +15,13 @@ const TEXTES = {
 
     "bienvenue.titre": "Trouve des tenues qui te ressemblent",
     "bienvenue.sousTitre": "Swipe les looks que tu aimes. On les transforme en idées de tenues pour toi.",
-    "bienvenue.explorer": "Explorer l'app",
-    "bienvenue.commencer": "Commencer",
+    "bienvenue.explorer": "Passer et explorer l'app",
+    "bienvenue.commencer": "Trouver mon style",
     "bienvenue.connexion": "Déjà un compte ? Connexion",
 
     "invitation.etiquette": "60 secondes",
     "invitation.titre": "Montre-nous tes goûts en 60 secondes",
-    "invitation.sousTitre": "Pas besoin d'ajouter tes vêtements. Réagis aux looks, on fait le reste.",
+    "invitation.sousTitre": "On te montre 15 looks. Like seulement ceux que tu aimes.",
     "genre.titre": "Quels vêtements veux-tu voir ?",
     "genre.femme": "Femme",
     "genre.homme": "Homme",

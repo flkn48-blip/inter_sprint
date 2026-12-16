@@ -161,11 +161,12 @@ const BANQUE_FEMME = [
   { image: "t_bandeau_jaune.jpg", tenue: true, nom: "Bandeau jaune et jean large", detail: "Baskets jaunes, sac à fleur", styles: ["colore", "streetwear"], couleurs: ["jaune", "denim"] },
   { image: "t_top_soleil.jpg", tenue: true, nom: "Top soleil et jean déchiré", detail: "Sac à franges, bottines brunes", styles: ["boheme", "rock"], couleurs: ["marron", "denim"] },
   { image: "t_dentelle.jpg", tenue: true, nom: "Blouse en dentelle, mini en jean", detail: "Bottes souples, sac à franges", styles: ["romantique", "boheme"], couleurs: ["creme", "denim", "marron"] },
-  // Tenues mixtes : elles couvrent les styles japandi, minimal et classique
-  ...BANQUE_HOMME.filter((t) => ["t_pull_creme.jpg", "t_veste_blanche.jpg", "t_cuir_brun.jpg"].includes(t.image))
+  { image: "t_pantalon_portefeuille.jpg", tenue: true, nom: "Top blanc, pantalon portefeuille", detail: "Sac imprimé, chaussures crème", styles: ["japandi", "classique"], couleurs: ["blanc", "gris", "creme"] },
+  { image: "t_veste_grise.jpg", tenue: true, nom: "Veste col montant, pantalon ballon", detail: "Sac et baskets argentés", styles: ["japandi", "minimal"], couleurs: ["gris"] },
+  { image: "t_polo_raye.jpg", tenue: true, nom: "Polo rayé et jean ballon", detail: "Casquette, sac en daim noir", styles: ["japandi", "colore"], couleurs: ["jaune", "noir", "marine"] }
 ];
-// Les deux : sans doublon, ni tenues homme qui partagent une pièce avec une tenue femme (pantalon forêt, bottines camel)
-const BANQUE_MIXTE = [...new Set([...BANQUE_FEMME, ...BANQUE_HOMME])]
+// Les deux : sans les tenues qui partagent une pièce avec une autre tenue de la banque
+const BANQUE_MIXTE = [...BANQUE_FEMME, ...BANQUE_HOMME]
   .filter((t) => !["t_carreaux_camo.jpg", "t_sweat_vert.jpg"].includes(t.image));
 
 // Retrouve des articles par le nom de leur image : articles("jean_clair", "h_rue")
