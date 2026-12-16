@@ -64,6 +64,12 @@
     <symbol id="i-personne" viewBox="0 0 24 24"><g fill="#ff7415" stroke="#242424"><circle cx="12" cy="7.5" r="5.5"/><path d="M1.5 22.500c0-5.5 4-8 10.5-8s10.5 2.5 10.5 8z"/></g></symbol>
     <symbol id="i-oeil-barre" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path d="M4 21 20.5 3"/></symbol>
     <symbol id="i-loupe-pleine" viewBox="0 0 24 24"><circle cx="9.5" cy="9.5" r="6.5" stroke-width="3"/><path d="m14.5 14.5 7 7" stroke-width="3.4"/></symbol>
+    <!-- Main dessinée qui montre le swipe -->
+    <symbol id="i-main" viewBox="0 0 64 80">
+      <path d="M20 66h29v11.5H20z" fill="#ceb4fd" stroke="#242424" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M20 8.5a5.5 5.5 0 0 1 11 0V31c1-2.6 9-2.400 9.6 1.400 1.800-2 8.400-1.200 8.800 2.6 2-1.400 7.6-.4 7.6 4V52c0 6-3 10-6 14.5H21.5C18 60 11.5 53.5 7.5 47c-2.400-4 2.6-8.200 6.400-5l6.100 5.5z" fill="#fff" stroke="#242424" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M31 31v9.5M40.6 33v8.5M49.400 36v6.5" fill="none" stroke="#242424" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
     <symbol id="i-contacts" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.500 1h15v17.500h-15a1.200 1.200 0 0 0 0 2.500h15v2h-15A3 3 0 0 1 2.500 20V4a3 3 0 0 1 3-3Z"/><g fill="#fff" stroke="none"><circle cx="12" cy="8" r="2.300"/><path d="M7.500 14.500c0-4.500 9-4.500 9 0z"/></g></symbol>
     <symbol id="i-ami" viewBox="0 0 24 24"><circle cx="11" cy="7" r="5"/><path d="M15 21.500H2c0-5.5 3-8 9-8 2 0 3.5.3 4.7.8"/><circle cx="19" cy="18" r="4.5" fill="currentColor"/><path d="M19 16v4M17 18h4" stroke="#fff" stroke-width="1.4"/></symbol>
     <symbol id="i-roue" viewBox="0 0 24 24"><path d="M12 1.500l2.8 3.2 4.2-.5.9 4.100L23 12l-3.1 3.7-.9 4.1-4.2-.5L12 22.500l-2.8-3.2-4.2.5-.9-4.100L1 12l3.1-3.7.9-4.1 4.2.5z"/><circle cx="12" cy="12" r="4"/></symbol>
@@ -132,10 +138,9 @@
       <h1 class="invisible" tabindex="-1" data-texte="swipe.titre"></h1>
       <div class="pile" id="pile"></div>
       <div class="actions">
-        <button class="bouton-rond" id="btn-non" data-label="swipe.non"><svg><use href="#i-croix"/></svg></button>
-        <button class="bouton-rond bouton-rond-vert" id="btn-oui" data-label="swipe.oui"><svg><use href="#i-coeur"/></svg></button>
+        <div class="action"><button class="bouton-rond" id="btn-non" data-label="swipe.non"><svg><use href="#i-croix"/></svg></button><span aria-hidden="true" data-texte="swipe.non"></span></div>
+        <div class="action"><button class="bouton-rond bouton-rond-vert" id="btn-oui" data-label="swipe.oui"><svg><use href="#i-coeur"/></svg></button><span aria-hidden="true" data-texte="swipe.oui"></span></div>
       </div>
-      <p class="petit centre-texte" data-texte="swipe.aide"></p>
       <p class="invisible" id="annonce" aria-live="polite"></p>
     </section>
 

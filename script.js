@@ -18,6 +18,7 @@ let gardees = new Set();      // images des tenues gardées avec le cœur
 const suivis = new Set();      // pseudos suivis, dans le fil et dans la recherche
 let ecranActuel = "bienvenue";
 let avantInscription = "tenues";
+let montrerGeste = false;     // main animée sur la première carte
 let carteEnSortie = false;
 let minuterie = null;
 let minuterieMessage = null;
@@ -106,6 +107,7 @@ function demarrerSwipe(encore = false) {
   if (!encore) likes = [];
   cartes = encore ? paquetsChoisis().plus : paquetsChoisis().cartes;
   indexCarte = 0;
+  montrerGeste = !encore;
   allerA("swipe");
   afficherPile();
 }
@@ -138,6 +140,7 @@ function afficherPile() {
     if (rang > 0) el.setAttribute("aria-hidden", "true");
   });
   if (pile.lastElementChild) activerGeste(pile.lastElementChild);
+  if (montrerGeste) ajouterMain(pile.lastElementChild);
 
   const total = cartes.length;
   $("progression-remplie").style.width = (indexCarte / total) * 100 + "%";
@@ -148,6 +151,16 @@ function afficherPile() {
 }
 
 // ---------- 7. SWIPE : GESTE ----------
+// Sur la toute première carte, une main dessinée montre le geste jusqu'au premier swipe
+function ajouterMain(carte) {
+  const main = creerIcone("main");
+  main.classList.add("main-demo");
+  const onde = creer("span", "main-onde");
+  onde.setAttribute("aria-hidden", "true");
+  carte.append(onde, main);
+  carte.classList.add("demo");
+}
+
 function activerGeste(el) {
   let departX = 0;
   let departTemps = 0;
@@ -162,6 +175,7 @@ function activerGeste(el) {
     dx = 0;
     el.setPointerCapture(e.pointerId);
     el.classList.add("en-main");
+    el.classList.remove("demo");
   });
 
   el.addEventListener("pointermove", (e) => {
@@ -185,6 +199,7 @@ function activerGeste(el) {
       el.style.transform = "";
       el.style.setProperty("--oui", 0);
       el.style.setProperty("--non", 0);
+      if (montrerGeste) setTimeout(() => { if (montrerGeste && !enCours) el.classList.add("demo"); }, 900); // pas encore compris : on remontre
     }
   }
   el.addEventListener("pointerup", () => relacher(false));
@@ -196,6 +211,8 @@ function repondre(aime) {
   const el = pile.lastElementChild;
   if (carteEnSortie || !el) return;
   carteEnSortie = true;
+  montrerGeste = false;
+  el.classList.remove("demo");
 
   const carte = cartes[indexCarte];
   likes = likes.filter((c) => c !== carte); // une carte revue ne compte qu'une fois
@@ -265,12 +282,7 @@ $("ecran-revelation").addEventListener("click", (e) => {
 // Montre seulement le style le plus fort. Les autres n'apparaissent qu'avec les pourcentages.
 function afficherMonStyle() {
   const style = calculerProfil()[0].style;
-  // Une tenue proposée dont c'est le style principal, sinon une tenue aimée de ce style
-  // (aucune tenue proposée n'est japandi), sinon la tenue proposée la plus proche
-  const rang = (a) => (a.styles.includes(style) ? a.styles.indexOf(style) : 9);
-  const proposee = [...paquetsChoisis().tenues].sort((a, b) => rang(a) - rang(b))[0];
-  const aimee = likes.find((a) => a.tenue && a.styles[0] === style);
-  const look = rang(proposee) < 9 ? proposee : aimee || proposee;
+  const look = tenuesClassees()[0]; // les suivantes sont pour l'écran des tenues
 
   $("mon-style-look").replaceChildren(creerImage(look.image, look.nom));
   $("mon-style-nom").textContent = t("nom." + style);
@@ -285,9 +297,19 @@ function calculerProfil() {
   likes.forEach((carte) => carte.styles.forEach((style, i) => {
     points[style] = (points[style] || 0) + (i === 0 ? 2 : 1);
   }));
-  const total = Object.values(points).reduce((a, b) => a + b, 0);
-  const profil = Object.entries(points)
-    .map(([style, p]) => ({ style, exact: (p / total) * 100, part: Math.floor((p / total) * 100) }))
+  return enPourcentages(Object.entries(points).map(([style, p]) => ({ style, exact: p })));
+}
+
+// Les styles montrés à l'écran : les 3 plus forts, dont le total fait 100
+function profilAffiche() {
+  return enPourcentages(calculerProfil().slice(0, 3));
+}
+
+// Trie les styles et transforme leurs valeurs en pourcentages entiers
+function enPourcentages(styles) {
+  const total = styles.reduce((somme, s) => somme + s.exact, 0);
+  const profil = styles
+    .map(({ style, exact }) => ({ style, exact: (exact / total) * 100, part: Math.floor((exact / total) * 100) }))
     .sort((a, b) => b.exact - a.exact);
 
   // Les points perdus à l'arrondi vont aux plus grands restes
@@ -307,13 +329,13 @@ function phraseStyle(profil) {
 
 // ---------- 10. ÉCRAN 04 : TON STYLE ----------
 function afficherStyle() {
-  const profil = calculerProfil();
+  const profil = profilAffiche();
   $("style-titre").textContent = phraseStyle(profil);
   $("style-detail").textContent = likes.length < 5 ? t("style.debut") : t("style.sur", { n: likes.length });
 
   $("style-vignettes").replaceChildren(...likes.slice(-3).map((c) => creerImage(c.image, c.nom)));
 
-  $("style-barres").replaceChildren(...profil.slice(0, 3).map(({ style, part }) => {
+  $("style-barres").replaceChildren(...profil.map(({ style, part }) => {
     const ligne = creer("div", "barre-style");
     const fond = creer("div", "barre-fond");
     const rempli = creer("div");
@@ -338,13 +360,43 @@ function afficherStyle() {
 
 // ---------- 11. ÉCRAN 05 : TENUES ----------
 // Note chaque tenue selon le profil, puis garde les mieux notées
+// Toute la banque, des tenues les plus proches du profil aux plus éloignées.
+// La première illustre « Ton style, c'est… », les suivantes sont proposées : rien ne se répète.
+function tenuesClassees() {
+  const profil = calculerProfil();
+  const part = Object.fromEntries(profil.map((s) => [s.style, s.exact]));
+  const dominants = profil.slice(0, 2).map((s) => s.style);
+  const note = (tenue) => (part[tenue.styles[0]] || 0) * 2 + (part[tenue.styles[1]] || 0)
+    + (tenue.styles.some((s) => dominants.includes(s)) ? 1000 : 0) // d'abord les 2 styles dominants
+    + (tenue.styles[0] === dominants[0] ? 1000 : tenue.styles[1] === dominants[0] ? 500 : 0);
+  return [...paquetsChoisis().tenues].sort((a, b) => note(b) - note(a));
+}
+
 function choisirTenues() {
   const part = Object.fromEntries(calculerProfil().map((s) => [s.style, s.exact]));
-  const note = (tenue) => (part[tenue.styles[0]] || 0) * 2 + (part[tenue.styles[1]] || 0);
-  return [...paquetsChoisis().tenues].sort((a, b) => note(b) - note(a)).slice(0, NOMBRE_TENUES).map((tenue) => {
-    const raison = [...tenue.styles].sort((a, b) => (part[b] || 0) - (part[a] || 0))[0];
-    return { ...tenue, raison: part[raison] ? t("tenues.raison", { a: t("nom." + raison) }) : t("tenues.autre") };
+  const dejaMontrees = [];
+
+  return tenuesClassees().slice(1, NOMBRE_TENUES + 1).map((tenue) => {
+    const style = [...tenue.styles].sort((a, b) => (part[b] || 0) - (part[a] || 0))[0];
+    if (!part[style]) return { ...tenue, raison: t("tenues.autre") };
+    const aimee = likeDuStyle(style, dejaMontrees);
+    dejaMontrees.push(aimee);
+    return { ...tenue, aimee, raison: t("tenues.raison", { a: t("nom." + style) }) };
   });
+}
+
+// Le like qui explique une tenue : une tenue plutôt qu'une pièce, et pas deux fois le même si possible
+function likeDuStyle(style, dejaMontrees) {
+  const note = (c) => (dejaMontrees.includes(c) ? 0 : 4) + (c.styles[0] === style ? 2 : 0) + (c.tenue ? 1 : 0);
+  return likes.filter((c) => c.styles.includes(style)).sort((a, b) => note(b) - note(a))[0];
+}
+
+// "Parce que tu aimes le style rock", avec la miniature du like concerné
+function creerRaison({ aimee, raison }) {
+  if (!aimee) return creer("p", "", raison);
+  const el = creer("div", "raison");
+  el.append(creerImage(aimee.image, t("tenues.aimee", { a: aimee.nom })), creer("p", "", raison));
+  return el;
 }
 
 function creerTenue(tenue) {
@@ -357,7 +409,7 @@ function creerTenue(tenue) {
     if (!gardees.delete(tenue.image)) gardees.add(tenue.image);
     coeur.setAttribute("aria-pressed", gardees.has(tenue.image));
   });
-  el.append(coeur, creerImage(tenue.image), creer("h2", "", tenue.nom), creer("p", "", tenue.raison));
+  el.append(coeur, creerImage(tenue.image), creer("h2", "", tenue.nom), creerRaison(tenue));
   return el;
 }
 

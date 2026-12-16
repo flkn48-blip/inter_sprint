@@ -229,7 +229,7 @@ function afficherIdees() {
   const zone = $("recherche-profil");
   if (likes.length >= LIKES_MINIMUM) {
     const tuiles = creer("div", "tuiles");
-    tuiles.append(...calculerProfil().slice(0, 2).map(({ style, part }) => creerTuile(style, part + "%")));
+    tuiles.append(...profilAffiche().slice(0, 2).map(({ style, part }) => creerTuile(style, part + "%")));
     return zone.replaceChildren(creer("h2", "recherche-section", t("recherche.tonStyle")), tuiles);
   }
   const banniere = creer("div", "banniere");

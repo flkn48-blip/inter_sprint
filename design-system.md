@@ -130,7 +130,7 @@ Texte centré. Actif : Manrope 700 et trait noir de 2 en dessous. Inactif : `gri
 - **Fil** [app] : 350 de large, fond `gris-fond`, arrondi 10. Auteur en haut, tenue au centre, actions sous la carte.
 - **Vêtement** [app] : 174 × 232, fond blanc, arrondi 12. Œil à gauche, cœur à droite.
 - **Swipe** [proto] : 350 de large, fond blanc sur écran `gris-fond`, arrondi 22. Image, étiquettes (type et style), nom, détail. Deux cartes visibles derrière.
-- **Tenue proposée** [proto] : deux par ligne, fond blanc, arrondi 18. Cœur en haut à droite, nom, raison du choix.
+- **Tenue proposée** [proto] : deux par ligne, fond blanc, arrondi 18. Cœur en haut à droite, nom, raison du choix avec la miniature du like concerné (34 × 42).
 
 ### En-tête de l'accueil [app]
 Fond `gris-fond`, 72 de haut sous la barre d'état. De gauche à droite :
@@ -192,6 +192,8 @@ Avant le swipe [proto] : vide, avec « Trouver mon style » en bouton `vert` et 
 | Validation | Au-delà de 90 px, ou geste court et rapide |
 | Retour visuel | Étiquette « J'aime » verte ou « Pas pour moi » noire |
 | Boutons | ✕ blanc et ♥ vert, 72 de diamètre, toujours visibles |
+| Aide au geste | Sur la carte 1 seulement : main dessinée (blanc, contour `noir`, poignet `lilas`) et rond `vert`. Elle tire la carte à droite puis à gauche, jusqu'au premier swipe |
+| Noms des boutons | « Pas pour moi » et « J'aime », toujours écrits dessous |
 | Clavier | Flèches gauche et droite |
 | Progression | Barre noire et compteur en Space Mono gras |
 | Mouvement | 280 ms. Supprimé si la personne a réduit les animations |

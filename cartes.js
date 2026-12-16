@@ -9,7 +9,8 @@ const COULEURS = {
   beige: "#cfc5bb", bordeaux: "#6e1f2b", rouge: "#c62a2f"
 };
 
-// ---------- 21 cartes de la première session ----------
+// ---------- Pièces et tenues du paquet Femme ----------
+// L'ordre et le partage entre les deux sessions se règlent dans PAQUETS, en bas du fichier.
 const CARTES = [
   { image: "tenue_automne.jpg",   tenue: true,  nom: "Pull vert, jupe marron",      detail: "Veste crème, écharpe, ballerines", styles: ["boheme"],                  couleurs: ["vert", "marron", "creme"] },
   { image: "pantalon_marine.jpg", tenue: false, nom: "Pantalon droit marine",       detail: "Coupe nette, taille haute",        styles: ["minimal", "classique"],    couleurs: ["marine"] },
@@ -23,7 +24,6 @@ const CARTES = [
   { image: "pull_gris.jpg",       tenue: false, nom: "Pull gris torsadé",           detail: "Court, col en V",                  styles: ["minimal"],                 couleurs: ["gris"] },
   { image: "tenue_brodee.jpg",    tenue: true,  nom: "Top brodé, pantalon à revers", detail: "Mocassins, bijoux dorés",         styles: ["japandi", "classique"],    couleurs: ["noir", "gris", "creme"] },
   { image: "bomber_noir.jpg",     tenue: false, nom: "Bomber noir",                 detail: "Nylon brillant, doublure orange",  styles: ["streetwear", "rock"],      couleurs: ["noir", "orange"] },
-  { image: "robe_arcenciel.jpg",  tenue: false, nom: "Robe à bandes colorées",      detail: "Nœud bleu, jupe évasée",           styles: ["colore"],                  couleurs: ["orange", "marine", "jaune"] },
   { image: "tenue_bureau.jpg",    tenue: true,  nom: "Chemise bleue, pantalon marine", detail: "Escarpins noirs",               styles: ["classique", "minimal"],    couleurs: ["ciel", "marine"] },
   { image: "cargo_noir.jpg",      tenue: false, nom: "Pantalon cargo noir",         detail: "Large, poches plaquées",           styles: ["streetwear"],              couleurs: ["noir"] },
   { image: "jupe_satin.jpg",      tenue: false, nom: "Jupe en satin blanc",         detail: "Courte, petit nœud",               styles: ["romantique", "minimal"],   couleurs: ["blanc"] },
@@ -34,8 +34,10 @@ const CARTES = [
   { image: "tenue_douce.jpg",     tenue: true,  nom: "Haut noué, jean large",       detail: "Sandales fines",                   styles: ["romantique", "boheme"],    couleurs: ["creme", "denim"] }
 ];
 
-// ---------- 17 cartes de plus (écrans A1 et 06) ----------
+// ---------- Pièces et tenues du paquet Femme, suite ----------
 const CARTES_PLUS = [
+  { image: "gilet_rouge.jpg",        tenue: false, nom: "Gilet à rayures rouges", detail: "Col blanc, coupe ample",  styles: ["colore", "streetwear"],  couleurs: ["rouge", "rose"] },
+  { image: "baskets_roses.jpg",      tenue: false, nom: "Baskets roses",          detail: "Semelle rouge",           styles: ["colore", "streetwear"],  couleurs: ["rose", "rouge", "blanc"] },
   { image: "jean_clair.jpg",         tenue: false, nom: "Jean droit clair",       detail: "Taille haute",            styles: ["minimal", "streetwear"], couleurs: ["denim"] },
   { image: "ensemble_bordeaux.jpg",  tenue: true,  nom: "Ensemble bordeaux",      detail: "Veste et pantalon ballon, clous dorés", styles: ["streetwear", "rock"], couleurs: ["bordeaux"] },
   { image: "haut_creme.jpg",         tenue: false, nom: "Haut noué crème",        detail: "Manches longues",         styles: ["romantique", "minimal"], couleurs: ["creme"] },
@@ -51,8 +53,7 @@ const CARTES_PLUS = [
   { image: "hoodie_arcenciel.jpg",   tenue: false, nom: "Sweat multicolore",      detail: "Étoile et pois",          styles: ["colore", "streetwear"],  couleurs: ["ciel", "rose", "jaune"] },
   { image: "sweat_zip_noir.jpg",     tenue: false, nom: "Sweat zippé à capuche",  detail: "Noir, capuche doublée",   styles: ["streetwear", "minimal"], couleurs: ["noir"] },
   { image: "sandale.jpg",            tenue: false, nom: "Sandale à brides crème", detail: "Plate, détail doré",      styles: ["minimal", "boheme"],     couleurs: ["creme"] },
-  { image: "short_denim.jpg",        tenue: false, nom: "Short en jean brodé",    detail: "Taille haute",            styles: ["boheme", "streetwear"],  couleurs: ["denim"] },
-  { image: "pantalon_arcenciel.jpg", tenue: false, nom: "Pantalon arc-en-ciel",   detail: "Large, imprimé smileys",  styles: ["colore"],                couleurs: ["jaune", "ciel", "orange"] }
+  { image: "short_denim.jpg",        tenue: false, nom: "Short en jean brodé",    detail: "Taille haute",            styles: ["boheme", "streetwear"],  couleurs: ["denim"] }
 ];
 
 // ---------- Tenues proposées (écran 05 et accueil), jamais vues pendant le swipe ----------
@@ -101,7 +102,7 @@ const STYLES = {
   rock:       { image: "tenue_cuir.jpg",     mots: "grunge edgy sombre" },
   romantique: { image: "robe_dentelle.jpg",  mots: "doux feminin soiree" },
   boheme:     { image: "tenue_automne.jpg",  mots: "boho hippie naturel" },
-  colore:     { image: "robe_arcenciel.jpg", mots: "maximaliste vif arc-en-ciel fun couleurs" },
+  colore:     { image: "gilet_rouge.jpg", mots: "maximaliste vif arc-en-ciel fun couleurs" },
   japandi:    { image: "tenue_cardigan.jpg", mots: "japonais scandinave zen sobre kimono" }
 };
 
@@ -112,19 +113,19 @@ const PERSONNES = [
   { nom: "Noé",  pseudo: "noe_archive", styles: ["streetwear", "rock"],    pieces: ["hoodie_rose.jpg", "cargo_noir.jpg", "botte_noire.jpg"] },
   { nom: "Inès", pseudo: "ines.wears",  styles: ["romantique", "boheme"],  pieces: ["haut_creme.jpg", "jupe_satin.jpg", "sandale.jpg"] },
   { nom: "Sam",  pseudo: "samvintage",  styles: ["rock", "boheme"],        pieces: ["blouson_cuir.jpg", "jean_clair.jpg", "sac_papillons.jpg"] },
-  { nom: "Maya", pseudo: "maya.looks",  styles: ["colore", "streetwear"],  pieces: ["hoodie_arcenciel.jpg", "pantalon_arcenciel.jpg", "robe_arcenciel.jpg"] }
+  { nom: "Maya", pseudo: "maya.looks",  styles: ["colore", "streetwear"],  pieces: ["hoodie_arcenciel.jpg", "gilet_rouge.jpg", "baskets_roses.jpg"] }
 ];
 
 // ---------- Choix du genre, avant le swipe ----------
 // Pièces et tenues qui n'existent que dans le paquet Homme
 const CARTES_HOMME = [
+  { image: "look_rouge.jpg",       tenue: true,  nom: "Gilet rouge, pantalon gris", detail: "Rayures et ceinture à anneaux",  styles: ["colore", "streetwear"],    couleurs: ["rouge", "rose", "gris"] },
   { image: "veste_creme.jpg",      tenue: false, nom: "Veste crème et écharpe",     detail: "Zippée, coupe droite",            styles: ["boheme", "classique"],     couleurs: ["creme", "marron"] },
   { image: "jean_brut.jpg",        tenue: false, nom: "Jean droit brut",            detail: "Taille haute, jambe large",       styles: ["classique", "minimal"],    couleurs: ["marine", "denim"] },
   { image: "h_bureau.jpg",         tenue: true,  nom: "Chemise bleue, pantalon marine", detail: "Coupe nette, ample en haut",  styles: ["classique", "minimal"],    couleurs: ["ciel", "marine"] },
   { image: "h_cuir_brut.jpg",      tenue: true,  nom: "Blouson cuir, jean brut",    detail: "Col chemise, jambe large",        styles: ["rock"],                    couleurs: ["noir", "denim"] },
   { image: "h_rue.jpg",            tenue: true,  nom: "Sweat rose, cargo noir",     detail: "Tout en volume",                  styles: ["streetwear"],              couleurs: ["rose", "noir"] },
   { image: "h_veste_brut.jpg",     tenue: true,  nom: "Veste crème, jean brut",     detail: "Écharpe marron à franges",        styles: ["boheme"],                  couleurs: ["creme", "marron", "denim"] },
-  { image: "h_fete.jpg",           tenue: true,  nom: "Total look multicolore",     detail: "Sweat à pois, pantalon smileys",  styles: ["colore"],                  couleurs: ["ciel", "jaune", "rose"] },
   { image: "h_cuir_cargo.jpg",     tenue: true,  nom: "Blouson cuir, cargo noir",   detail: "Tout en noir",                    styles: ["rock", "streetwear"],      couleurs: ["noir"] },
   { image: "h_chemise_large.jpg",  tenue: true,  nom: "Chemise bleue, jean large",  detail: "Ample et clair",                  styles: ["minimal", "streetwear"],   couleurs: ["ciel", "denim"] },
   { image: "h_veste_cargo.jpg",    tenue: true,  nom: "Veste crème, cargo noir",    detail: "Écharpe marron à franges",        styles: ["streetwear", "boheme"],    couleurs: ["creme", "marron", "noir"] }
@@ -136,8 +137,39 @@ const TENUES_HOMME = [
   { image: "h_veste_marine.jpg",   tenue: true, nom: "Veste crème et marine", detail: "Écharpe, pantalon droit",           styles: ["boheme", "classique"],     couleurs: ["creme", "marron", "marine"] }
 ];
 
+// ---------- Banque de tenues proposées (écran « Des tenues pour toi ») ----------
+// Aucun de ces vêtements n'apparaît dans le swipe : la personne découvre du nouveau.
+// Pièces découpées dans les images choisies par Flora
+const BANQUE_HOMME = [
+  { image: "t_noir.jpg", tenue: true, nom: "Tout noir, taille large", detail: "Derbies à œillets, ceinture étoile", styles: ["rock", "minimal"], couleurs: ["noir"] },
+  { image: "t_sweat_vert.jpg", tenue: true, nom: "Sweat vert et pantalon forêt", detail: "T-shirt blanc, bottines camel", styles: ["streetwear", "boheme"], couleurs: ["vert", "blanc", "marron"] },
+  { image: "t_pull_creme.jpg", tenue: true, nom: "Pull crème et cravate", detail: "Jean noir ample, sabots en daim", styles: ["japandi", "minimal"], couleurs: ["creme", "noir", "beige"] },
+  { image: "t_pull_brun.jpg", tenue: true, nom: "Pull à motifs et jean brun", detail: "Bottines camel", styles: ["boheme", "streetwear"], couleurs: ["marron", "beige"] },
+  { image: "t_carreaux_camo.jpg", tenue: true, nom: "Chemisette et pantalon forêt", detail: "Baskets sable", styles: ["streetwear", "boheme"], couleurs: ["marron", "vert", "beige"] },
+  { image: "t_veste_blanche.jpg", tenue: true, nom: "Veste blanche, col noir", detail: "Jean brut ample, mocassins vernis", styles: ["minimal", "classique"], couleurs: ["blanc", "marine", "noir"] },
+  { image: "t_cuir_brun.jpg", tenue: true, nom: "Cuir brun et cravate", detail: "Chemisette blanche, pantalon à pinces", styles: ["classique", "rock"], couleurs: ["marron", "blanc", "noir"] },
+  { image: "t_gilet_rose.jpg", tenue: true, nom: "Gilet rose et short à pinces", detail: "Cravate, mocassins bruns", styles: ["colore", "classique"], couleurs: ["rose", "marron"] },
+  { image: "t_polaire_orange.jpg", tenue: true, nom: "Polaire orange et jean brut", detail: "Baskets orange", styles: ["colore", "streetwear"], couleurs: ["orange", "blanc", "marine"] },
+  { image: "t_veste_cravate.jpg", tenue: true, nom: "Veste de travail et cravate", detail: "Jean noir délavé, mocassins vernis", styles: ["classique", "streetwear"], couleurs: ["marron", "noir"] },
+  { image: "t_vichy_rouge.jpg", tenue: true, nom: "Vichy rouge et jean large", detail: "Lunettes ovales brunes", styles: ["streetwear", "colore"], couleurs: ["rouge", "denim", "marron"] }
+];
+const BANQUE_FEMME = [
+  { image: "t_manches_larges.jpg", tenue: true, nom: "Top brun à manches larges", detail: "Jean évasé, ceinture cloutée", styles: ["boheme", "romantique"], couleurs: ["marron", "marine"] },
+  { image: "t_sweat_olive.jpg", tenue: true, nom: "Sweat olive et pantalon forêt", detail: "Débardeur blanc, sac brun", styles: ["streetwear", "boheme"], couleurs: ["vert", "blanc", "marron"] },
+  { image: "t_total_denim.jpg", tenue: true, nom: "Total denim", detail: "Sweat zippé, casquette, baskets bleues", styles: ["streetwear", "minimal"], couleurs: ["denim", "ciel"] },
+  { image: "t_jean_delave.jpg", tenue: true, nom: "Top blanc et jean délavé", detail: "Bottines camel, bijoux dorés", styles: ["minimal", "streetwear"], couleurs: ["blanc", "denim", "marron"] },
+  { image: "t_bandeau_jaune.jpg", tenue: true, nom: "Bandeau jaune et jean large", detail: "Baskets jaunes, sac à fleur", styles: ["colore", "streetwear"], couleurs: ["jaune", "denim"] },
+  { image: "t_top_soleil.jpg", tenue: true, nom: "Top soleil et jean déchiré", detail: "Sac à franges, bottines brunes", styles: ["boheme", "rock"], couleurs: ["marron", "denim"] },
+  { image: "t_dentelle.jpg", tenue: true, nom: "Blouse en dentelle, mini en jean", detail: "Bottes souples, sac à franges", styles: ["romantique", "boheme"], couleurs: ["creme", "denim", "marron"] },
+  // Tenues mixtes : elles couvrent les styles japandi, minimal et classique
+  ...BANQUE_HOMME.filter((t) => ["t_pull_creme.jpg", "t_veste_blanche.jpg", "t_cuir_brun.jpg"].includes(t.image))
+];
+// Les deux : sans doublon, ni tenues homme qui partagent une pièce avec une tenue femme (pantalon forêt, bottines camel)
+const BANQUE_MIXTE = [...new Set([...BANQUE_FEMME, ...BANQUE_HOMME])]
+  .filter((t) => !["t_carreaux_camo.jpg", "t_sweat_vert.jpg"].includes(t.image));
+
 // Retrouve des articles par le nom de leur image : articles("jean_clair", "h_rue")
-const TOUS_LES_ARTICLES = [...TENUES, ...CARTES, ...CARTES_PLUS, ...CARTES_HOMME, ...TENUES_HOMME];
+const TOUS_LES_ARTICLES = [...TENUES, ...CARTES, ...CARTES_PLUS, ...CARTES_HOMME, ...TENUES_HOMME, ...BANQUE_FEMME, ...BANQUE_HOMME];
 function articles(...noms) {
   return noms.map((nom) => TOUS_LES_ARTICLES.find((a) => a.image === nom + ".jpg"));
 }
@@ -145,25 +177,31 @@ function articles(...noms) {
 // cartes : première session. plus : cartes suivantes. tenues : propositions. tendances : accueil sans compte
 const PAQUETS = {
   femme: {
-    cartes: CARTES, plus: CARTES_PLUS, tenues: TENUES,
+    cartes: articles("tenue_automne", "hoodie_rose", "tenue_cardigan", "tenue_cuir", "maillot_foot", "robe_dentelle", "tenue_bureau",
+      "pull_gris", "tenue_brodee", "pyjama_rose", "jupe_satin", "blouson_cuir", "chemise_bleue", "tenue_douce", "pantalon_marine"),
+    plus: articles("jean_clair", "tenue_rue", "ensemble_bordeaux", "kimono_blanc", "haut_creme", "bomber_noir", "chemise_lavande",
+      "gilet_rouge", "botte_noire", "cargo_noir", "jupe_orange", "pull_beige", "doudoune_noire", "tenue_asymetrique",
+      "escarpin_noir", "tenue_fete", "jean_large", "chemise_carreaux", "hoodie_arcenciel", "sweat_zip_noir", "sandale",
+      "short_denim", "baskets_roses"),
+    tenues: BANQUE_FEMME,
     tendances: articles("reco_robe", "reco_cuir_jean", "reco_satin")
   },
   homme: {
-    cartes: articles("h_veste_brut", "pantalon_marine", "hoodie_rose", "bomber_noir", "h_cuir_brut", "chemise_bleue", "cargo_noir", "h_rue",
-      "pull_beige", "jean_brut", "hoodie_arcenciel", "h_bureau", "sweat_zip_noir", "blouson_cuir", "veste_creme", "h_fete",
-      "chemise_lavande", "jean_large", "pantalon_arcenciel"),
-    plus: articles("h_chemise_large", "doudoune_noire", "jean_clair", "maillot_foot", "h_cuir_cargo", "chemise_carreaux", "h_veste_cargo", "pyjama_rose"),
-    tenues: [...TENUES_HOMME, ...articles("reco_rose_jean", "reco_arcenciel")],
+    cartes: articles("h_veste_brut", "pantalon_marine", "hoodie_rose", "bomber_noir", "h_cuir_brut", "maillot_foot", "cargo_noir",
+      "h_rue", "pull_beige", "hoodie_arcenciel", "h_bureau", "pyjama_rose", "blouson_cuir", "veste_creme", "look_rouge"),
+    plus: articles("h_chemise_large", "chemise_bleue", "doudoune_noire", "jean_brut", "jean_clair", "sweat_zip_noir", "h_cuir_cargo",
+      "chemise_lavande", "chemise_carreaux", "jean_large", "h_veste_cargo", "baskets_roses"),
+    tenues: BANQUE_HOMME,
     tendances: articles("h_veste_marine", "h_cuir_clair", "reco_rose_jean")
   },
   tout: {
-    cartes: articles("tenue_automne", "h_cuir_brut", "hoodie_rose", "tenue_cardigan", "robe_dentelle", "h_bureau", "kimono_blanc",
-      "pull_gris", "cargo_noir", "tenue_brodee", "tenue_douce", "bomber_noir", "blouson_cuir", "robe_arcenciel", "h_rue",
-      "pull_beige", "chemise_bleue", "jupe_satin", "tenue_asymetrique", "veste_creme", "h_fete"),
-    plus: articles("jean_brut", "ensemble_bordeaux", "haut_creme", "chemise_lavande", "h_chemise_large", "maillot_foot", "jupe_orange",
-      "doudoune_noire", "h_cuir_cargo", "pyjama_rose", "botte_noire", "chemise_carreaux", "h_veste_cargo", "sweat_zip_noir",
-      "short_denim", "tenue_cuir", "pantalon_marine"),
-    tenues: [...TENUES, ...TENUES_HOMME],
+    cartes: articles("tenue_automne", "h_cuir_brut", "hoodie_rose", "tenue_cardigan", "robe_dentelle", "h_bureau", "maillot_foot",
+      "pull_gris", "tenue_brodee", "blouson_cuir", "h_rue", "pyjama_rose", "jupe_satin", "veste_creme", "look_rouge"),
+    plus: articles("jean_brut", "kimono_blanc", "ensemble_bordeaux", "haut_creme", "cargo_noir", "chemise_lavande", "h_chemise_large",
+      "tenue_douce", "jupe_orange", "bomber_noir", "doudoune_noire", "baskets_roses", "h_cuir_cargo", "pull_beige", "botte_noire",
+      "chemise_bleue", "chemise_carreaux", "tenue_asymetrique", "h_veste_cargo", "sweat_zip_noir", "short_denim", "tenue_cuir",
+      "pantalon_marine"),
+    tenues: BANQUE_MIXTE,
     tendances: articles("reco_robe", "h_veste_marine", "reco_satin")
   }
 };
