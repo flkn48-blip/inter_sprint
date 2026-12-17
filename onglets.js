@@ -8,7 +8,7 @@ const TYPES = ["tout", "accessoires", "sacs", "bas", "chaussures", "hauts"];
 const FILTRE_VIDE = { type: "tout", tri: "recent", couleurs: [] };
 
 // Un look : une image toute prête, ou une liste de pièces de GARDE_ROBE
-const looks = [{ image: "look_denim.jpg", nom: "Pull gris, short en jean" }];
+const looks = [{ image: "look_denim.jpg", nom: LANGUE === "en" ? ARTICLES_EN["look_denim.jpg"][0] : "Pull gris, short en jean" }];
 const planning = {};            // "2026-12-15" → look
 const favoris = new Set();
 const cachees = new Set();
@@ -59,7 +59,7 @@ function aMinuit(date) { return new Date(date.getFullYear(), date.getMonth(), da
 function plusJours(date, n) { return new Date(date.getFullYear(), date.getMonth(), date.getDate() + n); }
 function cle(date) { return [date.getFullYear(), date.getMonth() + 1, date.getDate()].join("-"); }
 function rangSemaine(date) { return (date.getDay() + 6) % 7; } // lundi = 0
-function enLettres(date, options) { return date.toLocaleDateString(LANGUE, options); }
+function enLettres(date, options) { return date.toLocaleDateString(LANGUE === "en" ? "en-GB" : LANGUE, options); }
 function lookDu(date) { return estInvite() ? undefined : planning[cle(date)]; }
 
 // Exemples : aujourd'hui, dans 2 et 3 jours, et une pièce portée il y a 5 jours
@@ -382,13 +382,13 @@ function afficherGrille() {
   const pieces = piecesFiltrees();
   const cartesPieces = pieces.map((piece) => {
     const carte = creer("article", "piece");
-    const oeil = creerAction(cachees.has(piece.image) ? "oeil-barre" : "oeil", t("garderobe.cacher") + " : " + piece.nom, () => {
+    const oeil = creerAction(cachees.has(piece.image) ? "oeil-barre" : "oeil", t("garderobe.cacher") + t("commun.deuxPoints") + piece.nom, () => {
       if (!cachees.delete(piece.image)) cachees.add(piece.image);
       afficherGrille();
     });
     oeil.className = "piece-oeil";
     oeil.setAttribute("aria-pressed", cachees.has(piece.image));
-    const coeur = creerAction("coeur", t("garderobe.favori") + " : " + piece.nom, (b) => {
+    const coeur = creerAction("coeur", t("garderobe.favori") + t("commun.deuxPoints") + piece.nom, (b) => {
       if (!favoris.delete(piece.image)) favoris.add(piece.image);
       b.setAttribute("aria-pressed", favoris.has(piece.image));
       if (voirFavoris) afficherGrille();
@@ -537,7 +537,7 @@ function afficherStats() {
   const carte = (classe, ...contenu) => { const el = creer("section", "stats-carte " + classe); el.append(...contenu); return el; };
   const titreCompte = (texte, n) => { const el = creer("h2", "", texte); el.append(creer("b", "", n)); return el; };
 
-  const valeur = carte("", creer("h2", "", t("stats.valeur")), creer("p", "stats-valeur", "0 €"));
+  const valeur = carte("", creer("h2", "", t("stats.valeur")), creer("p", "stats-valeur", t("stats.montant")));
   const jauge = creer("div", "stats-jauge");
   jauge.style.setProperty("--part", utilisation + "%");
   const usage = carte("", creer("h2", "", t("stats.utilisation")), jauge, creer("p", "stats-valeur", utilisation + "%"));

@@ -65,6 +65,7 @@ function horsPrototype() {
 
 // ---------- 4. TEXTES ----------
 document.documentElement.lang = LANGUE;
+document.title = t("commun.titrePage");
 document.querySelectorAll("[data-texte]").forEach((el) => { el.textContent = t(el.dataset.texte); });
 document.querySelectorAll("[data-label]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.label)); });
 document.querySelectorAll("[data-placeholder]").forEach((el) => {
@@ -402,7 +403,7 @@ function creerRaison({ aimee, raison }) {
 function creerTenue(tenue) {
   const el = creer("article", "tenue");
   const coeur = creer("button", "coeur");
-  coeur.setAttribute("aria-label", t("commun.enregistrer") + " : " + tenue.nom);
+  coeur.setAttribute("aria-label", t("commun.enregistrer") + t("commun.deuxPoints") + tenue.nom);
   coeur.setAttribute("aria-pressed", gardees.has(tenue.image));
   coeur.append(creerIcone("coeur"));
   coeur.addEventListener("click", () => {
@@ -516,7 +517,7 @@ function creerPublication(article, genre, membre, detail) {
   }
 
   const actions = creer("div", "publication-actions");
-  const coeur = creerAction("coeur", t("commun.enregistrer") + " : " + article.nom, (bouton) => {
+  const coeur = creerAction("coeur", t("commun.enregistrer") + t("commun.deuxPoints") + article.nom, (bouton) => {
     if (!gardees.delete(article.image)) gardees.add(article.image);
     bouton.setAttribute("aria-pressed", gardees.has(article.image));
   });

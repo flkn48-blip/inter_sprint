@@ -99,7 +99,7 @@ function creerBoutonSuivre(personne, classe) {
     const suivi = suivis.has(personne.pseudo);
     bouton.textContent = t(suivi ? "fil.suivi" : "fil.suivre");
     bouton.classList.toggle("suivi", suivi);
-    bouton.setAttribute("aria-label", bouton.textContent + " : " + personne.nom);
+    bouton.setAttribute("aria-label", bouton.textContent + t("commun.deuxPoints") + personne.nom);
   };
   bouton.addEventListener("click", () => {
     if (!suivis.delete(personne.pseudo)) suivis.add(personne.pseudo);
@@ -127,7 +127,7 @@ function creerSuggestions(personnes) {
   points.setAttribute("aria-hidden", "true");
   liste.append(...personnes.map((personne) => {
     const carte = creer("article", "suggestion");
-    const fermer = creerAction("croix", t("recherche.ecarter") + " : " + personne.nom, () => {
+    const fermer = creerAction("croix", t("recherche.ecarter") + t("commun.deuxPoints") + personne.nom, () => {
       ecartes.add(personne.pseudo);
       const position = liste.scrollLeft;
       afficherUtilisateurs();

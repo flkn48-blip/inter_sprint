@@ -241,7 +241,7 @@ body.taille-reelle { height: auto; grid-template-rows: auto; min-height: 100dvh;
 @keyframes arrivee { from { transform: translateY(40cqh) rotate(18deg); } }
 @keyframes flotte { to { transform: translateY(-9px) rotate(2.5deg); } }
 
-.revelation-titre { position: relative; font-family: var(--police-titre); font-weight: 400; font-size: min(18.5cqw, 9.5cqh); line-height: 1; letter-spacing: -0.035em; text-align: center; }
+.revelation-titre { position: relative; font-family: var(--police-titre); font-weight: 400; font-size: min(17.5cqw, 9.5cqh); line-height: 1; letter-spacing: -0.035em; text-align: center; }
 .ligne { display: block; overflow: hidden; padding: 0 0.08em 0.14em; margin-bottom: -0.1em; }
 .ligne span { display: block; animation: monte 0.8s var(--elan) calc(var(--depart) + 0.55s + var(--i) * 0.16s) backwards; }
 @keyframes monte { from { transform: translateY(115%) rotate(5deg); } }

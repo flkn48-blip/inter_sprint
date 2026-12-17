@@ -1,4 +1,4 @@
-// Noms et détails : à traduire ici pour la version anglaise.
+// Noms et détails en français. Leur version anglaise est dans textes.js (ARTICLES_EN).
 // Images : déposer le fichier dans Images/cartes et changer "image".
 // styles : le premier compte double dans le calcul du profil.
 
@@ -94,16 +94,16 @@ const GARDE_ROBE = [
 ];
 
 // ---------- Recherche de style ----------
-// Image de chaque style, et mots qui mènent à lui dans la recherche
+// Image de chaque style, et mots (français et anglais) qui mènent à lui dans la recherche
 const STYLES = {
-  minimal:    { image: "pull_gris.jpg",      mots: "minimaliste simple epure basique" },
-  streetwear: { image: "tenue_rue.jpg",      mots: "street urbain sport large" },
-  classique:  { image: "tenue_bureau.jpg",   mots: "bureau chic elegant travail" },
-  rock:       { image: "tenue_cuir.jpg",     mots: "grunge edgy sombre" },
-  romantique: { image: "robe_dentelle.jpg",  mots: "doux feminin soiree" },
-  boheme:     { image: "tenue_automne.jpg",  mots: "boho hippie naturel" },
-  colore:     { image: "gilet_rouge.jpg", mots: "maximaliste vif arc-en-ciel fun couleurs" },
-  japandi:    { image: "tenue_cardigan.jpg", mots: "japonais scandinave zen sobre kimono" }
+  minimal:    { image: "pull_gris.jpg",      mots: "minimaliste simple epure basique minimalist clean basic" },
+  streetwear: { image: "tenue_rue.jpg",      mots: "street urbain sport large urban sporty baggy" },
+  classique:  { image: "tenue_bureau.jpg",   mots: "bureau chic elegant travail classy office work smart" },
+  rock:       { image: "tenue_cuir.jpg",     mots: "grunge edgy sombre dark leather" },
+  romantique: { image: "robe_dentelle.jpg",  mots: "doux feminin soiree soft feminine evening" },
+  boheme:     { image: "tenue_automne.jpg",  mots: "boho hippie naturel bohemian natural" },
+  colore:     { image: "gilet_rouge.jpg", mots: "maximaliste vif arc-en-ciel fun couleurs maximalist bright rainbow color colorful colours" },
+  japandi:    { image: "tenue_cardigan.jpg", mots: "japonais scandinave zen sobre kimono japanese scandinavian calm" }
 };
 
 // ---------- Recherche d'utilisateurs ----------
@@ -173,6 +173,15 @@ const BANQUE_MIXTE = [...BANQUE_FEMME, ...BANQUE_HOMME]
 const TOUS_LES_ARTICLES = [...TENUES, ...CARTES, ...CARTES_PLUS, ...CARTES_HOMME, ...TENUES_HOMME, ...BANQUE_FEMME, ...BANQUE_HOMME];
 function articles(...noms) {
   return noms.map((nom) => TOUS_LES_ARTICLES.find((a) => a.image === nom + ".jpg"));
+}
+
+// Version anglaise : remplace les noms et les détails
+if (LANGUE === "en") {
+  [...TOUS_LES_ARTICLES, ...GARDE_ROBE].forEach((a) => {
+    const [nom, detail] = ARTICLES_EN[a.image] || [a.nom, a.detail];
+    a.nom = nom;
+    if (a.detail) a.detail = detail;
+  });
 }
 
 // cartes : première session. plus : cartes suivantes. tenues : propositions. tendances : accueil sans compte
