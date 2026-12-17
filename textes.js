@@ -21,15 +21,12 @@ const TEXTES = {
     "bienvenue.commencer": "Trouver mon style",
     "bienvenue.connexion": "Déjà un compte ? Connexion",
 
-    "invitation.etiquette": "60 secondes",
     "invitation.titre": "Montre-nous tes goûts en 60 secondes",
     "invitation.sousTitre": "On te montre 15 looks. Like seulement ceux que tu aimes.",
     "genre.titre": "Quels vêtements veux-tu voir ?",
     "genre.femme": "Femme",
     "genre.homme": "Homme",
     "genre.tout": "Les deux",
-    "genre.manque": "Choisis d'abord les vêtements à voir",
-    "invitation.commencer": "C'est parti",
     "invitation.passer": "Passer",
 
     "swipe.titre": "Ça te plaît ?",
@@ -321,15 +318,12 @@ const TEXTES = {
     "bienvenue.commencer": "Find my style",
     "bienvenue.connexion": "Already have an account? Log in",
 
-    "invitation.etiquette": "60 seconds",
     "invitation.titre": "Show us your taste in 60 seconds",
     "invitation.sousTitre": "We'll show you 15 looks. Only like the ones you love.",
     "genre.titre": "Which clothes do you want to see?",
     "genre.femme": "Women",
     "genre.homme": "Men",
     "genre.tout": "Both",
-    "genre.manque": "First, choose which clothes to see",
-    "invitation.commencer": "Let's go",
     "invitation.passer": "Skip",
 
     "swipe.titre": "Do you like it?",

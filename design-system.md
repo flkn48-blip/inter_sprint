@@ -188,7 +188,7 @@ Avant le swipe [proto] : vide, avec « Trouver mon style » en bouton `vert` et 
 
 | Élément | Règle |
 |---|---|
-| Choix avant le swipe | Femme, Homme ou Les deux : pilules de 44, `gris-fond`, `noir` si choisie. Change les cartes, les tenues proposées et le fil |
+| Choix avant le swipe | Femme, Homme ou Les deux : trois boutons verts de 58, `noir` à l'appui. Le choix lance tout de suite le swipe, sans autre bouton. Change les cartes, les tenues proposées et le fil |
 | Geste | Droite : j'aime. Gauche : pas pour moi |
 | Validation | Au-delà de 90 px, ou geste court et rapide |
 | Retour visuel | Étiquette « J'aime » verte ou « Pas pour moi » noire |

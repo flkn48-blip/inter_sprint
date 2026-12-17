@@ -715,14 +715,11 @@ document.querySelectorAll("[data-hors]").forEach((b) => b.addEventListener("clic
 
 document.querySelectorAll("[data-connexion]").forEach((b) => b.addEventListener("click", quitterInscription));
 
-$("btn-swiper").addEventListener("click", () => {
-  if (!genre) return afficherMessage(t("genre.manque"));
-  demarrerSwipe();
-});
+// Choisir Femme, Homme ou Les deux lance tout de suite le swipe
 document.querySelectorAll("[data-genre]").forEach((b) => b.addEventListener("click", () => {
   genre = b.dataset.genre;
-  document.querySelectorAll("[data-genre]").forEach((autre) => autre.setAttribute("aria-pressed", autre === b));
   afficherFil("neutre"); // l'accueil sans compte suit aussi ce choix
+  demarrerSwipe();
 }));
 $("btn-banniere").addEventListener("click", () => demarrerSwipe());
 $("btn-oui").addEventListener("click", () => repondre(true));

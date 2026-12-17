@@ -143,16 +143,15 @@ body.taille-reelle { height: auto; grid-template-rows: auto; min-height: 100dvh;
 .lien-souligne { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 9. ÉCRAN 02 : INVITATION ---------- */
-#ecran-invitation .titre { margin: 12px 0 10px; }
+#ecran-invitation .titre { margin: 0 0 10px; }
 .banniere strong, .banniere small { display: block; }
 
 .invitation-corps { flex: 1; display: flex; flex-direction: column; justify-content: safe center; gap: 14px; margin: 0 -4px; padding: 0 4px; }
 .invitation-corps > * { flex: none; }
 .carte-genre { padding: 16px 18px 18px; text-align: center; }
 .choix-genre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-.choix-genre button { height: 44px; border-radius: 22px; background: var(--gris); font-size: 14.5px; font-weight: 600; transition: background 0.2s, color 0.2s; }
-.choix-genre [aria-pressed="true"] { background: var(--noir); color: var(--blanc); }
-#ecran-invitation.actif ~ .message { bottom: calc(max(22px, var(--bas)) + 62px); } /* au-dessus du bouton */
+.choix-genre button { min-height: 58px; padding: 0 6px; transition: background 0.15s, color 0.15s; }
+.choix-genre button:active { background: var(--noir); color: var(--blanc); }
 
 /* ---------- 10. ÉCRAN 03 : SWIPE ---------- */
 .progression { flex: 1; height: 6px; border-radius: 3px; background: var(--gris-trait); overflow: hidden; }
@@ -446,7 +445,7 @@ body.taille-reelle { height: auto; grid-template-rows: auto; min-height: 100dvh;
   .titre-grand { font-size: 32px; }
   .titre-entete { font-size: 21px; }
   .carte-blanche { padding: 16px 18px; }
-  #ecran-invitation .titre { margin: 8px 0 6px; }
+  #ecran-invitation .titre { margin: 0 0 6px; }
   #ecran-invitation .corps { font-size: 14px; }
   .logo { margin-top: 10px; }
   .publication-carte { height: 380px; }
